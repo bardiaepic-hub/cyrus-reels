@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1a1612}
+body{font-family:"Inter",sans-serif;color:#fff;position:relative;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+.disp{font-family:"Inter Display","Inter",sans-serif;font-weight:800;letter-spacing:-.05em}
+.scene{inset:0;opacity:0;overflow:hidden}
+svg.ch{position:absolute;overflow:visible}
+
+/* CAFE */
+.cwall{position:absolute;inset:0;background:linear-gradient(180deg,#F4E3C8,#EAD3AE 1200px)}
+.tiles{position:absolute;left:0;right:0;top:1000px;height:500px;background:#F7F3EC;background-image:linear-gradient(#e2dcd2 2px,transparent 2px),linear-gradient(90deg,#e2dcd2 2px,transparent 2px);background-size:90px 45px}
+#csign{position:absolute;left:250px;top:430px;width:580px;height:130px;border-radius:24px;background:#24463A;color:#F4E3C8;font-family:Georgia,serif;font-style:italic;font-size:76px;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(0,0,0,.18)}
+#board{position:absolute;left:50px;top:620px;width:300px;height:360px;border-radius:14px;background:#2a2d2b;border:12px solid #8a5a3b;color:#f1efe8;font-family:Georgia,serif;padding:26px 24px;font-size:36px;line-height:1.5}
+#board b{display:block;font-size:40px;color:#F2C14E;margin-bottom:6px}
+#clock{position:absolute;left:760px;top:620px;width:230px;height:230px;border-radius:50%;background:#fffdf7;border:14px solid #24463A;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+#clock i{position:absolute;left:50%;bottom:50%;border-radius:6px;background:#1b1f22;transform-origin:50% 100%}
+#hh{width:12px;height:56px;margin-left:-6px}
+#mh{width:8px;height:84px;margin-left:-4px}
+#clock em{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:#E5484D}
+.tick{position:absolute;left:50%;top:6px;width:6px;height:16px;margin-left:-3px;background:#9aa1a7;transform-origin:50% 95px}
+#counter{position:absolute;left:0;right:0;top:1480px;bottom:0;background:#8a5a3b;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 4px,transparent 4px 120px);z-index:3}
+#counter:before{content:"";position:absolute;left:0;right:0;top:0;height:36px;background:#6b4430}
+#mach{position:absolute;left:40px;top:1270px;width:220px;height:220px;border-radius:22px 22px 8px 8px;background:linear-gradient(90deg,#b9c0c6,#e6eaed 40%,#9aa1a7);z-index:3}
+#mach:before{content:"";position:absolute;left:30px;top:30px;width:160px;height:50px;border-radius:10px;background:#3a3f44}
+#mach:after{content:"";position:absolute;left:96px;top:110px;width:28px;height:60px;background:#5f666c;border-radius:0 0 8px 8px}
+#jar{position:absolute;left:880px;top:1360px;width:110px;height:130px;border-radius:14px 14px 26px 26px;background:rgba(220,240,245,.55);border:5px solid rgba(255,255,255,.8);z-index:3;color:#5f6b70;font-weight:800;font-size:24px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px}
+#steam{position:absolute;left:120px;top:1150px;width:80px;height:120px;z-index:3}
+#nightA{position:absolute;inset:0;background:rgba(18,16,48,.62);opacity:0;z-index:4}
+#lamp{position:absolute;left:470px;top:150px;width:140px;height:140px;border-radius:50%;background:#FFD88A;box-shadow:0 0 200px 100px rgba(255,216,138,.35);opacity:0;z-index:4}
+#sunA{position:absolute;inset:0;background:radial-gradient(circle at 15% 10%,rgba(255,240,200,.6),transparent 60%);opacity:0;z-index:4}
+#samA{z-index:2}
+#rivA,#qa,#qb,#qc,#qd,#qe{z-index:5}
+.bub{position:absolute;background:#fff;color:#1b1f22;border-radius:40px;font-weight:800;letter-spacing:-.02em;padding:24px 34px;font-size:52px;opacity:0;z-index:7;white-space:nowrap;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+#ring1{position:absolute;left:0;top:1000px;width:320px;height:540px;border:10px solid #FFD65A;border-radius:40px;opacity:0;z-index:6}
+#blushR{position:absolute;inset:0;background:radial-gradient(circle at 70% 60%,rgba(229,72,77,.28),transparent 55%);opacity:0;z-index:4}
+
+/* STREET */
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,#FFD9A8,#FCE9CF 640px,#FCE9CF)}
+.sun{position:absolute;left:760px;top:330px;width:180px;height:180px;border-radius:50%;background:#FFC46B;opacity:.85}
+#shopS{position:absolute;left:0;top:640px;width:480px;height:720px;background:#3E8E6E}
+#shopS .sg{position:absolute;left:30px;top:40px;width:420px;height:110px;border-radius:24px;background:#24463A;color:#F4E3C8;font-family:Georgia,serif;font-style:italic;font-size:62px;display:flex;align-items:center;justify-content:center}
+#shopS .wn{position:absolute;left:30px;top:200px;width:260px;height:300px;background:linear-gradient(160deg,#e3eee8,#b8cfc4);border:8px solid #24463A}
+#shopS .op{position:absolute;left:70px;top:250px;padding:8px 18px;border-radius:12px;border:5px solid #FF6B66;color:#FF6B66;font-weight:800;font-size:40px;letter-spacing:.04em}
+#shopS .dr{position:absolute;left:320px;top:200px;width:140px;height:520px;background:#24463A}
+#shopB{position:absolute;left:520px;top:520px;width:560px;height:840px;background:#E0702E}
+#shopB .sg{position:absolute;left:30px;top:40px;width:500px;height:130px;border-radius:16px;background:#fff;color:#C2551E;font-family:"Inter Display",sans-serif;font-weight:800;font-size:66px;letter-spacing:-.04em;display:flex;align-items:center;justify-content:center}
+#shopB .aw{position:absolute;left:0;right:0;top:190px;height:60px;background:repeating-linear-gradient(90deg,#fff 0 56px,#C2551E 56px 112px)}
+#shopB .gl{position:absolute;top:290px;width:220px;height:300px;background:linear-gradient(160deg,#FFE9B8,#FFC77A);border:8px solid #9e4318}
+.pave{position:absolute;left:0;right:0;top:1360px;height:60px;background:#C9C4BE}
+.road{position:absolute;left:0;right:0;top:1420px;bottom:0;background:#4A4E54}
+.road i{position:absolute;top:150px;width:120px;height:16px;background:#E8E8E8;border-radius:8px}
+
+/* PHONE */
+#ph{left:205px;top:300px;width:530px;height:1000px;border-radius:78px;background:#1C2124;border:4px solid #2C3336;box-shadow:0 50px 120px rgba(0,0,0,.5);z-index:15}
+#scr{left:16px;top:16px;width:490px;height:960px;border-radius:62px;overflow:hidden;background:#fff;color:#1b1f22}
+#notch{left:185px;top:22px;width:120px;height:34px;border-radius:20px;background:#0b0d0e;z-index:5}
+.ps{inset:0;opacity:0;background:#fff}
+.tap{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:6px solid #1AA6A0;opacity:0;z-index:9}
+#sb{position:absolute;left:44px;top:18px;font-size:22px;font-weight:800;z-index:6;color:#1b1f22;font-variant-numeric:tabular-nums}
+.sbar{position:absolute;left:28px;top:90px;width:434px;height:84px;border-radius:42px;border:3px solid #dfe3e6;display:flex;align-items:center;padding:0 26px;gap:14px;font-size:32px;font-weight:600;color:#1b1f22}
+.sbar i{width:26px;height:26px;border:4px solid #8a9599;border-radius:50%;position:relative;flex:none}
+.sbar i:after{content:"";position:absolute;width:4px;height:12px;background:#8a9599;right:-6px;bottom:-9px;transform:rotate(-45deg)}
+.caret{display:inline-block;width:3px;height:36px;background:#1AA6A0;vertical-align:middle;margin-left:2px}
+.card{position:absolute;left:28px;top:200px;width:434px;border-radius:26px;padding:24px 26px;background:#f4f6f7}
+.card .t{font-weight:800;font-size:42px;letter-spacing:-.03em}
+.card .u{font-size:24px;color:#5f6b70;margin-top:6px;font-weight:600}
+.stars{color:#E8A33D;letter-spacing:2px}
+.pstrip{display:flex;gap:10px;margin-top:20px}
+.mini{flex:1;height:170px;border-radius:14px;position:relative;overflow:hidden;background:#EAD3AE}
+.mini i{position:absolute;left:30%;top:26%;width:40%;height:40%;border-radius:50%;background:#fff;border:8px solid #8a5a3b}
+.mini i:after{content:"";position:absolute;inset:10px;border-radius:50%;background:#a0673f}
+.mini b{position:absolute;left:0;right:0;bottom:0;height:22%;background:#8a5a3b}
+#hrs0{margin-top:22px;padding:18px 20px;border-radius:18px;background:#E5484D;color:#fff;font-weight:800;font-size:44px;letter-spacing:-.02em;text-align:center;opacity:0}
+#hrs0s{margin-top:10px;font-size:26px;font-weight:700;color:#5f6b70;text-align:center;opacity:0}
+#openB{display:inline-block;margin-top:14px;padding:10px 22px;border-radius:99px;background:#d9f5e4;color:#18794e;font-weight:800;font-size:34px;opacity:0}
+#hrs{margin-top:10px;font-size:28px;font-weight:700;color:#18794e;opacity:0}
+#fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+#fgrid .mini{height:130px;opacity:0}
+#bookB{margin-top:20px;height:100px;border-radius:50px;background:#3E8E6E;color:#fff;font-weight:800;font-size:38px;display:flex;align-items:center;justify-content:center;opacity:0}
+#cmt .hd{position:absolute;left:0;right:0;top:110px;text-align:center;font-family:"Inter Display",sans-serif;font-weight:800;font-size:56px;letter-spacing:-.04em;color:#1b1f22;line-height:1}
+#cmt .ln{position:absolute;left:0;right:0;top:250px;height:3px;background:#eef0f1}
+#cmt .row{position:absolute;left:28px;right:28px;display:flex;gap:16px;align-items:flex-start;opacity:0}
+#cmt .av{width:64px;height:64px;border-radius:50%;flex:none}
+#cmt .tx{font-size:30px;font-weight:600;color:#1b1f22;line-height:1.25}
+#cmt .tx b{display:block;font-size:24px;color:#5f6b70;font-weight:700}
+#cin{position:absolute;left:28px;right:28px;top:780px;height:96px;border-radius:48px;border:3px solid #1AA6A0;display:flex;align-items:center;padding:0 16px 0 30px;font-size:30px;white-space:nowrap;font-weight:600;color:#1b1f22;justify-content:space-between}
+#cin u{text-decoration:none;color:#8a9599}
+#post{padding:14px 24px;border-radius:30px;background:#1AA6A0;color:#fff;font-weight:800;font-size:28px}
+
+/* captions */
+#cap{left:60px;top:220px;width:860px;font-weight:800;font-size:60px;line-height:1.06;letter-spacing:-.035em;color:#fff;z-index:20}
+#cap span{color:#45D9D1}
+#cap span.r{color:#FF6B66}
+#cap em{font-style:normal;background:rgba(11,13,14,.86);padding:4px 20px 8px;border-radius:16px;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.28}
+/* hook */
+#HT{z-index:18}
+#hk1{left:60px;top:215px;width:960px;white-space:nowrap;font-size:140px;line-height:.9;color:#0B0D0E}
+#hk2{left:62px;top:352px;width:960px;white-space:nowrap;font-size:140px;line-height:.9;color:#0B0D0E}
+#hk3{left:60px;top:520px;padding:6px 34px 18px;border:12px solid #E5484D;border-radius:26px;background:#fff;white-space:nowrap;font-size:160px;line-height:.95;color:#E5484D;box-shadow:0 20px 60px rgba(160,20,20,.25)}
+/* re-hook */
+#RH{inset:0;z-index:19;opacity:0;background:rgba(11,13,14,.62)}
+#rh{left:60px;top:700px;width:880px;text-align:center;font-size:140px;line-height:.92;color:#fff}
+/* end */
+#E{inset:0;background:#0B0D0E;clip-path:inset(100% 0 0 0);border-top:14px solid #45D9D1;z-index:30}
+#ep{left:60px;top:230px;width:900px;font-size:132px;line-height:.92;color:#45D9D1}
+#ep2{left:64px;top:500px;width:860px;font-size:70px;line-height:1.02;color:#fff}
+#elogo{left:330px;top:1180px;width:420px}
+#e3{left:150px;width:780px;top:1350px;height:110px;border-radius:99px;background:#45D9D1;color:#07090A;font-weight:800;font-size:46px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center}
+#e4{left:60px;width:900px;text-align:center;top:1480px;font-weight:800;font-size:42px;color:#fff;letter-spacing:-.02em}
+</style></head><body>
+
+<!-- CAFE -->
+<div class="abs scene" id="CA">
+  <div class="cwall"></div>
+  <div class="tiles"></div>
+  <div id="csign">Sam's Cafe</div>
+  <div id="board"><b>Today</b>Flat white<br>Bacon roll<br>Builder's tea<br>Toastie</div>
+  <div id="clock"><div class="tick"></div><div class="tick" style="transform:rotate(90deg)"></div><div class="tick" style="transform:rotate(180deg)"></div><div class="tick" style="transform:rotate(270deg)"></div><i id="hh"></i><i id="mh"></i><em></em></div>
+  <svg class="ch" id="samA" viewBox="0 0 400 600" width="640" height="960" style="left:220px;top:760px"></svg>
+  <svg id="steam" viewBox="0 0 80 120"><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"><path id="st1" d="M25 110 Q10 80 25 55 Q40 30 25 5"/><path id="st2" d="M55 110 Q40 80 55 55 Q70 30 55 5"/></g></svg>
+  <div id="mach"></div>
+  <div id="jar">TIPS</div>
+  <div id="counter"></div>
+  <svg class="ch" id="qa" viewBox="0 0 400 600" width="300" height="450" style="left:430px;top:1040px;opacity:0"></svg>
+  <svg class="ch" id="qb" viewBox="0 0 400 600" width="300" height="450" style="left:290px;top:1060px;opacity:0"></svg>
+  <svg class="ch" id="qc" viewBox="0 0 400 600" width="300" height="450" style="left:140px;top:1040px;opacity:0"></svg>
+  <svg class="ch" id="qd" viewBox="0 0 400 600" width="200" height="300" style="left:250px;top:1230px;opacity:0"></svg>
+  <svg class="ch" id="qe" viewBox="0 0 400 600" width="300" height="450" style="left:-10px;top:1050px;opacity:0"></svg>
+  <svg class="ch" id="rivA" viewBox="0 0 400 600" width="560" height="840" style="left:0;top:860px;opacity:0"></svg>
+  <div id="ring1"></div>
+  <div class="bub" id="fw" style="left:40px;top:860px">"Flat white, please."</div>
+  <div class="bub" id="ow" style="left:560px;top:700px">"Ouch."</div>
+  <div id="blushR"></div>
+  <div id="sunA"></div>
+  <div id="nightA"></div>
+  <div id="lamp"></div>
+</div>
+
+<!-- STREET -->
+<div class="abs scene" id="ST">
+  <div class="sky"></div><div class="sun"></div>
+  <div id="shopS"><div class="sg">Sam's Cafe</div><div class="wn"></div><div class="op">OPEN</div><div class="dr"></div></div>
+  <div id="shopB"><div class="sg">BEAN MACHINE</div><div class="aw"></div><div class="gl" style="left:40px"></div><div class="gl" style="left:300px"></div></div>
+  <div class="pave"></div>
+  <div class="road"><i style="left:40px"></i><i style="left:280px"></i><i style="left:520px"></i><i style="left:760px"></i><i style="left:1000px"></i></div>
+  <svg class="ch" id="samS" viewBox="0 0 400 600" width="400" height="600" style="left:-40px;top:1000px"></svg>
+  <svg class="ch" id="wB" viewBox="0 0 400 600" width="320" height="480" style="left:0;top:1030px"></svg>
+  <svg class="ch" id="wN" viewBox="0 0 400 600" width="320" height="480" style="left:0;top:1040px"></svg>
+  <svg class="ch" id="wP" viewBox="0 0 400 600" width="320" height="480" style="left:0;top:1030px"></svg>
+  <svg class="ch" id="wK" viewBox="0 0 400 600" width="210" height="315" style="left:0;top:1200px"></svg>
+</div>
+
+<!-- PHONE -->
+<div class="abs" id="ph">
+  <div class="abs" id="notch"></div>
+  <div class="abs" id="scr">
+    <div class="abs ps" id="lst">
+      <div class="sbar"><i></i><span id="q0"></span></div>
+      <div class="card" id="card0"><div class="t">Sam's Cafe</div><div class="u"><span class="stars">★★★★★</span> 4.8 · Cafe</div>
+        <div class="pstrip"><div class="mini"><i></i><b></b></div><div class="mini" style="background:#E2C59A"><i></i><b></b></div><div class="mini"><i></i><b></b></div></div>
+        <div id="hrs0">Opens 11:00</div>
+        <div id="hrs0s">Closed now</div>
+      </div>
+    </div>
+    <div class="abs ps" id="fix">
+      <div class="card" style="top:110px"><div class="t">Sam's Cafe</div><div class="u"><span class="stars">★★★★★</span> 4.8 · Cafe</div>
+        <span id="openB">● Opens 7:00</span>
+        <div id="hrs">Mon to Sat · 7:00 to 15:00</div>
+        <div id="fgrid"><div class="mini"><i></i><b></b></div><div class="mini" style="background:#E2C59A"><i></i><b></b></div><div class="mini" style="background:#E2C59A"><i></i><b></b></div><div class="mini"><i></i><b></b></div></div>
+        <div id="bookB">Order ahead</div>
+      </div>
+    </div>
+    <div class="abs ps" id="cmt">
+      <div class="hd">What's your<br>trade?</div>
+      <div class="ln"></div>
+      <div class="row" id="myc" style="top:290px"><div class="av" style="background:#45D9D1"></div><div class="tx"><b>you</b><span id="myt">plumber</span></div></div>
+      <div id="cin"><span id="ct"></span><span id="post">Post</span></div>
+    </div>
+    <div class="tap" id="tap"></div>
+  </div>
+</div>
+
+<div class="abs" id="HT" style="inset:0">
+  <div class="abs disp" id="hk1">Open at 7.</div>
+  <div class="abs disp" id="hk2">Google says</div>
+  <div class="abs disp" id="hk3">11am.</div>
+</div>
+<div class="abs" id="RH"><div class="abs disp" id="rh">And then it got worse.</div></div>
+<div class="abs" id="cap"></div>
+
+<div class="abs" id="E">
+  <div class="abs disp" id="ep">What's your trade?</div>
+  <div class="abs disp" id="ep2">Comment it. I'll tell you the one thing to check.</div>
+  <svg class="ch" id="samE" viewBox="0 0 400 440" width="400" height="440" style="left:340px;top:740px;overflow:hidden"></svg>
+  <img class="abs" id="elogo" src="../../brand/logo-light.svg">
+  <div class="abs" id="e3">Comment your trade below</div>
+  <div class="abs" id="e4">@cyrusdigital</div>
+</div>
+
+<script src="people.js"></script>
+<script>
+const OFF=0.2;
+const sb=document.createElement('div');sb.id='sb';$('scr').appendChild(sb);
+function tapAt(tv,a,x,y){const k=p(tv,a,a+0.45);const el=$('tap');if(tv>=a&&tv<a+0.45){el.style.opacity=1-k;el.style.left=x+'px';el.style.top=y+'px';el.style.transform=`scale(${0.4+1.1*k})`;}}
+const CAP=[[2.39,'But mornings are <span>dead quiet.</span>'],[4.49,'So he googles <span>himself.</span>'],[6.34,'Opens at <span class="r">eleven.</span>'],[7.53,'<span>Brilliant.</span>'],
+[8.39,'So the early crowd,'],[9.60,'builders, nurses, <span>the school run,</span>'],[11.82,'all walk <span>straight past.</span>'],[13.46,'To Bean Machine,'],[14.37,'<span>across the road.</span>'],[15.45,''],
+[17.72,'The Bean Machine owner <span>pops in.</span>'],[19.47,'With a <span>coffee.</span>'],[20.41,'For <span>Sam.</span>'],[21.41,'"Thought you\'d be <span>gasping, mate.</span>"'],[23.07,'"You don\'t open <span class="r">till eleven."</span>'],
+[24.77,'That night,'],[25.45,'Sam <span>sorts it.</span>'],[26.79,'<span>Real hours.</span>'],[27.72,'Fresh photos.'],[28.91,'An <span>order ahead</span> button.'],
+[30.60,'Seven next morning,'],[31.82,"there's a <span>queue.</span>"],[32.77,"And the Bean Machine bloke's <span>in it.</span>"],[34.74,'<span>Comment your trade.</span>'],[35.81,"I'll tell you the <span>one thing to check.</span>"],[37.7,'']];
+const END=37.7;
+function clockAt(tv){ // minutes after midnight
+  if(tv<2.39)return 7*60+40;
+  if(tv<8.39)return 7*60+40+45*eio(p(tv,2.39,4.3));
+  if(tv<24.77)return 7*60+35+p(tv,17.72,24.77)*4;
+  if(tv<30.6)return 23*60+45+p(tv,24.77,30.6)*6;
+  return 7*60+p(tv,30.6,37.7)*3;
+}
+window.render=function(t){
+  const tv=t-OFF; const breathe=Math.sin(t*2.2)*4;
+  const inST=(tv>=8.39&&tv<17.72);
+  const inCA=!inST;
+  $('CA').style.opacity=inCA?1:0; $('ST').style.opacity=inST?1:0;
+
+  /* ===== CAFE ===== */
+  if(inCA){
+    const night=tv>=24.77&&tv<30.6, morn=tv>=30.6, visit=tv>=17.72&&tv<24.77;
+    $('csign').style.opacity=tv<2.3?0:1; $('board').style.opacity=tv<2.3?0:1;
+    $('nightA').style.opacity=night?1:0; $('lamp').style.opacity=night?1:0; $('sunA').style.opacity=morn?1:0;
+    const m=clockAt(tv); $('mh').style.transform=`rotate(${(m%60)*6}deg)`; $('hh').style.transform=`rotate(${(m/60%12)*30}deg)`;
+    $('st1').style.transform=`translateY(${-((t*30)%20)}px)`; $('st2').style.transform=`translateY(${-((t*30+10)%20)}px)`;
+    $('steam').style.opacity=night?0:0.8;
+    // Sam
+    let o={dy:breathe,mouth:'smile',brow:4,tilt:3,ex:12,ey:-6,eye:blinkAt(t,0.4),lh:[150,470],rh:[300,330],rp:['cupS',0,-20,6],blush:.3};
+    if(tv<2.39)Object.assign(o,{mouth:'bigo',brow:14,browY:-12,ex:0,ey:18,lh:[170,470],rh:[240,470],rp:null,mid:['phoneglow',205,440,0],tilt:-3+Math.sin(t*5)*1.5});
+    if(tv>=2.39&&tv<4.49)Object.assign(o,{mouth:'flat',brow:-4,ex:26+Math.sin(t*2)*6,ey:-2,tilt:-3,rh:[280,420],rp:['cupS',0,-20,6]});
+    if(tv>=3.25&&tv<4.49)Object.assign(o,{ex:-24,ey:-14,brow:-8});
+    if(tv>=4.49&&tv<8.39)Object.assign(o,{mouth:'flat',brow:0,ex:0,ey:18,lh:[170,470],rh:[240,470],rp:null,mid:['phoneglow',205,440,0],tilt:-2});
+    if(tv>=6.34&&tv<7.53)Object.assign(o,{mouth:'bigo',brow:16,browY:-14});
+    if(tv>=7.53&&tv<8.39)Object.assign(o,{mouth:'flat',brow:-14,browY:6,eye:0.45,ex:-18,ey:0,tilt:6,blush:.2});
+    if(visit){
+      Object.assign(o,{mouth:'smile',brow:4,ex:-22,ey:-2,lh:[150,470],rh:[250,470],rp:null,mid:null,tilt:-3});
+      if(tv>=19.47)Object.assign(o,{mouth:'o',brow:12,browY:-10});
+      if(tv>=20.41)Object.assign(o,{mouth:'smile',brow:6,browY:-2,lh:[110,360],lp:['cupB',0,-20,-6]});
+      if(tv>=21.41)Object.assign(o,{mouth:'flat',brow:-6,browY:2});
+      if(tv>=23.07)Object.assign(o,{mouth:'bigo',brow:-16,browY:6,tilt:6,blush:.7,ex:-6});
+    }
+    if(night)Object.assign(o,{rp:null,lp:null,lh:[170,470],rh:[240,470],mid:['phoneglow',205,440,0],ex:0,ey:18,mouth:tv>=25.45?'grin':'flat',brow:tv>=25.45?-6:0,browY:tv>=25.45?2:0,tilt:2,blush:.25});
+    if(morn)Object.assign(o,{mouth:'grin',brow:8,browY:-6,ex:-16,ey:-2,mid:null,lp:null,lh:[110,330],rh:[300,330],rp:['cupS',0,-20,6],tilt:-3,blush:.35});
+    if(tv>=32.77&&tv<34.74)Object.assign(o,{mouth:'o',brow:14,browY:-10,ex:-26});
+    if(tv>=33.6&&tv<34.74)Object.assign(o,{mouth:'grin',brow:-4,browY:0});
+    if(tv>=34.74)Object.assign(o,{mouth:'smile',rh:[240,470],lh:[170,470],rp:null});
+    draw('samA','sam',o);
+    const sa=$('samA'); sa.style.transformOrigin='0 0';
+    if(morn){sa.style.transform=`translate(400px,200px) scale(.62)`;}
+    else if(visit){const k=eo(p(tv,17.72,18.2));sa.style.transform=`translateX(${170*k}px)`;}
+    else if(tv>=4.49&&tv<8.39){const k=eo(p(tv,4.49,4.9))*(1-eio(p(tv,8.1,8.39)));sa.style.transform=`translateX(${-330*k}px)`;}
+    else if(night){const k=eo(p(tv,26.3,26.7))*(1-eio(p(tv,30.3,30.6)));sa.style.transform=`translateX(${-330*k}px)`;}
+    else sa.style.transform='none';
+    // rival visit
+    $('rivA').style.opacity=visit?1:0;
+    if(visit){
+      let r={dy:breathe,mouth:'grin',brow:8,browY:-6,ex:18,ey:-2,eye:blinkAt(t,1.3),lh:[150,470],rh:[300,330],rp:['cupB',0,-20,6],tilt:4,blush:.3};
+      if(tv>=19.47&&tv<20.41)Object.assign(r,{rh:[350,300],tilt:6});
+      if(tv>=20.41)Object.assign(r,{rh:[290,470],rp:null});
+      if(tv>=21.41)Object.assign(r,{mouth:Math.sin(t*14)>0?'talk':'grin',lh:[110,300],tilt:Math.sin(t*3)*3});
+      if(tv>=23.07)Object.assign(r,{mouth:'grin',brow:12,browY:-10,lh:[150,470],rh:[320,260],tilt:8});
+      draw('rivA','rival',r);
+      const k=eo(p(tv,17.72,18.3)); $('rivA').style.transform=`translateX(${(1-k)*-640}px) translateY(${Math.abs(Math.sin(t*9))*(k<1?-14:0)}px)`;
+    }
+    $('blushR').style.opacity=tv>=23.07&&tv<24.77?0.6+0.4*Math.sin(t*8):0;
+    const ow=eb(p(tv,23.6,23.9)); $('ow').style.opacity=win(tv,23.6,24.77,0.1); $('ow').style.transform=`scale(${0.6+0.4*ow}) rotate(4deg)`;
+    // morning queue
+    ['qa','qb','qc','qd','qe'].forEach(id=>$(id).style.opacity=0);
+    if(morn){
+      const Q=[['qa','builder',30.65],['qb','nurse',31.82],['qc','parent',31.95],['qd','kid',32.05],['qe','rival',32.77]];
+      Q.forEach(([id,who,a],i)=>{
+        const happy=i<4;
+        let q={dy:breathe+Math.abs(Math.sin(t*5+i))*-6,mouth:happy?(i%2?'grin':'smile'):'grin',brow:4,ex:22,ey:-4,eye:blinkAt(t,i*0.7),tilt:Math.sin(t*2+i)*3,lh:[150,470],rh:[250,470],blush:.35};
+        if(id==='qe')Object.assign(q,{mouth:tv>=33.6?'smile':'grin',brow:10,browY:-8,ex:20,ey:-2,blush:.6,rh:[320,250+Math.sin(t*9)*20],tilt:-6});
+        draw(id,who,q);
+        const k=eo(p(tv,a,a+0.4)); $(id).style.opacity=p(tv,a,a+0.06); $(id).style.transform=`translateX(${(1-k)*-500}px)`;
+      });
+    }
+    $('ring1').style.opacity=win(tv,33.2,34.74,0.15)*(0.7+0.3*Math.sin(t*10));
+    const fw=eb(p(tv,33.6,33.9)); $('fw').style.opacity=win(tv,33.6,34.74,0.12); $('fw').style.transform=`scale(${0.6+0.4*fw})`;
+    $('CA').style.filter=tv>=34.65?`brightness(${1-0.5*p(tv,34.65,35.0)})`:'none';
+  }
+
+  /* ===== STREET ===== */
+  if(inST){
+    const lookX=tv<11.8?24:(tv<13.4?34:40);
+    draw('samS','sam',{dy:breathe,mouth:tv<11.82?'flat':'frown',brow:-8,browY:2,ex:lookX,ey:-2,eye:blinkAt(t,0.6),lh:[150,470],rh:[300,340],rp:['cupS',0,-20,6],tilt:-5,blush:.4});
+    const sk=eo(p(tv,8.39,8.8)); $('samS').style.transform=`translateX(${(1-sk)*-260}px)`;
+    const W=[['wB','builder',8.45,0],['wN','nurse',9.6,0],['wP','parent',10.2,0],['wK','kid',10.2,90]];
+    W.forEach(([id,who,a,dx],i)=>{
+      const k=p(tv,a,a+3.4); const x=lerp(-380,720,k)+dx;
+      const walking=k>0&&k<1;
+      draw(id,who,{dy:(walking?Math.abs(Math.sin(t*8+i))*-14:0)+breathe,mouth:i===3?'grin':'smile',brow:4,ex:26,ey:-4,eye:blinkAt(t,i*0.9),tilt:walking?Math.sin(t*8+i)*3:0,lh:[150,470+(walking?Math.sin(t*8+i)*14:0)],rh:[250,470-(walking?Math.sin(t*8+i)*14:0)],blush:.35});
+      $(id).style.transform=`translateX(${x}px)`; $(id).style.opacity=k<=0?0:1-p(x,560,700);
+    });
+    $('shopB').style.transform=`scale(${1+0.025*eb(p(tv,13.46,13.8))*(1-p(tv,14.2,14.6))})`; $('shopB').style.transformOrigin='50% 100%';
+    $('ST').style.transform=`scale(${1+0.04*p(tv,8.39,15.7)})`; $('ST').style.transformOrigin='30% 70%';
+  }
+
+  /* ===== PHONE ===== */
+  let phIn=0, phX=330, phY=380, phS=.86;
+  if(tv>=4.49&&tv<8.39)phIn=eo(p(tv,4.49,4.9))*(1-eio(p(tv,8.1,8.39)));
+  if(tv>=26.3&&tv<30.6)phIn=eo(p(tv,26.3,26.7))*(1-eio(p(tv,30.3,30.6)));
+  if(tv>=34.65){phIn=eo(p(tv,34.65,35.05));phX=250;phY=330;phS=0.94;}
+  $('ph').style.opacity=phIn>0.001?1:0; $('ph').style.transformOrigin='0 0';
+  $('ph').style.transform=`translate(${phX-205}px,${phY-300+(1-phIn)*1900}px) translate(205px,300px) rotate(${2+Math.sin(t*0.8)*0.8}deg) scale(${phS})`;
+  const screens=[['lst',4.49,8.5],['fix',26.3,30.7],['cmt',34.65,99]];
+  ['lst','fix','cmt'].forEach(id=>$(id).style.opacity=0);
+  screens.forEach(([id,a,b])=>{if(tv>=a&&tv<b){const el=$(id);el.style.opacity=1;const s=eo(p(tv,a,a+0.25));el.style.transform=`translateX(${(1-s)*120}px)`;}});
+  $('tap').style.opacity=0;
+  sb.textContent=tv<24.77?'07:41':(tv<30.6?'23:47':'07:02');
+  // search + wrong hours
+  $('q0').innerHTML=typed("sam's cafe",p(tv,4.95,5.9))+(tv<6.0?'<span class="caret"></span>':'');
+  const c0=eo(p(tv,5.95,6.25)); show($('card0'),p(tv,5.95,6.05),(1-c0)*30);
+  const h0=eb(p(tv,6.34,6.64)); show($('hrs0'),p(tv,6.34,6.4),0,(1.8-0.8*h0)*(tv>=7.53?1+0.05*Math.abs(Math.sin((tv-7.53)*9)):1),(1-h0)*-4);
+  const h1=eo(p(tv,6.9,7.2)); show($('hrs0s'),h1,(1-h1)*14);
+  // fix listing
+  const ob=eb(p(tv,26.79,27.09)); show($('openB'),p(tv,26.79,26.85),0,0.6+0.4*ob);
+  const hr=eo(p(tv,27.0,27.3)); show($('hrs'),hr,(1-hr)*20);
+  document.querySelectorAll('#fgrid .mini').forEach((el,i)=>{const a=27.72+i*0.12;const k=eb(p(tv,a,a+0.3));show(el,p(tv,a,a+0.06),0,0.5+0.5*k);});
+  const bb=eb(p(tv,28.91,29.24)); show($('bookB'),p(tv,28.91,29.0),0,(0.7+0.3*bb)*(1+0.04*Math.sin(Math.max(0,tv-29.4)*7)));
+  tapAt(tv,29.8,245,800);
+  // comment box
+  const word='plumber'; const posted=tv>=36.4;
+  $('ct').innerHTML=posted?'<u>Add a comment...</u>':(tv<35.0?'<u>Add a comment...</u>':typed(word,p(tv,35.0,35.9))+'<span class="caret" style="opacity:'+(Math.sin(t*8)>0?1:0)+'"></span>');
+  tapAt(tv,36.25,400,828);
+  const mc=eb(p(tv,36.4,36.7)); show($('myc'),p(tv,36.4,36.45),(1-mc)*40);
+
+  /* ===== hook ===== */
+  $('HT').style.opacity=tv<2.39?1-p(tv,2.2,2.39):0;
+  $('hk1').style.transformOrigin='0 0';$('hk1').style.transform=`scale(${1.03-0.03*eo(p(t,0,0.5))+0.01*Math.sin(t*6)})`;
+  $('hk2').style.transformOrigin='0 0';$('hk2').style.transform=`translateX(${(1-eo(p(t,0,0.4)))*40}px)`;
+  const st=eb(p(t,0,0.35)); const sl=eb(p(t,0.7,1.0));
+  $('hk3').style.transformOrigin='30% 50%';$('hk3').style.transform=`rotate(${-5+Math.sin(t*7)*1.5}deg) scale(${(1.12-0.12*st)*(t>=0.7?1.1-0.1*sl:1)})`;
+  /* ===== re-hook ===== */
+  const rk=eb(p(tv,15.69,16.0)); $('RH').style.opacity=win(tv,15.69,17.72,0.12); $('rh').style.transform=`scale(${0.6+0.4*rk}) rotate(${-3*rk}deg)`;
+  setCap(tv,CAP,2.39,END);
+  /* ===== end card ===== */
+  const w=eio(p(tv,END,END+0.3)); $('E').style.clipPath=`inset(${(1-w)*100}% 0 0 0)`;
+  const e0=eb(p(tv,END+0.2,END+0.55)); show($('ep'),p(tv,END+0.2,END+0.3),0,0.7+0.3*e0);
+  const e2=eo(p(tv,END+0.6,END+0.95)); show($('ep2'),e2,(1-e2)*40);
+  draw('samE','sam',{dy:breathe,lh:[110,250],rh:[290,250],mouth:'grin',brow:8,browY:-6,ey:0,eye:blinkAt(t,0.5),tilt:-4,blush:.4});
+  const be=eo(p(tv,END+0.8,END+1.2)); show($('samE'),be,(1-be)*80);
+  const lg=eb(p(tv,END+1.1,END+1.45)); show($('elogo'),p(tv,END+1.1,END+1.2),(1-lg)*30);
+  const e3=eb(p(tv,END+1.4,END+1.7)); show($('e3'),p(tv,END+1.4,END+1.5),0,0.7+0.3*e3*(1+0.03*Math.sin(Math.max(0,t-END-1.9)*6)));
+  const e4=eo(p(tv,END+1.65,END+1.95)); show($('e4'),e4,(1-e4)*20);
+};
+render(0);
+</script>
+</body></html>
