@@ -1,7 +1,7 @@
 # Cyrus daily reel playbook
 
 The daily scheduled task reads this file every morning. It makes one new reel for Instagram @cyrusdigital,
-entirely in code, and schedules it for the posting time below (Europe/London).
+entirely in code, and posts it straight away through Make.com (see How to post) close to the posting time below (Europe/London).
 
 Posting time: 09:00
 (Kept at 09:00 in the 21 Nov, 25 Nov and 28 Nov reviews: 4 followers, so no online_followers data yet. The 18:01 and 09:14 posts did
@@ -222,7 +222,7 @@ Older bank:
   6. creative_execute_sandbox mixing reel.mp4 + vo.mp3 (sfx bed about -16 dB under the voice, voice loudnorm -14 LUFS,
      200ms voice delay, last frame held if the voice runs long) into $OUT/reel-vo.mp4.
   7. creative_add_flow_node composition (eleven_composition) from that output, creative_run_flow_nodes, then
-     creative_get_generations for full_res_url (content.mp4?Expires=...). That URL is the media_url for posting.
+     creative_get_generations for full_res_url (content.mp4?Expires=...). That URL is the video_url in the Make job file.
 - Fallback: if any voice step fails after one retry, post the sfx-only jsdelivr reel and log "VO failed: <reason>".
   Never skip the day's post because of the voiceover.
 
@@ -238,12 +238,19 @@ Older bank:
   `ffmpeg -i video.mp4 -i sfx.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart reels/DATE.mp4`
 - Check: ffprobe shows h264 1080x1920 30fps with an aac track. Keep it under 15 MB.
 
-## How to post
-1. Commit src/DATE/ and reels/DATE.mp4, append the posts.md line, push to main.
-2. Get the commit SHA. Media URL: https://cdn.jsdelivr.net/gh/bardiaepic-hub/cyrus-reels@<SHA>/reels/DATE.mp4
-   (raw.githubusercontent.com does NOT work: wrong content type.)
-3. Supermetrics manage_social_media: action publish, ds_id IGI, account_id 17841473153686231, content_type VIDEO,
-   media_url = the ElevenLabs full_res_url (or the jsdelivr URL in the fallback), caption, timezone Europe/London,
-   publish_at "DATE T<Posting time>" only if the link's Expires is 30+ min after it and it is 6+ min away, else post now,
-   platform_options {"share_to_feed": true, "thumb_offset": 0}. Run with validate_only true first, then for real.
-4. Before scheduling, check manage_social_media status (no ids) to make sure nothing is already scheduled for that date.
+## How to post (Make.com, set by Mr. Abasi on 29 Nov 2026; Supermetrics is gone, its trial ended)
+Do NOT use any Supermetrics tool to post or to check what is scheduled. Instagram posting goes through Make.com:
+a job file in queue/ is picked up by the "Publish reels" GitHub Action (.github/workflows/publish.yml), which sends it
+to the Make webhook (repo secret MAKE_IG_WEBHOOK). The Make scenario "Cyrus reel post (Instagram)" posts it as a reel on
+@cyrusdigital straight away (no scheduling; the daily task runs at 08:31 so the reel lands close to 09:00).
+1. Commit src/DATE/ and reels/DATE.mp4, push to main, get the commit SHA (needed for the ElevenLabs mix in Voiceovers).
+2. Before posting, check posts.md, queue/ and queue/done/ so there is no reel line or job for today already.
+3. Write queue/DATE.json (valid JSON):
+   {"video": "reels/DATE.mp4", "video_url": "<ElevenLabs full_res_url, exactly as given>", "caption": "<caption>", "instagram": true, "tiktok": false}
+   Fallback (voice mix failed): leave "video_url" out, and the workflow sends the jsdelivr link of the repo file at that commit.
+4. Append the posts.md line (date | style | hook | voiceover | caption first line | format | length | sales CTA | experiment |
+   "posted via Make"), commit queue/DATE.json and posts.md together, push to main. That push starts the action.
+5. After about 90 seconds, git pull and read results/DATE.json. "instagram": {"http": 200, "reply": "Accepted"} means Make got it
+   and is posting. Not there yet: wait 60s and pull again, up to 4 times. Any other http code, or no "instagram" entry, is a
+   failure: tell Mr. Abasi, with the ElevenLabs link and the caption so he can post it by hand in Business Suite.
+6. Stats for reviews: no stats source right now (Supermetrics ended). Reviews are skipped until one exists.
