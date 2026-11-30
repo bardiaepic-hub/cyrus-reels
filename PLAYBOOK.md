@@ -160,6 +160,8 @@ reels that flopped): "Everyone says your website is great.", "POV: booking you a
 (review 28 Nov) Winners: "He googled his own barbershop. 7th." and "Wrong photos. Wrong garage." Short beats that name the
 owner's problem. Use these first:
 - She's open. Google says CLOSED. (used 28 Nov)
+- Open at 7. Google says 11am. (used 29 Nov)
+- Google sends her customers NEXT DOOR. (used 30 Nov)
 - Wrong hours. Wrong day. Wrong shop.
 - She booked a table. At her rival's.
 - Five stars. Zero bookings.
