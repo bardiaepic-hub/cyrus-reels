@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1a1612}
+body{font-family:"Inter",sans-serif;color:#fff;position:relative;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+.disp{font-family:"Inter Display","Inter",sans-serif;font-weight:800;letter-spacing:-.05em}
+.scene{inset:0;opacity:0;overflow:hidden}
+svg.ch{position:absolute;overflow:visible}
+
+/* FLOWER SHOP */
+.fwall{position:absolute;inset:0;background:linear-gradient(180deg,#F8EFE6,#F1E2D3 1300px)}
+.fwall:after{content:"";position:absolute;left:0;right:0;top:0;height:1480px;background:repeating-linear-gradient(90deg,rgba(94,127,91,.07) 0 60px,transparent 60px 120px)}
+#fsign{position:absolute;left:230px;top:430px;width:620px;height:130px;border-radius:24px;background:#5E7F5B;color:#F8EFE6;font-family:Georgia,serif;font-style:italic;font-size:74px;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.wr{position:absolute;width:220px;height:240px}
+#counter{position:absolute;left:0;right:0;top:1480px;bottom:0;background:#9B6B47;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 4px,transparent 4px 120px);z-index:3}
+#counter:before{content:"";position:absolute;left:0;right:0;top:0;height:36px;background:#7a5136}
+.bkt{position:absolute;width:250px;height:330px;z-index:3}
+#tumb{position:absolute;left:0;top:1340px;width:150px;height:150px;z-index:4;opacity:0}
+#nightA{position:absolute;inset:0;background:rgba(18,16,48,.62);opacity:0;z-index:4}
+#lamp{position:absolute;left:470px;top:150px;width:140px;height:140px;border-radius:50%;background:#FFD88A;box-shadow:0 0 200px 100px rgba(255,216,138,.35);opacity:0;z-index:4}
+#sunA{position:absolute;inset:0;background:radial-gradient(circle at 15% 10%,rgba(255,240,200,.6),transparent 60%);opacity:0;z-index:4}
+#grA{z-index:2}
+#rivA,#qa,#qb,#qc,#qe{z-index:5}
+.bub{position:absolute;background:#fff;color:#1b1f22;border-radius:40px;font-weight:800;letter-spacing:-.02em;padding:24px 34px;font-size:52px;opacity:0;z-index:7;white-space:nowrap;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+#tag{position:absolute;left:40px;top:830px;width:420px;padding:26px 30px;border-radius:18px;background:#FFF8EC;color:#1b1f22;font-family:Georgia,serif;font-style:italic;font-size:44px;line-height:1.2;opacity:0;z-index:7;box-shadow:0 20px 50px rgba(0,0,0,.2);border:4px dashed #5E7F5B}
+#ring1{position:absolute;left:0;top:1000px;width:330px;height:540px;border:10px solid #FFD65A;border-radius:40px;opacity:0;z-index:6}
+#blushR{position:absolute;inset:0;background:radial-gradient(circle at 70% 60%,rgba(229,72,77,.28),transparent 55%);opacity:0;z-index:4}
+
+/* STREET */
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,#CFE6F2,#EEF5F1 700px,#EEF5F1)}
+.cloud{position:absolute;width:220px;height:70px;border-radius:40px;background:#fff;opacity:.9}
+#shopG{position:absolute;left:0;top:640px;width:500px;height:720px;background:#5E7F5B}
+#shopG .sg{position:absolute;left:24px;top:40px;width:452px;height:110px;border-radius:24px;background:#F8EFE6;color:#4b6849;font-family:Georgia,serif;font-style:italic;font-size:60px;display:flex;align-items:center;justify-content:center}
+#shopG .wn{position:absolute;left:24px;top:200px;width:270px;height:300px;background:linear-gradient(160deg,#eef4ec,#c9dbc6);border:8px solid #3f5a3d;overflow:hidden}
+#shopG .dr{position:absolute;left:330px;top:200px;width:146px;height:520px;background:#3f5a3d}
+#shopP{position:absolute;left:520px;top:600px;width:560px;height:760px;background:#E37A9B}
+#shopP .sg{position:absolute;left:30px;top:40px;width:500px;height:120px;border-radius:16px;background:#fff;color:#b84d70;font-family:"Inter Display",sans-serif;font-weight:800;font-size:68px;letter-spacing:-.04em;display:flex;align-items:center;justify-content:center}
+#shopP .aw{position:absolute;left:0;right:0;top:180px;height:60px;background:repeating-linear-gradient(90deg,#fff 0 56px,#b84d70 56px 112px)}
+#shopP .gl{position:absolute;top:290px;width:220px;height:300px;background:linear-gradient(160deg,#FFF0F4,#F7C6D5);border:8px solid #9e3f5e}
+#bigpin{position:absolute;left:715px;top:300px;width:200px;height:270px;z-index:4;opacity:0}
+.pave{position:absolute;left:0;right:0;top:1360px;height:60px;background:#C9C4BE}
+.road{position:absolute;left:0;right:0;top:1420px;bottom:0;background:#4A4E54}
+.road i{position:absolute;top:150px;width:120px;height:16px;background:#E8E8E8;border-radius:8px}
+
+/* PHONE */
+#ph{left:205px;top:300px;width:530px;height:1000px;border-radius:78px;background:#1C2124;border:4px solid #2C3336;box-shadow:0 50px 120px rgba(0,0,0,.5);z-index:15}
+#scr{left:16px;top:16px;width:490px;height:960px;border-radius:62px;overflow:hidden;background:#fff;color:#1b1f22}
+#notch{left:185px;top:22px;width:120px;height:34px;border-radius:20px;background:#0b0d0e;z-index:5}
+.ps{inset:0;opacity:0;background:#fff}
+.tap{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:6px solid #1AA6A0;opacity:0;z-index:9}
+#sb{position:absolute;left:44px;top:18px;font-size:22px;font-weight:800;z-index:6;color:#1b1f22;font-variant-numeric:tabular-nums}
+.sbar{position:absolute;left:28px;top:90px;width:434px;height:84px;border-radius:42px;border:3px solid #dfe3e6;display:flex;align-items:center;padding:0 26px;gap:14px;font-size:32px;font-weight:600;color:#1b1f22}
+.sbar i{width:26px;height:26px;border:4px solid #8a9599;border-radius:50%;position:relative;flex:none}
+.sbar i:after{content:"";position:absolute;width:4px;height:12px;background:#8a9599;right:-6px;bottom:-9px;transform:rotate(-45deg)}
+.caret{display:inline-block;width:3px;height:36px;background:#1AA6A0;vertical-align:middle;margin-left:2px}
+.card{position:absolute;left:28px;top:200px;width:434px;border-radius:26px;padding:24px 26px;background:#f4f6f7}
+.card .t{font-weight:800;font-size:42px;letter-spacing:-.03em}
+.card .u{font-size:24px;color:#5f6b70;margin-top:6px;font-weight:600}
+.stars{color:#E8A33D;letter-spacing:2px}
+.pstrip{display:flex;gap:10px;margin-top:20px}
+.mini{flex:1;height:160px;border-radius:14px;position:relative;overflow:hidden;background:#E9F0E4}
+.mini svg{position:absolute;inset:0;width:100%;height:100%}
+.btns{display:flex;gap:12px;margin-top:22px}
+.btn{flex:1;height:84px;border-radius:42px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px}
+.btn.b{background:#1a73e8;color:#fff}
+.btn.w{background:#fff;color:#1a73e8;border:3px solid #c9d6e8}
+.map{position:absolute;left:28px;width:434px;border-radius:26px;overflow:hidden;background:#E3ECDD}
+.map .rd{position:absolute;background:#fff}
+.blk{position:absolute;width:160px;height:96px;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:22px;line-height:1.05;color:#fff;letter-spacing:-.01em}
+.blk.g{background:#5E7F5B}
+.blk.p{background:#E37A9B}
+.pin{position:absolute;width:70px;height:94px;margin-left:-35px;z-index:3}
+#mcard{position:absolute;left:28px;top:610px;width:434px;border-radius:26px;padding:22px 26px;background:#f4f6f7;opacity:0}
+#mcard .t{font-weight:800;font-size:36px;letter-spacing:-.03em}
+#mcard .u{font-size:26px;color:#5f6b70;font-weight:700;margin-top:4px}
+#wrongL{position:absolute;padding:8px 16px;border-radius:12px;background:#E5484D;color:#fff;font-weight:800;font-size:24px;opacity:0;z-index:4;white-space:nowrap}
+#rightL{position:absolute;padding:8px 16px;border-radius:12px;background:#18794e;color:#fff;font-weight:800;font-size:24px;opacity:0;z-index:4;white-space:nowrap}
+#fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+#fgrid .mini{height:120px;opacity:0}
+#bookB{margin-top:18px;height:96px;border-radius:48px;background:#5E7F5B;color:#fff;font-weight:800;font-size:36px;display:flex;align-items:center;justify-content:center;opacity:0}
+
+/* captions */
+#cap{left:60px;top:220px;width:860px;font-weight:800;font-size:60px;line-height:1.06;letter-spacing:-.035em;color:#fff;z-index:20}
+#cap span{color:#45D9D1}
+#cap span.r{color:#FF6B66}
+#cap em{font-style:normal;background:rgba(11,13,14,.86);padding:4px 20px 8px;border-radius:16px;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.28}
+/* hook */
+#HT{z-index:18}
+#hk1{left:60px;top:215px;width:960px;white-space:nowrap;font-size:140px;line-height:.9;color:#0B0D0E}
+#hk2{left:62px;top:352px;width:960px;white-space:nowrap;font-size:140px;line-height:.9;color:#0B0D0E}
+#hk3{left:60px;top:548px;padding:6px 34px 18px;border:12px solid #E5484D;border-radius:26px;background:#fff;white-space:nowrap;font-size:150px;line-height:.95;color:#E5484D;box-shadow:0 20px 60px rgba(160,20,20,.25)}
+#hpin{left:800px;top:470px;width:150px;height:200px}
+/* re-hook */
+#RH{inset:0;z-index:19;opacity:0;background:rgba(11,13,14,.62)}
+#rh{left:60px;top:700px;width:880px;text-align:center;font-size:140px;line-height:.92;color:#fff}
+/* end */
+#E{inset:0;background:#0B0D0E;clip-path:inset(100% 0 0 0);border-top:14px solid #45D9D1;z-index:30}
+#ep{left:60px;top:230px;width:900px;font-size:132px;line-height:.92;color:#45D9D1}
+#ep2{left:64px;top:520px;width:860px;font-size:88px;line-height:.98;color:#fff}
+#elogo{left:330px;top:1180px;width:420px}
+#e3{left:150px;width:780px;top:1350px;height:110px;border-radius:99px;background:#45D9D1;color:#07090A;font-weight:800;font-size:46px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center}
+#e4{left:60px;width:900px;text-align:center;top:1480px;font-weight:800;font-size:42px;color:#fff;letter-spacing:-.02em}
+</style></head><body>
+
+<!-- FLOWER SHOP -->
+<div class="abs scene" id="FS">
+  <div class="fwall"></div>
+  <div id="fsign">Grace's Flowers</div>
+  <svg class="wr" id="wr1" viewBox="-110 -120 220 240" style="left:50px;top:620px"></svg>
+  <svg class="wr" id="wr2" viewBox="-110 -120 220 240" style="left:810px;top:620px"></svg>
+  <svg class="wr" id="wr3" viewBox="-110 -120 220 240" style="left:810px;top:900px"></svg>
+  <svg class="ch" id="grA" viewBox="0 0 400 600" width="640" height="960" style="left:220px;top:760px"></svg>
+  <svg class="bkt" id="bk1" viewBox="0 0 250 330" style="left:20px;top:1170px"></svg>
+  <svg class="bkt" id="bk2" viewBox="0 0 250 330" style="left:820px;top:1170px"></svg>
+  <div id="counter"></div>
+  <svg id="tumb" viewBox="-75 -75 150 150"><g fill="none" stroke="#a5814f" stroke-width="7" stroke-linecap="round"><circle r="60"/><path d="M-50 -20 Q0 -70 50 -10 Q20 50 -40 30 Q-60 -10 -10 -40 Q40 -30 30 20 Q0 40 -20 10"/><path d="M-30 50 Q10 -10 55 25"/></g></svg>
+  <svg class="ch" id="qa" viewBox="0 0 400 600" width="300" height="450" style="left:430px;top:1040px;opacity:0"></svg>
+  <svg class="ch" id="qb" viewBox="0 0 400 600" width="300" height="450" style="left:290px;top:1060px;opacity:0"></svg>
+  <svg class="ch" id="qc" viewBox="0 0 400 600" width="300" height="450" style="left:140px;top:1040px;opacity:0"></svg>
+  <svg class="ch" id="qe" viewBox="0 0 400 600" width="320" height="480" style="left:-10px;top:1030px;opacity:0"></svg>
+  <svg class="ch" id="rivA" viewBox="0 0 400 600" width="560" height="840" style="left:0;top:860px;opacity:0"></svg>
+  <div id="ring1"></div>
+  <div class="bub" id="ow" style="left:560px;top:700px">"Ouch."</div>
+  <div id="tag">To Petal &amp; Co.<br>Cheers, love.<br>G x</div>
+  <div id="blushR"></div>
+  <div id="sunA"></div>
+  <div id="nightA"></div>
+  <div id="lamp"></div>
+</div>
+
+<!-- STREET -->
+<div class="abs scene" id="ST">
+  <div class="sky"></div><div class="cloud" style="left:90px;top:400px"></div><div class="cloud" style="left:640px;top:330px;width:160px"></div>
+  <div id="shopG"><div class="sg">Grace's Flowers</div><div class="wn"><svg id="gwin" viewBox="0 0 270 300" width="254" height="284"></svg></div><div class="dr"><svg id="gdoor" viewBox="-73 -80 146 160" width="146" height="160" style="position:absolute;left:0;top:30px"></svg></div></div>
+  <div id="shopP"><div class="sg">PETAL &amp; CO</div><div class="aw"></div><div class="gl" style="left:40px"></div><div class="gl" style="left:300px"></div></div>
+  <svg id="bigpin" viewBox="0 0 200 270"><ellipse cx="100" cy="258" rx="46" ry="10" fill="#000" opacity=".2"/><path d="M100 250 C60 180 10 140 10 90 A90 90 0 1 1 190 90 C190 140 140 180 100 250Z" fill="#E5484D"/><circle cx="100" cy="90" r="36" fill="#fff"/></svg>
+  <div class="pave"></div>
+  <div class="road"><i style="left:40px"></i><i style="left:280px"></i><i style="left:520px"></i><i style="left:760px"></i><i style="left:1000px"></i></div>
+  <svg class="ch" id="grS" viewBox="0 0 400 600" width="400" height="600" style="left:-40px;top:1000px"></svg>
+  <svg class="ch" id="wR" viewBox="0 0 400 600" width="320" height="480" style="left:0;top:1030px"></svg>
+  <svg class="ch" id="wW" viewBox="0 0 400 600" width="320" height="480" style="left:0;top:1030px"></svg>
+  <svg class="ch" id="wM" viewBox="0 0 400 600" width="320" height="480" style="left:0;top:1030px"></svg>
+</div>
+
+<!-- PHONE -->
+<div class="abs" id="ph">
+  <div class="abs" id="notch"></div>
+  <div class="abs" id="scr">
+    <div class="abs ps" id="lst">
+      <div class="sbar"><i></i><span id="q0"></span></div>
+      <div class="card" id="card0"><div class="t">Grace's Flowers</div><div class="u"><span class="stars">★★★★★</span> 4.9 · Florist</div>
+        <div class="pstrip"><div class="mini"></div><div class="mini"></div><div class="mini"></div></div>
+        <div class="btns"><div class="btn b" id="dirB">Directions</div><div class="btn w">Call</div></div>
+      </div>
+    </div>
+    <div class="abs ps" id="mapS">
+      <div style="position:absolute;left:28px;top:96px;font-weight:800;font-size:40px;letter-spacing:-.03em">Directions</div>
+      <div class="map" style="top:170px;height:420px">
+        <div class="rd" style="left:0;right:0;top:250px;height:40px"></div><div class="rd" style="left:200px;width:34px;top:0;bottom:0"></div><div class="rd" style="left:0;right:0;top:60px;height:22px"></div>
+        <div class="blk g" style="left:30px;top:140px">Grace's<br>Flowers</div><div class="blk p" style="left:248px;top:140px">Petal<br>&amp; Co</div>
+        <svg class="pin" id="pin1" viewBox="0 0 70 94"><path d="M35 90 C20 64 4 50 4 32 A31 31 0 1 1 66 32 C66 50 50 64 35 90Z" fill="#E5484D"/><circle cx="35" cy="32" r="12" fill="#fff"/></svg>
+        <div id="wrongL">Wrong door!</div>
+        <svg style="position:absolute;left:40px;top:330px" width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="18" fill="#1a73e8" stroke="#fff" stroke-width="6"/></svg>
+      </div>
+      <div id="mcard"><div class="t">Grace's Flowers</div><div class="u">You have arrived</div></div>
+    </div>
+    <div class="abs ps" id="fix">
+      <div class="map" style="top:100px;height:260px">
+        <div class="rd" style="left:0;right:0;top:200px;height:34px"></div><div class="rd" style="left:200px;width:34px;top:0;bottom:0"></div>
+        <div class="blk g" style="left:30px;top:80px">Grace's<br>Flowers</div><div class="blk p" style="left:248px;top:80px">Petal<br>&amp; Co</div>
+        <svg class="pin" id="pin2" viewBox="0 0 70 94"><path d="M35 90 C20 64 4 50 4 32 A31 31 0 1 1 66 32 C66 50 50 64 35 90Z" fill="#E5484D"/><circle cx="35" cy="32" r="12" fill="#fff"/></svg>
+        <div id="rightL">✓ Right door</div>
+      </div>
+      <div class="card" style="top:380px;padding:18px 22px"><div class="t" style="font-size:38px">Grace's Flowers</div>
+        <div id="fgrid"><div class="mini"></div><div class="mini"></div><div class="mini"></div><div class="mini"></div></div>
+        <div id="bookB">Order a wreath</div>
+      </div>
+    </div>
+    <div class="abs ps" id="you">
+      <div class="sbar" style="border-color:#1AA6A0"><i></i><span id="q1"></span></div>
+      <div class="card" id="card1" style="opacity:0"><div class="t">Your shop</div><div class="u"><span class="stars">★★★★★</span> · Open now</div>
+        <div class="btns"><div class="btn b">Directions</div><div class="btn w">Call</div></div>
+      </div>
+      <div style="position:absolute;left:28px;right:28px;top:560px;text-align:center;font-family:'Inter Display',sans-serif;font-weight:800;font-size:54px;line-height:1;letter-spacing:-.04em;color:#1b1f22" id="yq">Where does<br>your pin land?</div>
+    </div>
+    <div class="tap" id="tap"></div>
+  </div>
+</div>
+
+<div class="abs" id="HT" style="inset:0">
+  <div class="abs disp" id="hk1">Google sends</div>
+  <div class="abs disp" id="hk2">her customers</div>
+  <div class="abs disp" id="hk3">NEXT DOOR.</div>
+</div>
+<div class="abs" id="RH"><div class="abs disp" id="rh">And then it got worse.</div></div>
+<div class="abs" id="cap"></div>
+
+<div class="abs" id="E">
+  <div class="abs disp" id="ep">Know a florist?</div>
+  <div class="abs disp" id="ep2">Send them this.</div>
+  <svg class="ch" id="grE" viewBox="0 0 400 440" width="400" height="440" style="left:340px;top:740px;overflow:hidden"></svg>
+  <img class="abs" id="elogo" src="../../brand/logo-light.svg">
+  <div class="abs" id="e3">Follow for more stories</div>
+  <div class="abs" id="e4">@cyrusdigital</div>
+</div>
+
+<script src="people.js"></script>
+<script>
+const OFF=0.2;
+const sb=document.createElement('div');sb.id='sb';$('scr').appendChild(sb);
+function tapAt(tv,a,x,y){const k=p(tv,a,a+0.45);const el=$('tap');if(tv>=a&&tv<a+0.45){el.style.opacity=1-k;el.style.left=x+'px';el.style.top=y+'px';el.style.transform=`scale(${0.4+1.1*k})`;}}
+// static art
+const FLC=['#E5484D','#F2C14E','#E37A9B','#fff','#9B6BD0','#F28C38'];
+function bunch(w,h,n,seed){let s='';for(let i=0;i<n;i++){const a=(i*137.5+seed*31)%360*Math.PI/180;const r=(0.15+0.32*((i*0.618+seed)%1));const x=w/2+Math.cos(a)*w*r;const y=h*0.42+Math.sin(a)*h*r*0.8;s+=`<path d="M${x} ${y} L${w/2} ${h}" stroke="#4f7a3f" stroke-width="4"/>`;}
+  for(let i=0;i<n;i++){const a=(i*137.5+seed*31)%360*Math.PI/180;const r=(0.15+0.32*((i*0.618+seed)%1));const x=w/2+Math.cos(a)*w*r;const y=h*0.42+Math.sin(a)*h*r*0.8;const c=FLC[(i+seed)%FLC.length];const R=w*0.075;
+  s+=`<g transform="translate(${x} ${y})">${[0,1,2,3,4].map(j=>`<circle cx="${Math.cos(j*1.256)*R*0.7}" cy="${Math.sin(j*1.256)*R*0.7}" r="${R*0.62}" fill="${c}"/>`).join('')}<circle r="${R*0.38}" fill="#F2C14E" stroke="#a86b1f" stroke-width="2"/></g>`;}
+  return s;}
+['bk1','bk2'].forEach((id,k)=>{$(id).innerHTML=bunch(250,220,11,k*3)+`<path d="M40 200 L210 200 L190 330 L60 330 Z" fill="${k?'#c9d6de':'#9fb3bd'}"/><rect x="34" y="192" width="182" height="20" rx="8" fill="#7f939d"/>`;});
+document.querySelectorAll('.mini').forEach((el,i)=>{el.innerHTML=`<svg viewBox="0 0 200 160" preserveAspectRatio="xMidYMid slice">${bunch(200,140,7,i+1)}</svg>`;el.style.background=['#E9F0E4','#F7E7EC','#FFF3DE','#E8EEF6'][i%4];});
+$('gwin').innerHTML=bunch(270,260,12,5);
+const WR=`<circle r="72" fill="none" stroke="#2f5a34" stroke-width="40"/><circle r="72" fill="none" stroke="#4f7a3f" stroke-width="14" stroke-dasharray="8 12"/>${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${72*Math.cos(i*0.785+0.4)}" cy="${72*Math.sin(i*0.785+0.4)}" r="9" fill="#d0312d"/>`).join('')}<path d="M-30 60 L0 78 L30 60 L22 108 L0 88 L-22 108Z" fill="#d0312d"/><circle cx="0" cy="76" r="11" fill="#a82420"/><path d="M0 -118 L0 -72" stroke="#7a5136" stroke-width="5"/><circle cx="0" cy="-118" r="7" fill="#7a5136"/>`;
+['wr1','wr2','wr3'].forEach(id=>$(id).innerHTML=WR);
+$('gdoor').innerHTML=`<g transform="scale(.75)">${WR}</g>`;
+
+const CAP=[[3.02,"It's <span>wreath season.</span>"],[4.40,'Should be <span>mad busy.</span>'],[6.06,"It's <span class=\"r\">dead quiet.</span>"],[7.61,'So she googles <span>her own shop.</span>'],[9.87,'Taps <span>directions.</span>'],[11.25,"And the pin's on the <span class=\"r\">wrong door.</span>"],
+[13.13,'<span class="r">Next door.</span>'],[14.04,'<span>Petal &amp; Co.</span>'],[15.21,'Every regular,'],[16.22,'every <span>wreath order,</span>'],[17.32,'walks <span>straight in there.</span>'],[18.99,''],
+[20.83,'The Petal &amp; Co owner <span>pops round.</span>'],[22.87,'With <span>flowers.</span>'],[23.91,'For <span>Grace.</span>'],[24.95,'"Cheers, <span>love.</span>"'],[25.84,'"Best week we\'ve had <span class="r">all year."</span>'],
+[27.81,'That night,'],[28.59,'Grace <span>sorts it.</span>'],[29.92,'Pin on the <span>right door.</span>'],[31.08,'<span>Fresh photos.</span>'],[32.25,'An <span>order button</span> for wreaths.'],
+[34.09,'Saturday,'],[34.85,"there's a <span>queue</span> out the door."],[36.47,'So she sends Petal &amp; Co <span>some flowers back.</span>'],[39.37,'Go and tap directions <span>to your own shop.</span>'],[41.6,'']];
+const END=41.6;
+// map pin positions (inside .map): Grace block centre x=110, Petal x=328; block top 140 (mapS) / 80 (fix)
+window.render=function(t){
+  const tv=t-OFF; const breathe=Math.sin(t*2.2)*4;
+  const inST=(tv>=13.13&&tv<20.83);
+  const inFS=!inST;
+  $('FS').style.opacity=inFS?1:0; $('ST').style.opacity=inST?1:0;
+
+  /* ===== FLOWER SHOP ===== */
+  if(inFS){
+    const night=tv>=27.81&&tv<34.09, sat=tv>=34.09, visit=tv>=20.83&&tv<27.81;
+    $('fsign').style.opacity=tv<2.6?0:1;
+    // wreaths drop in on "wreath season"
+    [['wr1',3.05],['wr2',3.2],['wr3',3.35]].forEach(([id,a])=>{const k=eb(p(tv,a,a+0.35));const sw=Math.sin(t*2+a)*3;
+      $(id).style.opacity=tv<a?0:1;$(id).style.transform=`translateY(${(1-k)*-160}px) rotate(${sw+(id==='wr2'&&tv>=6.4&&tv<7.61?14*eo(p(tv,6.4,6.7)):0)}deg)`;});
+    $('nightA').style.opacity=night?1:0; $('lamp').style.opacity=night?1:0; $('sunA').style.opacity=sat?1:0;
+    // tumbleweed on "dead quiet"
+    const tk=p(tv,6.06,7.7); $('tumb').style.opacity=tv>=6.06&&tv<7.7?1:0;
+    $('tumb').style.transform=`translate(${lerp(1100,-200,tk)}px,${-Math.abs(Math.sin(tk*14))*40}px) rotate(${-tk*720}deg)`;
+    // Grace
+    let o={dy:breathe,mouth:'smile',brow:4,tilt:3,ex:12,ey:-6,eye:blinkAt(t,0.4),lh:[150,470],rh:[250,470],blush:.3};
+    if(tv<3.02)Object.assign(o,{mouth:'bigo',brow:14,browY:-12,ex:0,ey:18,lh:[170,470],rh:[240,470],mid:['phoneglow',205,440,0],tilt:-3+Math.sin(t*5)*1.5});
+    if(tv>=3.02&&tv<4.40)Object.assign(o,{mouth:'grin',brow:6,browY:-4,ex:26,ey:-14,lh:[110,330],rh:[300,330],rp:['wreath',0,-30,0],tilt:-4});
+    if(tv>=4.40&&tv<6.06)Object.assign(o,{mouth:'grin',brow:8,browY:-8,ex:-6,ey:-4,lh:[90,250+Math.sin(t*8)*14],rh:[310,250-Math.sin(t*8)*14],tilt:Math.sin(t*4)*4});
+    if(tv>=6.06&&tv<7.61)Object.assign(o,{mouth:'flat',brow:-8,browY:4,ex:-24+Math.sin(t*1.5)*20,ey:4,eye:0.7,tilt:4,lh:[150,470],rh:[250,470]});
+    if(tv>=7.61&&tv<13.13)Object.assign(o,{mouth:'flat',brow:0,ex:0,ey:18,lh:[170,470],rh:[240,470],mid:['phoneglow',205,440,0],tilt:-2});
+    if(tv>=11.25&&tv<13.13)Object.assign(o,{mouth:'bigo',brow:16,browY:-14,tilt:-4+Math.sin(t*6)*2});
+    if(visit){
+      Object.assign(o,{mouth:'smile',brow:4,ex:-22,ey:-2,lh:[150,470],rh:[250,470],mid:null,tilt:-3});
+      if(tv>=22.87)Object.assign(o,{mouth:'o',brow:12,browY:-10});
+      if(tv>=23.91)Object.assign(o,{mouth:'smile',brow:6,browY:-2,lh:[110,360],lp:['bouquet',0,-40,-8]});
+      if(tv>=24.95)Object.assign(o,{mouth:'flat',brow:-6,browY:2});
+      if(tv>=25.84)Object.assign(o,{mouth:'bigo',brow:-16,browY:6,tilt:6,blush:.7,ex:-6});
+    }
+    if(night)Object.assign(o,{lp:null,rp:null,lh:[170,470],rh:[240,470],mid:['phoneglow',205,440,0],ex:0,ey:18,mouth:tv>=28.59?'grin':'flat',brow:tv>=28.59?-6:0,browY:tv>=28.59?2:0,tilt:2,blush:.25});
+    if(sat)Object.assign(o,{mouth:'grin',brow:8,browY:-6,ex:-16,ey:-2,mid:null,lp:null,lh:[110,330],rh:[300,330],rp:['wreath',0,-30,0],tilt:-3,blush:.35});
+    if(tv>=36.47)Object.assign(o,{rp:null,rh:[300,470],lh:[90,250+Math.sin(t*7)*16],mouth:'smile',ex:-24});
+    draw('grA','grace',o);
+    const ga=$('grA'); ga.style.transformOrigin='0 0';
+    if(sat){ga.style.transform=`translate(400px,200px) scale(.62)`;}
+    else if(visit){const k=eo(p(tv,20.83,21.3));ga.style.transform=`translateX(${170*k}px)`;}
+    else if(tv>=7.61&&tv<13.13){const k=eo(p(tv,7.61,8.0))*(1-eio(p(tv,12.85,13.13)));ga.style.transform=`translateX(${-330*k}px)`;}
+    else if(night){const k=eo(p(tv,28.59,29.0))*(1-eio(p(tv,33.8,34.09)));ga.style.transform=`translateX(${-330*k}px)`;}
+    else ga.style.transform='none';
+    // rival visit
+    $('rivA').style.opacity=visit?1:0;
+    if(visit){
+      let r={dy:breathe,mouth:'grin',brow:8,browY:-6,ex:18,ey:-2,eye:blinkAt(t,1.3),lh:[150,470],rh:[300,330],rp:['bouquet',0,-40,8],tilt:4,blush:.3};
+      if(tv>=22.87&&tv<23.91)Object.assign(r,{rh:[350,280],tilt:6});
+      if(tv>=23.91)Object.assign(r,{rh:[290,470],rp:null});
+      if(tv>=24.95)Object.assign(r,{mouth:Math.sin(t*14)>0?'talk':'grin',lh:[110,300],tilt:Math.sin(t*3)*3});
+      if(tv>=25.84)Object.assign(r,{mouth:'grin',brow:12,browY:-10,lh:[150,470],rh:[320,260],tilt:8});
+      draw('rivA','rival',r);
+      const k=eo(p(tv,20.83,21.4)); $('rivA').style.transform=`translateX(${(1-k)*-640}px) translateY(${Math.abs(Math.sin(t*9))*(k<1?-14:0)}px)`;
+    }
+    $('blushR').style.opacity=tv>=25.84&&tv<27.81?0.6+0.4*Math.sin(t*8):0;
+    const ow=eb(p(tv,26.6,26.9)); $('ow').style.opacity=win(tv,26.6,27.81,0.1); $('ow').style.transform=`scale(${0.6+0.4*ow}) rotate(4deg)`;
+    // Saturday queue
+    ['qa','qb','qc','qe'].forEach(id=>$(id).style.opacity=0);
+    if(sat){
+      const Q=[['qa','regular',34.15],['qb','woman',34.85],['qc','man',35.0],['qe','rival',36.47]];
+      Q.forEach(([id,who,a],i)=>{
+        let q={dy:breathe+Math.abs(Math.sin(t*5+i))*-6,mouth:i%2?'grin':'smile',brow:4,ex:22,ey:-4,eye:blinkAt(t,i*0.7),tilt:Math.sin(t*2+i)*3,lh:[150,470],rh:[250,470],blush:.35};
+        if(i<3)Object.assign(q,{rh:[300,480],rp:['wreath',0,-10,0]});
+        if(id==='qe'){Object.assign(q,{mouth:tv<37.0?'bigo':'grin',brow:12,browY:-10,ex:20,ey:-2,blush:.7,lh:[80,440],lp:['bouquet',0,-40,-6],rh:[300,330],tilt:-6});}
+        draw(id,who,q);
+        const k=eo(p(tv,a,a+0.4)); $(id).style.opacity=p(tv,a,a+0.06); $(id).style.transform=`translateX(${(1-k)*-500}px)`;
+      });
+      // the rest of the queue shuffles right when he arrives
+      if(tv>=36.47){const k=eo(p(tv,36.47,36.9));['qa','qb','qc'].forEach((id,i)=>{$(id).style.transform=`translateX(${k*(110-i*10)}px)`;});}
+    }
+    $('ring1').style.opacity=win(tv,36.7,38.9,0.15)*(0.7+0.3*Math.sin(t*10));
+    const tg=eb(p(tv,37.2,37.5)); $('tag').style.opacity=win(tv,37.2,39.37,0.12); $('tag').style.transform=`scale(${0.6+0.4*tg}) rotate(-3deg)`;
+    $('FS').style.filter=tv>=39.3?`brightness(${1-0.5*p(tv,39.3,39.6)})`:'none';
+  }
+
+  /* ===== STREET ===== */
+  if(inST){
+    const pk=eb(p(tv,13.13,13.45)); $('bigpin').style.opacity=p(tv,13.13,13.18);
+    $('bigpin').style.transform=`translateY(${(1-pk)*-260+Math.sin(t*4)*8}px) scale(${1+0.06*Math.abs(Math.sin((tv-13.13)*5))*(1-p(tv,13.13,15))})`;
+    const lookX=tv<15.21?34:40;
+    draw('grS','grace',{dy:breathe,mouth:tv<17.32?'flat':'frown',brow:-8,browY:2,ex:lookX,ey:-2,eye:blinkAt(t,0.6),lh:[150,470],rh:[300,340],rp:['wreath',0,-20,0],tilt:-5,blush:.4});
+    const sk=eo(p(tv,13.13,13.5)); $('grS').style.transform=`translateX(${(1-sk)*-260}px)`;
+    const W=[['wR','regular',15.21],['wW','woman',16.22],['wM','man',17.32]];
+    W.forEach(([id,who,a],i)=>{
+      const k=p(tv,a,a+2.6); const x=lerp(-380,700,k);
+      const walking=k>0&&k<1;
+      draw(id,who,{dy:(walking?Math.abs(Math.sin(t*8+i))*-14:0)+breathe,mouth:'smile',brow:4,ex:26,ey:-4,eye:blinkAt(t,i*0.9),tilt:walking?Math.sin(t*8+i)*3:0,lh:[150,470+(walking?Math.sin(t*8+i)*14:0)],rh:[270,360],rp:['phone',0,-20,6],blush:.35});
+      $(id).style.transform=`translateX(${x}px)`; $(id).style.opacity=k<=0?0:1-p(x,560,690);
+    });
+    $('shopP').style.transform=`scale(${1+0.025*eb(p(tv,14.04,14.4))*(1-p(tv,14.8,15.2))})`; $('shopP').style.transformOrigin='50% 100%';
+    $('ST').style.transform=`scale(${1+0.04*p(tv,13.13,20.83)})`; $('ST').style.transformOrigin='30% 70%';
+  }
+
+  /* ===== PHONE ===== */
+  let phIn=0, phX=330, phY=380, phS=.86;
+  if(tv>=7.61&&tv<13.13)phIn=eo(p(tv,7.61,8.0))*(1-eio(p(tv,12.85,13.13)));
+  if(tv>=28.59&&tv<34.09)phIn=eo(p(tv,28.59,29.0))*(1-eio(p(tv,33.8,34.09)));
+  if(tv>=39.3){phIn=eo(p(tv,39.3,39.7));phX=250;phY=330;phS=0.94;}
+  $('ph').style.opacity=phIn>0.001?1:0; $('ph').style.transformOrigin='0 0';
+  $('ph').style.transform=`translate(${phX-205}px,${phY-300+(1-phIn)*1900}px) translate(205px,300px) rotate(${2+Math.sin(t*0.8)*0.8}deg) scale(${phS})`;
+  const screens=[['lst',7.61,10.35],['mapS',10.35,13.3],['fix',28.59,34.2],['you',39.3,99]];
+  ['lst','mapS','fix','you'].forEach(id=>$(id).style.opacity=0);
+  screens.forEach(([id,a,b])=>{if(tv>=a&&tv<b){const el=$(id);el.style.opacity=1;const s=eo(p(tv,a,a+0.25));el.style.transform=`translateX(${(1-s)*120}px)`;}});
+  $('tap').style.opacity=0;
+  sb.textContent=tv<27.81?'10:14':(tv<34.09?'23:12':'09:30');
+  // search
+  $('q0').innerHTML=typed("grace's flowers",p(tv,8.0,9.2))+(tv<9.3?'<span class="caret"></span>':'');
+  const c0=eo(p(tv,9.25,9.55)); show($('card0'),p(tv,9.25,9.35),(1-c0)*30);
+  const db=tv>=9.87&&tv<10.35?0.94:1; $('dirB').style.transform=`scale(${db})`;
+  tapAt(tv,9.87,135,512);
+  // map, pin lands on the wrong door
+  const pd=eb(p(tv,11.25,11.55)); const pin1=$('pin1');
+  pin1.style.left='328px'; pin1.style.top=(140-60+(1-pd)*-200)+'px'; pin1.style.opacity=tv>=11.25?1:0;
+  pin1.style.transform=`scale(${tv>=11.9?1+0.08*Math.abs(Math.sin((tv-11.9)*8)):1})`;
+  const wl=eb(p(tv,11.9,12.2)); $('wrongL').style.left='250px'; $('wrongL').style.top='250px'; $('wrongL').style.opacity=p(tv,11.9,11.95); $('wrongL').style.transform=`scale(${0.6+0.4*wl}) rotate(-4deg)`;
+  const mc=eo(p(tv,10.8,11.1)); show($('mcard'),mc,(1-mc)*30);
+  // fix: pin hops to the right door
+  const pm=eio(p(tv,29.92,30.45)); const pin2=$('pin2');
+  pin2.style.left=lerp(328,110,pm)+'px'; pin2.style.top=(80-60-Math.sin(pm*Math.PI)*70)+'px';
+  const rl=eb(p(tv,30.45,30.75)); $('rightL').style.left='40px'; $('rightL').style.top='186px'; $('rightL').style.opacity=p(tv,30.45,30.5); $('rightL').style.transform=`scale(${0.6+0.4*rl})`;
+  document.querySelectorAll('#fgrid .mini').forEach((el,i)=>{const a=31.08+i*0.12;const k=eb(p(tv,a,a+0.3));show(el,p(tv,a,a+0.06),0,0.5+0.5*k);});
+  const bb=eb(p(tv,32.25,32.58)); show($('bookB'),p(tv,32.25,32.34),0,(0.7+0.3*bb)*(1+0.04*Math.sin(Math.max(0,tv-32.7)*7)));
+  tapAt(tv,33.2,245,850);
+  // final: your shop
+  $('q1').innerHTML=typed("your shop name",p(tv,39.6,40.4))+(tv<40.5?'<span class="caret"></span>':'');
+  const c1=eo(p(tv,40.45,40.7)); show($('card1'),p(tv,40.45,40.55),(1-c1)*30);
+  tapAt(tv,40.95,135,422);
+  const yq=eo(p(tv,40.6,40.9)); show($('yq'),yq,(1-yq)*20);
+
+  /* ===== hook ===== */
+  $('HT').style.opacity=tv<3.02?1-p(tv,2.75,3.02):0;
+  $('hk1').style.transformOrigin='0 0';$('hk1').style.transform=`scale(${1.03-0.03*eo(p(t,0,0.5))+0.01*Math.sin(t*6)})`;
+  $('hk2').style.transformOrigin='0 0';$('hk2').style.transform=`translateX(${(1-eo(p(t,0,0.4)))*40}px)`;
+  const st=eb(p(t,0,0.35)); const sl=eb(p(t,0.7,1.0));
+  $('hk3').style.transformOrigin='30% 50%';$('hk3').style.transform=`rotate(${-5+Math.sin(t*7)*1.5}deg) scale(${(1.12-0.12*st)*(t>=0.7?1.1-0.1*sl:1)})`;
+  /* ===== re-hook ===== */
+  const rk=eb(p(tv,18.99,19.3)); $('RH').style.opacity=win(tv,18.99,20.83,0.12); $('rh').style.transform=`scale(${0.6+0.4*rk}) rotate(${-3*rk}deg)`;
+  setCap(tv,CAP,3.02,END);
+  /* ===== end card ===== */
+  const w=eio(p(tv,END,END+0.3)); $('E').style.clipPath=`inset(${(1-w)*100}% 0 0 0)`;
+  const e0=eb(p(tv,END+0.2,END+0.55)); show($('ep'),p(tv,END+0.2,END+0.3),0,0.7+0.3*e0);
+  const e2=eo(p(tv,END+0.6,END+0.95)); show($('ep2'),e2,(1-e2)*40);
+  draw('grE','grace',{dy:breathe,lh:[110,250],rh:[290,250],mouth:'grin',brow:8,browY:-6,ey:0,eye:blinkAt(t,0.5),tilt:-4,blush:.4});
+  const be=eo(p(tv,END+0.8,END+1.2)); show($('grE'),be,(1-be)*80);
+  const lg=eb(p(tv,END+1.1,END+1.45)); show($('elogo'),p(tv,END+1.1,END+1.2),(1-lg)*30);
+  const e3=eb(p(tv,END+1.4,END+1.7)); show($('e3'),p(tv,END+1.4,END+1.5),0,0.7+0.3*e3*(1+0.03*Math.sin(Math.max(0,t-END-1.9)*6)));
+  const e4=eo(p(tv,END+1.65,END+1.95)); show($('e4'),e4,(1-e4)*20);
+};
+render(0);
+</script>
+</body></html>
