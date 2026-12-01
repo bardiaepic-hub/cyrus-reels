@@ -255,4 +255,4 @@ to the Make webhook (repo secret MAKE_IG_WEBHOOK). The Make scenario "Cyrus reel
 5. After about 90 seconds, git pull and read results/DATE.json. "instagram": {"http": 200, "reply": "Accepted"} means Make got it
    and is posting. Not there yet: wait 60s and pull again, up to 4 times. Any other http code, or no "instagram" entry, is a
    failure: tell Mr. Abasi, with the ElevenLabs link and the caption so he can post it by hand in Business Suite.
-6. Stats for reviews: no stats source right now (Supermetrics ended). Reviews are skipped until one exists.
+6. Stats for reviews: no stats source right now (Supermetrics ended; a review attempt on 1 Dec got "trial expired"). Reviews are skipped until one exists.
