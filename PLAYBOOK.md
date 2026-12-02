@@ -225,6 +225,11 @@ Older bank:
      200ms voice delay, last frame held if the voice runs long) into $OUT/reel-vo.mp4.
   7. creative_add_flow_node composition (eleven_composition) from that output, creative_run_flow_nodes, then
      creative_get_generations for full_res_url (content.mp4?Expires=...). That URL is the video_url in the Make job file.
+- Low credits (2 Dec): the free tier has 10,000 credits a month (resets around the 16th). Speech costs about 1 credit per
+  character and the sandbox also charges per second, so check account_get_usage first and price speech with estimate_only.
+  If the sandbox says "not enough credits", skip it: a composition node (eleven_composition) wired from the reel's reference
+  node and the speech node costs 0 credits. Set its tracks with creative_update_node: video track volume about 0.22 (sfx bed
+  under the voice), voice track volume 1 with gap_before 0.1, auto_mix false. Then run it and use its full_res_url.
 - Fallback: if any voice step fails after one retry, post the sfx-only jsdelivr reel and log "VO failed: <reason>".
   Never skip the day's post because of the voiceover.
 
