@@ -230,6 +230,10 @@ Older bank:
   If the sandbox says "not enough credits", skip it: a composition node (eleven_composition) wired from the reel's reference
   node and the speech node costs 0 credits. Set its tracks with creative_update_node: video track volume about 0.22 (sfx bed
   under the voice), voice track volume 1 with gap_before 0.1, auto_mix false. Then run it and use its full_res_url.
+- Credits used up (3 Dec): 77 credits made a 6.6s opening line (the voice says the hook and setup, subtitles and the bed carry
+  the rest; duck the bed to about 0.35 under the voice in sfx.wav and set the composition video track to 0.8). The free tier
+  is now at about 2 credits until the reset on 16 Dec, so speech will fail until then: check account_get_usage, and if a
+  script can't be afforded, post the sfx-only reel and log "VO failed: no ElevenLabs credits".
 - Fallback: if any voice step fails after one retry, post the sfx-only jsdelivr reel and log "VO failed: <reason>".
   Never skip the day's post because of the voiceover.
 
