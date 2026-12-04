@@ -1,0 +1,76 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "This is Kev. Electrician. Up a ladder all day.",
+   "exaggeration": 0.6,
+   "pause": 0.35
+  },
+  {
+   "text": "His phone rings. He can't answer.",
+   "exaggeration": 0.6,
+   "pause": 0.3
+  },
+  {
+   "text": "Rings again. Missed.",
+   "exaggeration": 0.7,
+   "pause": 0.4
+  },
+  {
+   "text": "So they go back to Google, and ring the next sparky down. Bright Spark.",
+   "exaggeration": 0.6,
+   "pause": 0.45
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.8,
+   "pause": 0.4
+  },
+  {
+   "text": "Friday night, Bright Spark rings Kev.",
+   "exaggeration": 0.6,
+   "pause": 0.25
+  },
+  {
+   "text": "Mate, I'm swamped. Fancy some work?",
+   "exaggeration": 0.75,
+   "pause": 0.3
+  },
+  {
+   "text": "A full rewire. On Kev's own street. For Mrs Green. His regular.",
+   "exaggeration": 0.75,
+   "pause": 0.5
+  },
+  {
+   "text": "That night, Kev sorts it.",
+   "exaggeration": 0.6,
+   "pause": 0.25
+  },
+  {
+   "text": "A book a job button on Google. And a phone that answers when he can't.",
+   "exaggeration": 0.6,
+   "pause": 0.4
+  },
+  {
+   "text": "Monday, he's booked solid.",
+   "exaggeration": 0.65,
+   "pause": 0.3
+  },
+  {
+   "text": "Bright Spark rings again.",
+   "exaggeration": 0.6,
+   "pause": 0.25
+  },
+  {
+   "text": "Sorry, mate. Fully booked.",
+   "exaggeration": 0.8,
+   "pause": 0.5
+  },
+  {
+   "text": "Want a free Google check? DM us the word check.",
+   "exaggeration": 0.6,
+   "pause": 0.3
+  }
+ ]
+}
