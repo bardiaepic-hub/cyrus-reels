@@ -229,8 +229,8 @@ Older bank:
      Commit ONLY that file and push to main straight away, before building the reel. The push starts the action, which
      commits tts/out/DATE.wav back to main (about 8 to 15 minutes for a 40s script on its CPU runner).
   3. Build the reel while it runs. Then `git pull --rebase` every 60s until tts/out/DATE.wav exists (up to 25 minutes).
-     If the action failed (gh run list -R bardiaepic-hub/cyrus-reels -w voice.yml -L 1), re-run it once with
-     `gh run rerun <id>` or `gh workflow run voice.yml`.
+     If the action failed (gh run list -R bardiaepic-hub/cyrus-reels -w voice.yml -L 1), re-run it once by adding
+     "try": 2 to tts/requests/DATE.json and pushing again (gh workflow run and the dispatch API are blocked here).
   4. ffprobe the wav for its length; ffmpeg silencedetect (noise=-35dB:d=0.2) gives the line timings for subtitles
      and beats. Re-time the reel so it is at least voice length + 0.8s.
   5. Mix here (the wav is in the repo, nothing is blocked):
