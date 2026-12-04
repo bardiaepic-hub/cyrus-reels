@@ -1,0 +1,71 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "This is Del. His chippy's famous for loaded chips.",
+   "exaggeration": 0.55,
+   "pause": 0.3
+  },
+  {
+   "text": "But Friday night? Dead quiet.",
+   "exaggeration": 0.7,
+   "pause": 0.4
+  },
+  {
+   "text": "So he checks his menu online.",
+   "exaggeration": 0.55,
+   "pause": 0.25
+  },
+  {
+   "text": "It's from twenty nineteen. No loaded chips.",
+   "exaggeration": 0.78,
+   "pause": 0.45
+  },
+  {
+   "text": "So they all go over the road. To the Golden Fryer.",
+   "exaggeration": 0.62,
+   "pause": 0.4
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.8,
+   "pause": 0.45
+  },
+  {
+   "text": "Barry from the Golden Fryer pops in. Orders the loaded chips.",
+   "exaggeration": 0.6,
+   "pause": 0.3
+  },
+  {
+   "text": "Just seeing what mine should taste like.",
+   "exaggeration": 0.8,
+   "pause": 0.5
+  },
+  {
+   "text": "That night, Del sorts it. Today's menu. Real photos.",
+   "exaggeration": 0.6,
+   "pause": 0.3
+  },
+  {
+   "text": "Loaded chips up top. And an order button.",
+   "exaggeration": 0.62,
+   "pause": 0.4
+  },
+  {
+   "text": "Next Friday? Queue out the door.",
+   "exaggeration": 0.65,
+   "pause": 0.3
+  },
+  {
+   "text": "And Barry's crossed loaded chips off his board.",
+   "exaggeration": 0.8,
+   "pause": 0.5
+  },
+  {
+   "text": "Check your menu online. Tonight.",
+   "exaggeration": 0.65,
+   "pause": 0.2
+  }
+ ]
+}
