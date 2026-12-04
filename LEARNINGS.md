@@ -152,3 +152,29 @@ Next experiments (one at a time, about 1 post in 3)
   closed; her own mum books at the rival). Counted as the 70%, but it also gives a first read on E8 (female lead).
 - E3 comment-bait ending: tests whether a direct ask turns 1,000+ views into comments.
 - E7 sales CTA inside the template: tests whether DM CHECK costs reach at the new level.
+
+## Review 2026-12-04 (fourth review, done by hand from Mr. Abasi's profile grid screenshot)
+
+No stats source (Supermetrics ended), so views only, read off the grid at 01:32 on 4 Dec.
+
+| Date | Story | Voice | Views |
+|---|---|---|---|
+| 28 Nov | Priya, salon "permanently closed" | full (Ryan) | 1,429 |
+| 29 Nov | Sam, cafe hours wrong, E3 comment bait | full | 1,423 |
+| 30 Nov 09:00 | Grace, florist, map pin on next door | full | 171 |
+| 30 Nov 18:00 | Hassan, nephew's kebab shop, NFC cards | full | 1,426 |
+| 1 Dec | Kev, electrician missed calls | none (credits) | 153 |
+| 2 Dec | Lucia, no book button | 20s of 26s | 149 |
+| 3 Dec | Becky, dog groomer broken mobile site | 7s of 40s | 201 |
+
+What worked
+- The 28 Nov template with a full voice: 4 of 5 reels at 1,400+, up from about 1,250 for Marcus and Danny.
+- Hassan (ends on the twist, no fix) matched the template.
+
+What didn't
+- Every reel without a full voice stalled at 150 to 200 views. The drop starts the day ElevenLabs credits ran out.
+- Grace: same premise three days running. New 5-day no-repeat rule for the core problem.
+
+Changes
+- Voice moved to Chatterbox (free, GitHub Action) by Mr. Abasi on 4 Dec until further notice. E9: does it reach 1,400 again?
+- No-repeat premise rule added to PLAYBOOK.md.

@@ -9,6 +9,15 @@ equally well on 26 and 27 Nov, so time of day is not the lever right now. Revisi
 
 Rules changed by reviews are marked "(review 21 Nov)", "(review 25 Nov)" or "(review 28 Nov)". LEARNINGS.md explains why. Newest rule wins.
 
+## REVIEW 4 DEC (from Mr. Abasi's grid screenshot, read with the template below)
+- The template still works: Priya 1,429, Sam 1,423, Hassan 1,426 (all fully voiced). Kev 153 (no voice), Lucia 149
+  (20s voice), Becky 201 (7s voice). The voice is not optional: a reel without a full voice stalls at about 150 views.
+- Grace (30 Nov) got 171 with a full voice: the third "Google shows the wrong thing" premise in a row. NEW RULE: never use
+  the same core problem (wrong hours, wrong pin, closed listing, no book button, missed calls, broken mobile site, few
+  reviews, bad photos, no prices, PDF menu...) twice within 5 days. Check the last 5 posts.md lines before picking.
+- Hassan (ends on the twist, no fix, family rival, NFC review cards) did as well as the full template: endings may skip
+  the fix now and then.
+
 ## THE STORY TEMPLATE THAT WENT BIG (review 28 Nov, read this first)
 26 Nov part 2 (Marcus books a haircut at his rival's) and 27 Nov (Danny's Google photos are of the rival garage, the rival
 walks over to say thanks) got about 1,250 views each, about 9x every other reel, with the best skip rates so far (32 to 34%),
@@ -30,7 +39,7 @@ walks over to say thanks) got about 1,250 views each, about 9x every other reel,
 ## THE WINNING FORMAT (review 25 Nov, still true, refined by the template above)
 The two animated character stories with a voiceover (23 and 24 Nov) beat every short text reel by a mile:
 about 140 views each vs 9 to 19, skip rate about 42% vs 57 to 100%, average watch 17 to 18s vs 2 to 5s.
-So the default reel is now an ANIMATED CHARACTER STORY (style 18) with an ElevenLabs voiceover and subtitles.
+So the default reel is now an ANIMATED CHARACTER STORY (style 18) with a full voiceover and subtitles.
 - About 70% of posts: style 18 character story, 38 to 46 seconds (review 28 Nov), people with faces and reactions, warm scenes,
   a fictional small business, subtitles in dark pills at the top, logo only on the end card.
 - Viewers drop off around 17 to 18 seconds on both the 48s and the 70s reel. So: the problem must be clear in the
@@ -202,39 +211,35 @@ Older bank:
 - Comment your business name and I'll show you your new website.
 
 ## Voiceovers (EVERY reel, rule set by Mr. Abasi on 23 Nov 2026)
-- Every reel gets an ElevenLabs voiceover. A review may tune script style, pacing and voice levels, but may not turn
-  voiceovers off. The old curl pre-check and "every 2 to 3 days" rule are gone.
-- The audio is NEVER downloaded into this workspace (elevenlabsusercontent.com is blocked here). The voice is generated
-  and mixed into the video inside ElevenLabs, and Instagram fetches the finished video straight from ElevenLabs' link.
-- Voice: "Ryan - Young, cool and confident" (voice_id 50y2RdLRjpTShM4ZFm5D), model eleven_v4, generations_count 1.
+- Every reel gets a full voiceover. A review may tune script style, pacing and voice levels, but may not turn
+  voiceovers off. The voice is the single biggest driver of reach (see LEARNINGS.md, 4 Dec): reels without a full
+  voice stalled at about 150 to 200 views, fully voiced ones reached 1,400+.
+- ENGINE (changed by Mr. Abasi on 4 Dec 2026): Chatterbox, free, run by the "Voiceover (Chatterbox)" GitHub Action
+  (.github/workflows/voice.yml + publisher/voice.py). ElevenLabs is out of credits until 16 Dec; don't use it unless
+  Mr. Abasi says so. Experiment E9: does the Chatterbox voice get back to the 1,400-view level? Judge it at the next review.
+- Voice: tts/voices/lewis.wav (male), cfg 0.35. Mr. Abasi can switch to tts/voices/emma.wav (female).
 - Script: natural spoken British English, short sentences, like talking to a mate, no em dashes, no AI-sounding phrases.
-  About 2.5 words per second of reel (eleven_v4 Ryan actually runs nearer 2.2 to 2.4). Tell the story in its own words,
-  don't read the on-screen text out. Save it as src/DATE/vo.txt.
-  (review 25 Nov) The female voice (23 Nov) and Ryan (24 Nov) did equally well, so keep Ryan. Put a re-hook line
-  around the 15 second mark. Subtitles follow the voice (from silencedetect), in dark pills at the top.
-- Steps (ElevenLabs connector, mcp__ElevenLabs__*):
-  1. creative_create_flow "Cyrus reel DATE"; pass the flow_id to every call.
-  2. creative_generate_speech with the script. Keep the generation_id (from creative_get_flow_run_status). Never call it
-     twice to retry, it charges again.
-  3. After about 20s, creative_execute_sandbox with the generation as /workspace/in/vo.mp3 and ffprobe it for the length.
-     Silence detection in the same sandbox (ffmpeg silencedetect) gives the sentence timings to sync beats and subtitles.
-  4. Build the reel to that length (at least VO + 0.8s; the voice finishes before or as the end card appears), render with
-     the sfx bed, commit and push, get the SHA.
-  5. creative_attach_reference_file with https://cdn.jsdelivr.net/gh/bardiaepic-hub/cyrus-reels@<SHA>/reels/DATE.mp4.
-  6. creative_execute_sandbox mixing reel.mp4 + vo.mp3 (sfx bed about -16 dB under the voice, voice loudnorm -14 LUFS,
-     200ms voice delay, last frame held if the voice runs long) into $OUT/reel-vo.mp4.
-  7. creative_add_flow_node composition (eleven_composition) from that output, creative_run_flow_nodes, then
-     creative_get_generations for full_res_url (content.mp4?Expires=...). That URL is the video_url in the Make job file.
-- Low credits (2 Dec): the free tier has 10,000 credits a month (resets around the 16th). Speech costs about 1 credit per
-  character and the sandbox also charges per second, so check account_get_usage first and price speech with estimate_only.
-  If the sandbox says "not enough credits", skip it: a composition node (eleven_composition) wired from the reel's reference
-  node and the speech node costs 0 credits. Set its tracks with creative_update_node: video track volume about 0.22 (sfx bed
-  under the voice), voice track volume 1 with gap_before 0.1, auto_mix false. Then run it and use its full_res_url.
-- Credits used up (3 Dec): 77 credits made a 6.6s opening line (the voice says the hook and setup, subtitles and the bed carry
-  the rest; duck the bed to about 0.35 under the voice in sfx.wav and set the composition video track to 0.8). The free tier
-  is now at about 2 credits until the reset on 16 Dec, so speech will fail until then: check account_get_usage, and if a
-  script can't be afforded, post the sfx-only reel and log "VO failed: no ElevenLabs credits".
-- Fallback: if any voice step fails after one retry, post the sfx-only jsdelivr reel and log "VO failed: <reason>".
+  About 2.3 words per second of reel. Tell the story in its own words, don't read the on-screen text out.
+  Re-hook line around 15s. Save it as src/DATE/vo.txt.
+- Steps:
+  1. Split the script into lines of 1 to 3 short sentences (don't make one-word lines, Chatterbox garbles them; join
+     "Missed." onto its neighbour). Per line: exaggeration 0.55 to 0.65 for setup, 0.75 to 0.85 for punch lines and the
+     re-hook; pause 0.25 to 0.5s (longer after a twist).
+  2. Write tts/requests/DATE.json: {"voice": "tts/voices/lewis.wav", "cfg": 0.35, "lines": [{"text": ..., "exaggeration": ..., "pause": ...}]}
+     Commit ONLY that file and push to main straight away, before building the reel. The push starts the action, which
+     commits tts/out/DATE.wav back to main (about 8 to 15 minutes for a 40s script on its CPU runner).
+  3. Build the reel while it runs. Then `git pull --rebase` every 60s until tts/out/DATE.wav exists (up to 25 minutes).
+     If the action failed (gh run list -R bardiaepic-hub/cyrus-reels -w voice.yml -L 1), re-run it once with
+     `gh run rerun <id>` or `gh workflow run voice.yml`.
+  4. ffprobe the wav for its length; ffmpeg silencedetect (noise=-35dB:d=0.2) gives the line timings for subtitles
+     and beats. Re-time the reel so it is at least voice length + 0.8s.
+  5. Mix here (the wav is in the repo, nothing is blocked):
+     ffmpeg -i src/DATE/video.mp4 -i src/DATE/sfx.wav -i tts/out/DATE.wav -filter_complex
+     "[1:a]volume=-16dB,apad[b];[2:a]adelay=200|200,loudnorm=I=-14:TP=-1.5,apad[vo];[b][vo]amix=inputs=2:normalize=0:duration=first[a]"
+     -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart reels/DATE.mp4
+     Listen-check by ffprobe: aac stream present, duration matches the video.
+  6. Post reels/DATE.mp4 through Make with NO video_url (the workflow sends the jsdelivr link of the repo file).
+- Fallback: if no wav after 25 minutes and one re-run, post the sfx-only reel and log "VO failed: <reason>".
   Never skip the day's post because of the voiceover.
 
 ## How to build (tools/)
@@ -254,14 +259,15 @@ Do NOT use any Supermetrics tool to post or to check what is scheduled. Instagra
 a job file in queue/ is picked up by the "Publish reels" GitHub Action (.github/workflows/publish.yml), which sends it
 to the Make webhook (repo secret MAKE_IG_WEBHOOK). The Make scenario "Cyrus reel post (Instagram)" posts it as a reel on
 @cyrusdigital straight away (no scheduling; the daily task runs at 08:31 so the reel lands close to 09:00).
-1. Commit src/DATE/ and reels/DATE.mp4, push to main, get the commit SHA (needed for the ElevenLabs mix in Voiceovers).
+1. Commit src/DATE/ and reels/DATE.mp4 (already mixed with the Chatterbox voice), pull --rebase, push to main.
 2. Before posting, check posts.md, queue/ and queue/done/ so there is no reel line or job for today already.
 3. Write queue/DATE.json (valid JSON):
-   {"video": "reels/DATE.mp4", "video_url": "<ElevenLabs full_res_url, exactly as given>", "caption": "<caption>", "instagram": true, "tiktok": false}
-   Fallback (voice mix failed): leave "video_url" out, and the workflow sends the jsdelivr link of the repo file at that commit.
+   {"video": "reels/DATE.mp4", "caption": "<caption>", "instagram": true, "tiktok": false}
+   No "video_url": the workflow sends the jsdelivr link of the repo file at that commit.
 4. Append the posts.md line (date | style | hook | voiceover | caption first line | format | length | sales CTA | experiment |
    "posted via Make"), commit queue/DATE.json and posts.md together, push to main. That push starts the action.
 5. After about 90 seconds, git pull and read results/DATE.json. "instagram": {"http": 200, "reply": "Accepted"} means Make got it
    and is posting. Not there yet: wait 60s and pull again, up to 4 times. Any other http code, or no "instagram" entry, is a
-   failure: tell Mr. Abasi, with the ElevenLabs link and the caption so he can post it by hand in Business Suite.
-6. Stats for reviews: no stats source right now (Supermetrics ended; a review attempt on 1 Dec got "trial expired"). Reviews are skipped until one exists.
+   failure: tell Mr. Abasi, with the jsdelivr link of reels/DATE.mp4 and the caption so he can post it by hand in Business Suite.
+6. Stats for reviews: no automatic stats source (Supermetrics ended 28 Nov). Mr. Abasi can send a screenshot of the
+   profile grid with view counts; a review was done that way on 4 Dec. If no numbers are available, skip the review.
