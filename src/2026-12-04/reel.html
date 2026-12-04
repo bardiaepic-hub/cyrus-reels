@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1b2340}
+body{font-family:"Inter",sans-serif;color:#fff;position:relative;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+.disp{font-family:"Inter Display","Inter",sans-serif;font-weight:800;letter-spacing:-.05em}
+svg.ch{position:absolute;overflow:visible}
+
+/* INTERIOR (Del's chippy) */
+#I{position:absolute;inset:0;overflow:hidden}
+.iwall{position:absolute;inset:0;background:#F3F1EA;background-image:repeating-linear-gradient(0deg,#d9e1e6 0 3px,transparent 3px 90px),repeating-linear-gradient(90deg,#d9e1e6 0 3px,transparent 3px 90px)}
+.iband{position:absolute;left:0;right:0;top:560px;height:26px;background:#1F5FA8}
+#board{position:absolute;left:520px;top:620px;width:420px;height:470px;border-radius:18px;background:#1d2a2f;border:12px solid #8a6a45;padding:26px 28px;font-weight:800;letter-spacing:-.02em}
+#board h4{font-size:44px;color:#F2C14E;margin-bottom:14px}
+#board p{font-size:34px;color:#f4f1ea;line-height:1.55;white-space:nowrap}
+#board p.hot{color:#1d2a2f;background:#F2C14E;border-radius:10px;padding:0 12px;margin:6px -12px 0;display:inline-block}
+#clock{position:absolute;left:90px;top:640px;width:150px;height:150px;border-radius:50%;background:#fff;border:10px solid #1F5FA8}
+#clock i{position:absolute;left:66px;top:18px;width:8px;height:56px;border-radius:4px;background:#1b1f22;transform-origin:4px 52px}
+#clock b{position:absolute;left:66px;top:36px;width:8px;height:38px;border-radius:4px;background:#1b1f22;transform-origin:4px 34px}
+#counter{position:absolute;left:0;right:0;top:1460px;bottom:0;z-index:6}
+#counter .top{position:absolute;left:0;right:0;top:0;height:36px;background:linear-gradient(180deg,#e6eaed,#b8c0c6)}
+#counter .front{position:absolute;left:0;right:0;top:36px;bottom:0;background:#2b5f9e;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 4px,transparent 4px 120px)}
+#counter .glass{position:absolute;left:560px;top:-150px;width:420px;height:150px;border-radius:14px 14px 0 0;background:linear-gradient(180deg,rgba(220,240,255,.55),rgba(255,220,150,.5));border:6px solid #c7cdd2;border-bottom:none}
+#counter .sign{position:absolute;left:90px;top:120px;width:520px;height:110px;border-radius:16px;background:#fff;color:#1F5FA8;font-weight:800;font-size:58px;display:flex;align-items:center;justify-content:center;letter-spacing:-.04em}
+.steam{position:absolute;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.75);z-index:7}
+#del{z-index:4}
+#bar{z-index:8}
+#q1{z-index:8}#q2{z-index:9}#q3{z-index:8}
+#nightS{position:absolute;inset:0;background:rgba(10,14,40,.6);opacity:0;z-index:9}
+
+/* STREET (Golden Fryer, over the road) */
+#S{position:absolute;inset:0;overflow:hidden;opacity:0}
+#Sz{position:absolute;inset:0;transform-origin:370px 960px}
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,#141b38,#2d3a63 900px)}
+.star{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7}
+#gf{position:absolute;left:90px;top:520px;width:900px;height:540px;background:#7a2430;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 3px,transparent 3px 40px)}
+#gf .sg{position:absolute;left:40px;top:24px;width:820px;height:120px;border-radius:14px;background:#F2C14E;color:#7a2430;font-weight:800;font-size:76px;display:flex;align-items:center;justify-content:center;letter-spacing:-.04em}
+#gf .wn{position:absolute;left:40px;top:180px;width:470px;height:300px;background:linear-gradient(180deg,#ffe3a3,#ffc768);border:12px solid #4d161e}
+#gf .dr{position:absolute;left:580px;top:180px;width:220px;height:360px;background:#ffd98a;border:12px solid #4d161e;border-bottom:none}
+#gfdim{position:absolute;left:90px;top:520px;width:900px;height:540px;background:rgba(10,14,40,.45);opacity:0}
+#aboard{position:absolute;left:170px;top:840px;width:330px;height:250px;border-radius:12px;background:#1b1f22;border:10px solid #8a6a45;z-index:3;text-align:center;padding-top:22px;font-weight:800;letter-spacing:-.04em}
+#aboard b{display:block;font-size:30px;color:#FF6B66}
+#aboard p{font-size:66px;line-height:.98;color:#F2C14E}
+#xline{position:absolute;left:12px;top:100px;width:300px;height:16px;border-radius:8px;background:#E5484D;transform-origin:0 50%;transform:rotate(-14deg) scaleX(0)}
+#xline2{position:absolute;left:12px;top:40px;width:300px;height:16px;border-radius:8px;background:#E5484D;transform-origin:0 50%;transform:rotate(14deg) scaleX(0)}
+.road{position:absolute;left:0;right:0;top:1090px;height:250px;background:#3a3f4a}
+.dash{position:absolute;left:0;right:0;top:1205px;height:14px;background:repeating-linear-gradient(90deg,#e8e8e8 0 90px,transparent 90px 180px)}
+.fpave{position:absolute;left:0;right:0;top:1060px;height:30px;background:#8d8a86}
+.npave{position:absolute;left:0;right:0;top:1340px;bottom:0;background:#9b978f;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 4px,transparent 4px 180px)}
+.lamp{position:absolute;left:960px;top:640px;width:14px;height:700px;background:#2b2f36}
+.lamp:after{content:"";position:absolute;left:-40px;top:-20px;width:94px;height:30px;border-radius:14px;background:#ffe9a8;box-shadow:0 0 80px 30px rgba(255,220,140,.35)}
+#gq1,#gq2,#gq3{z-index:2}
+#w1,#w2{z-index:5}
+#barS{z-index:4}
+
+.lab{position:absolute;padding:10px 26px 14px;border-radius:24px;background:#F2C230;color:#1b1f22;font-weight:800;font-size:40px;opacity:0;z-index:12;white-space:nowrap;letter-spacing:-.02em}
+.bub{position:absolute;background:#fff;color:#1b1f22;border-radius:40px;font-weight:800;letter-spacing:-.02em;padding:24px 34px;font-size:52px;line-height:1.1;opacity:0;z-index:12;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+#hrh{position:absolute;left:110px;top:560px;padding:8px 28px 16px;border:10px solid #E5484D;border-radius:22px;background:#fff;color:#E5484D;font-size:66px;line-height:1;opacity:0;z-index:12;white-space:nowrap}
+.mc{position:absolute;left:460px;width:480px;height:96px;border-radius:30px;background:#fff;color:#1b1f22;display:flex;align-items:center;gap:18px;padding:0 24px;font-weight:800;font-size:34px;letter-spacing:-.02em;box-shadow:0 16px 40px rgba(0,0,0,.25);opacity:0;z-index:11;white-space:nowrap}
+.mc i{flex:none;width:52px;height:52px;border-radius:50%;background:#18794e;position:relative}
+.mc i:after{content:"";position:absolute;left:15px;top:13px;width:12px;height:22px;border-right:6px solid #fff;border-bottom:6px solid #fff;transform:rotate(45deg)}
+.mc small{font-size:26px;color:#6b767b;font-weight:700}
+
+/* PHONE */
+#ph{left:205px;top:300px;width:530px;height:1000px;border-radius:78px;background:#1C2124;border:4px solid #2C3336;box-shadow:0 50px 120px rgba(0,0,0,.5);z-index:15}
+#scr{left:16px;top:16px;width:490px;height:960px;border-radius:62px;overflow:hidden;background:#fff;color:#1b1f22}
+#notch{left:185px;top:22px;width:120px;height:34px;border-radius:20px;background:#0b0d0e;z-index:5}
+.ps{inset:0;opacity:0;background:#fff}
+.tap{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:6px solid #1AA6A0;opacity:0;z-index:9}
+#sb{position:absolute;left:44px;top:18px;font-size:22px;font-weight:800;z-index:6;color:#1b1f22;font-variant-numeric:tabular-nums}
+/* search */
+.sbar{position:absolute;left:28px;top:90px;width:434px;height:84px;border-radius:42px;border:3px solid #dfe3e6;display:flex;align-items:center;padding:0 26px;gap:14px;font-size:32px;font-weight:600;color:#1b1f22;white-space:nowrap;overflow:hidden}
+.sbar i{width:26px;height:26px;border:4px solid #8a9599;border-radius:50%;position:relative;flex:none}
+.sbar i:after{content:"";position:absolute;width:4px;height:12px;background:#8a9599;right:-6px;bottom:-9px;transform:rotate(-45deg)}
+.caret{display:inline-block;width:3px;height:36px;background:#1AA6A0;vertical-align:middle;margin-left:2px}
+.card{position:absolute;left:28px;width:434px;border-radius:26px;padding:22px 24px;background:#f4f6f7;opacity:0}
+.card .t{font-weight:800;font-size:38px;letter-spacing:-.03em}
+.card .u{font-size:24px;color:#5f6b70;margin-top:6px;font-weight:600}
+.stars{color:#E8A33D;letter-spacing:2px}
+.btns{display:flex;gap:12px;margin-top:18px}
+.btn{flex:1;height:80px;border-radius:40px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px;background:#fff;color:#1a73e8;border:3px solid #c9d6e8}
+/* old site */
+#bad{background:#fffbe9}
+.oh{position:absolute;left:0;right:0;top:60px;height:130px;background:#b03a2e;color:#ffe9a8;font-family:Georgia,serif;font-size:50px;font-style:italic;text-align:center;padding-top:30px}
+.omenu{position:absolute;left:34px;top:220px;font-family:Georgia,serif;font-size:44px;color:#b03a2e;font-weight:700}
+.oupd{position:absolute;left:34px;top:290px;font-family:Georgia,serif;font-size:28px;color:#555}
+.oupd b{color:#1b1f22;font-size:32px}
+.oit{position:absolute;left:34px;width:420px;font-family:Georgia,serif;font-size:32px;color:#1b1f22;border-bottom:2px dotted #c9b98a;padding-bottom:10px}
+#ring{position:absolute;left:250px;top:276px;width:120px;height:66px;border:6px solid #E5484D;border-radius:50%;opacity:0}
+#st19{position:absolute;left:70px;top:430px;padding:6px 30px 16px;border:12px solid #E5484D;border-radius:22px;background:#fff;color:#E5484D;font-size:120px;line-height:1;opacity:0;z-index:8;white-space:nowrap}
+#nolc{position:absolute;left:30px;top:640px;width:430px;padding:16px 0 20px;border-radius:20px;background:#E5484D;color:#fff;font-weight:800;font-size:44px;text-align:center;letter-spacing:-.03em;opacity:0;z-index:8}
+/* fixed site */
+#fix{background:#fff}
+.fh{position:absolute;left:0;right:0;top:0;height:240px;background:#1F5FA8;color:#fff;padding:86px 30px 0}
+.fh b{display:block;font-size:54px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.fh small{display:block;font-size:28px;font-weight:600;opacity:.9;margin-top:10px}
+.pstrip{position:absolute;left:24px;right:24px;top:262px;display:flex;gap:12px;opacity:0}
+.mini{flex:1;height:150px;border-radius:18px;position:relative;overflow:hidden}
+.mini svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.fit{position:absolute;left:24px;right:24px;height:76px;border-radius:18px;background:#f2f4f6;display:flex;align-items:center;padding:0 22px;font-weight:800;font-size:32px;letter-spacing:-.02em;opacity:0}
+.fit.hot{background:#F2C14E;color:#1b1f22;height:96px;font-size:40px}
+#ordB{position:absolute;left:24px;right:24px;top:750px;height:104px;border-radius:52px;background:#18794e;color:#fff;font-weight:800;font-size:42px;display:flex;align-items:center;justify-content:center;opacity:0}
+#okF{position:absolute;left:24px;right:24px;top:866px;height:70px;border-radius:22px;background:#e6f4ec;color:#18794e;font-weight:800;font-size:32px;display:flex;align-items:center;justify-content:center;opacity:0}
+
+/* captions */
+#cap{left:60px;top:220px;width:860px;font-weight:800;font-size:60px;line-height:1.06;letter-spacing:-.035em;color:#fff;z-index:20}
+#cap span{color:#45D9D1}
+#cap span.r{color:#FF6B66}
+#cap em{font-style:normal;background:rgba(11,13,14,.86);padding:4px 20px 8px;border-radius:16px;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.28}
+/* hook */
+#HT{z-index:18}
+#hk1{left:60px;top:220px;font-size:140px;line-height:.9;color:#1b1f22;white-space:nowrap}
+#hk1 span{color:#1F5FA8}
+#hk3{left:60px;top:480px;padding:6px 30px 18px;border:12px solid #E5484D;border-radius:26px;background:#fff;white-space:nowrap;font-size:130px;line-height:.95;color:#E5484D;box-shadow:0 20px 60px rgba(90,10,10,.35)}
+/* re-hook */
+#RH{inset:0;z-index:19;opacity:0;background:rgba(11,13,14,.62)}
+#rh{left:60px;top:700px;width:880px;text-align:center;font-size:140px;line-height:.92;color:#fff}
+/* end */
+#E{inset:0;background:#0B0D0E;clip-path:inset(100% 0 0 0);border-top:14px solid #45D9D1;z-index:30}
+#ep{left:60px;top:230px;width:900px;font-size:120px;line-height:.92;color:#45D9D1}
+#ep2{left:64px;top:470px;width:860px;font-size:96px;line-height:.98;color:#fff}
+#dE{left:355px;top:600px;overflow:hidden}
+#elogo{left:330px;top:1140px;width:420px}
+#e3{left:150px;width:780px;top:1310px;height:110px;border-radius:99px;background:#45D9D1;color:#07090A;font-weight:800;font-size:44px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center}
+#e4{left:60px;width:900px;text-align:center;top:1450px;font-weight:800;font-size:42px;color:#fff;letter-spacing:-.02em}
+</style></head><body>
+
+<div id="I">
+  <div class="iwall"></div><div class="iband"></div>
+  <div id="clock"><b id="hrH"></b><i id="mnH"></i></div>
+  <div id="board"><h4>DEL'S MENU</h4><p>Cod &amp; chips</p><p>Pie &amp; chips</p><p>Sausage &amp; chips</p><p class="hot">★ LOADED CHIPS</p></div>
+  <svg class="ch" id="del" viewBox="0 0 400 850" width="720" height="1530" style="left:-20px;top:600px"></svg>
+  <svg class="ch" id="q3" viewBox="0 0 400 850" width="460" height="978" style="left:820px;top:960px"></svg>
+  <svg class="ch" id="q2" viewBox="0 0 400 850" width="500" height="1063" style="left:620px;top:930px"></svg>
+  <svg class="ch" id="q1" viewBox="0 0 400 850" width="540" height="1148" style="left:400px;top:900px"></svg>
+  <svg class="ch" id="bar" viewBox="0 0 400 850" width="580" height="1233" style="left:520px;top:800px"></svg>
+  <div id="counter"><div class="glass"></div><div class="top"></div><div class="front"></div><div class="sign">Del's Chippy</div></div>
+  <div class="steam" id="sm1"></div><div class="steam" id="sm2"></div><div class="steam" id="sm3"></div>
+  <div class="lab" id="nmD" style="left:110px;top:640px">Del</div>
+  <div class="lab" id="brL" style="left:420px;top:640px">Barry. Golden Fryer.</div>
+  <div class="bub" id="bq" style="left:80px;top:420px;width:820px">"Just seeing what mine should taste like."</div>
+  <div class="abs disp" id="hrh">His chips. Barry's queue.</div>
+  <div class="mc" id="m1" style="top:420px"><i></i><div>New order<br><small>Loaded chips x2</small></div></div>
+  <div class="mc" id="m2" style="top:536px"><i></i><div>New order<br><small>Loaded chips, cod</small></div></div>
+  <div class="mc" id="m3" style="top:652px"><i></i><div>New order<br><small>Loaded chips x4</small></div></div>
+  <div id="nightS"></div>
+</div>
+
+<div id="S"><div id="Sz">
+  <div class="sky"></div>
+  <div id="stars"></div>
+  <div id="gf"><div class="sg">GOLDEN FRYER</div><div class="wn"></div><div class="dr"></div></div>
+  <svg class="ch" id="gq3" viewBox="0 0 400 850" width="230" height="489" style="left:790px;top:770px"></svg>
+  <svg class="ch" id="gq2" viewBox="0 0 400 850" width="230" height="489" style="left:720px;top:780px"></svg>
+  <svg class="ch" id="gq1" viewBox="0 0 400 850" width="230" height="489" style="left:640px;top:790px"></svg>
+  <div id="gfdim"></div>
+  <svg class="ch" id="barS" viewBox="0 0 400 850" width="300" height="638" style="left:460px;top:760px"></svg>
+  <div id="aboard"><b>NEW!</b><p>LOADED<br>CHIPS</p><div id="xline"></div><div id="xline2"></div></div>
+  <div class="fpave"></div><div class="road"></div><div class="dash"></div><div class="npave"></div>
+  <div class="lamp"></div>
+  <svg class="ch" id="w1" viewBox="0 0 400 850" width="520" height="1105" style="left:0;top:1080px"></svg>
+  <svg class="ch" id="w2" viewBox="0 0 400 850" width="520" height="1105" style="left:0;top:1120px"></svg>
+  <div class="lab" id="gfL" style="left:90px;top:1130px">Golden Fryer. Over the road.</div>
+</div></div>
+
+<!-- PHONE -->
+<div class="abs" id="ph">
+  <div class="abs" id="notch"></div>
+  <div class="abs" id="scr">
+    <div class="abs ps" id="srch">
+      <div class="sbar"><i></i><span id="q0"></span></div>
+      <div class="card" id="cA" style="top:200px"><div class="t">Del's Chippy</div><div class="u"><span class="stars">★★★★★</span> Fish and chips</div>
+        <div class="btns"><div class="btn">Call</div><div class="btn" id="mnA">Menu</div></div></div>
+    </div>
+    <div class="abs ps" id="bad">
+      <div class="oh">~ Del's Chippy ~</div>
+      <div class="omenu">Our Menu</div>
+      <div class="oupd">Last updated: <b>March 2019</b></div><div id="ring"></div>
+      <div class="oit" style="top:370px">Cod &amp; chips</div>
+      <div class="oit" style="top:440px">Haddock &amp; chips</div>
+      <div class="oit" style="top:510px">Pie &amp; chips</div>
+      <div class="oit" style="top:580px">Fish cake</div>
+      <div class="oit" style="top:650px">Mushy peas</div>
+      <div class="abs disp" id="st19">2019.</div>
+      <div id="nolc">No loaded chips.</div>
+    </div>
+    <div class="abs ps" id="fix">
+      <div class="fh"><b>Del's Chippy</b><small>Today's menu. Order online.</small></div>
+      <div class="pstrip" id="pstr"><div class="mini"></div><div class="mini"></div><div class="mini"></div></div>
+      <div class="fit hot" id="f1" style="top:440px">★ Loaded chips</div>
+      <div class="fit" id="f2" style="top:556px">Cod &amp; chips</div>
+      <div class="fit" id="f3" style="top:648px">Pie &amp; chips</div>
+      <div id="ordB">Order now</div>
+      <div id="okF">Order in ✓ Ready in 15 min</div>
+    </div>
+    <div class="tap" id="tap"></div>
+  </div>
+</div>
+
+<div class="abs" id="HT" style="inset:0">
+  <div class="abs disp" id="hk1">His menu<br><span>online?</span></div>
+  <div class="abs disp" id="hk3">From 2019.</div>
+</div>
+<div class="abs" id="RH"><div class="abs disp" id="rh">And then it got worse.</div></div>
+<div class="abs" id="cap"></div>
+
+<div class="abs" id="E">
+  <div class="abs disp" id="ep">Know a chippy owner?</div>
+  <div class="abs disp" id="ep2">Send them this.</div>
+  <svg class="ch" id="dE" viewBox="0 0 400 560" width="370" height="518"></svg>
+  <img class="abs" id="elogo" src="../../brand/logo-light.svg">
+  <div class="abs" id="e3">Follow for more stories</div>
+  <div class="abs" id="e4">@cyrusdigital</div>
+</div>
+
+<script src="people.js"></script>
+<script>
+// Voice line starts (reel seconds, voice delayed 0.2s in the mix). From silencedetect on src/2026-12-04/vo_tight.wav (the Chatterbox wav with long pauses trimmed).
+const LT=[0.44,5.04,7.62,9.71,12.98,16.69,19.17,23.31,26.0,30.8,34.08,36.49,39.37];
+const VEND=41.66;
+const L=(i,f)=>LT[i]+(f||0)*(((i+1<LT.length)?LT[i+1]:VEND)-LT[i]);
+const END=VEND+0.35;
+const sb=document.createElement('div');sb.id='sb';$('scr').appendChild(sb);
+$('stars').innerHTML=Array.from({length:26},(_,i)=>`<div class="star" style="left:${(i*137)%1060}px;top:${40+(i*211)%440}px"></div>`).join('');
+document.querySelectorAll('.mini').forEach((el,i)=>{el.style.background=['#FCE9C2','#E6F0FA','#FBE3D3'][i];el.innerHTML=`<svg viewBox="-100 -110 200 180">${prop(i===1?'plate':'chips',0,0,0)}</svg>`;});
+function tapAt(tv,a,x,y){const k=p(tv,a,a+0.45);const el=$('tap');if(tv>=a&&tv<a+0.45){el.style.opacity=1-k;el.style.left=x+'px';el.style.top=y+'px';el.style.transform=`scale(${0.4+1.1*k})`;}}
+
+let CAP=[];
+function buildCap(){CAP=[
+[L(0,0.38),"His chippy's famous for <span>loaded chips.</span>"],
+[L(1),'Friday night? <span class="r">Dead quiet.</span>'],
+[L(2),'So he checks his <span>menu online.</span>'],
+[L(3),'It\'s from <span class="r">2019.</span>'],[L(3,0.44),'No <span class="r">loaded chips.</span>'],
+[L(4),'So they all go <span>over the road.</span>'],[L(4,0.55),'To the <span>Golden Fryer.</span>'],
+[L(5)-0.05,''],
+[L(6),'<span>Barry</span> from the Golden Fryer pops in.'],[L(6,0.55),'Orders the <span>loaded chips.</span>'],
+[L(7)-0.05,''],
+[L(8),'That night, Del <span>sorts it.</span>'],[L(8,0.45),"Today's menu. <span>Real photos.</span>"],
+[L(9),'<span>Loaded chips</span> up top.'],[L(9,0.5),'And an <span>order button.</span>'],
+[L(10),'Next Friday?'],[L(10,0.4),'<span>Queue out the door.</span>'],
+[L(11),"And Barry's crossed <span>loaded chips</span> off his board."],
+[L(12),'Check your menu online. <span>Tonight.</span>']];}
+buildCap();
+
+window.render=function(t){
+  const tv=t; const breathe=Math.sin(t*2.2)*4;
+  const street=(tv>=L(4)&&tv<L(6))||(tv>=L(11)&&tv<L(12));
+  $('S').style.opacity=street?1:0; $('I').style.opacity=street?0:1;
+  const night=tv>=L(8)&&tv<L(10), fri=tv>=L(10);
+  $('nightS').style.opacity=night?win(tv,L(8),L(10),0.25):0;
+
+  /* ===== INTERIOR ===== */
+  let o={dy:breathe,mouth:'smile',brow:2,tilt:2,ex:0,ey:-4,eye:blinkAt(t,0.4),lh:[150,470],rh:[250,470],blush:.3};
+  if(tv<L(0,0.38))Object.assign(o,{rp:['phone',0,-20,8],rh:[280,400],lh:[100,420+Math.sin(t*8)*8],mouth:'bigo',brow:-14,browY:6,ex:14,ey:22,tilt:-5+Math.sin(t*6)*3,blush:.6});
+  else if(tv<L(1))Object.assign(o,{mouth:'grin',brow:8,browY:-6,ex:24,ey:-4,rh:[330,300],rp:['chips',0,-40,0],tilt:3});
+  else if(tv<L(2))Object.assign(o,{mouth:'flat',brow:-6,browY:4,ex:-26,ey:6,tilt:-8,lh:[150,480],rh:[250,480],dy:breathe+30});
+  else if(tv<L(4))Object.assign(o,{rp:['phone',0,-20,8],rh:[280,410],mouth:tv>=L(3)?'bigo':'flat',brow:tv>=L(3)?-14:-4,browY:6,ex:16,ey:20,tilt:tv>=L(3)?6:-3,blush:tv>=L(3)?.7:.3});
+  if(tv>=L(6)&&tv<L(8)){
+    Object.assign(o,{mouth:'smile',ex:28,ey:0});
+    if(tv>=L(6,0.55))Object.assign(o,{rh:[300,330],rp:['chips',0,-40,0],mouth:'smile'});
+    if(tv>=L(6,0.85))Object.assign(o,{rh:[250,470],rp:null});
+    if(tv>=L(7))Object.assign(o,{mouth:'bigo',brow:-14,browY:6,ex:30,ey:4,tilt:6,blush:.8});
+  }
+  if(night)Object.assign(o,{rp:['phoneglow',0,0,0],rh:[220,440],lh:[180,450],mouth:tv>=L(9)?'grin':'flat',brow:tv>=L(9)?-6:-2,ex:0,ey:18});
+  if(fri)Object.assign(o,{mouth:'grin',brow:8,browY:-6,ex:24,ey:-2,lh:[60,330+Math.sin(t*8)*10],rh:[330,300],rp:['chips',0,-40,0],blush:.45,tilt:2});
+  if(tv>=L(12))Object.assign(o,{lh:[150,470],rh:[320,190],rp:null,ex:0,ey:-2,mouth:Math.sin(t*11)<0?'smile':'talk',brow:6,browY:-4,tilt:0});
+  draw('del','del',o);
+  let dz=0; if(tv<L(0,0.38))dz=Math.sin(t*1.5)*6;
+  $('del').style.transform=`translateY(${dz}px)`;
+  show($('nmD'),win(tv,0.25,L(0,0.38)+0.9,0.1),0,0.6+0.4*eb(p(tv,0.25,0.55)));
+  // board highlight pulse when "loaded chips"
+  document.querySelector('#board p.hot').style.transform=`scale(${1+0.06*Math.max(0,Math.sin(Math.max(0,tv-L(0,0.5))*7))*win(tv,L(0,0.5),L(1),0.1)})`;
+  // clock spins in the dead quiet
+  const spin=tv<L(1)?0:(tv<L(2)?(tv-L(1))*900:(L(2)-L(1))*900);
+  $('mnH').style.transform=`rotate(${spin+40}deg)`; $('hrH').style.transform=`rotate(${spin/12+120}deg)`;
+  // steam from the fryer, moving from frame 0
+  [['sm1',0],['sm2',0.7],['sm3',1.4]].forEach(([id,ph],i)=>{const k=((t+ph)%2.1)/2.1;const el=$(id);el.style.left=(640+i*110+Math.sin((t+ph)*3)*16)+'px';el.style.top=(1320-260*k)+'px';el.style.opacity=(1-k)*0.8*(street?0:1);el.style.transform=`scale(${0.6+1.4*k})`;});
+  // Barry pops in
+  const bIn=tv>=L(6)&&tv<L(8); $('bar').style.opacity=bIn?1:0;
+  if(bIn){const k=eo(p(tv,L(6),L(6)+0.5));$('bar').style.transform=`translateX(${(1-k)*600}px) translateY(${Math.abs(Math.sin(tv*9))*-14*(1-p(tv,L(6)+0.5,L(6)+0.7))}px)`;
+    let b={dy:breathe,mouth:'smile',brow:4,browY:-2,ex:-26,ey:0,eye:blinkAt(t,1.4),lh:[150,470],rh:[250,470],tilt:-3,blush:.3};
+    if(tv>=L(6,0.85))Object.assign(b,{lh:[110,330],lp:['chips',0,-40,0],mouth:'grin'});
+    if(tv>=L(7))Object.assign(b,{mouth:Math.sin(t*12)>0&&tv<L(7,0.75)?'talk':'grin',rh:[300,170+Math.sin(t*10)*14],brow:8,browY:-6});
+    draw('bar','barry',b);}
+  show($('brL'),win(tv,L(6)+0.4,L(6,0.55)+0.4,0.1),0,0.6+0.4*eb(p(tv,L(6)+0.4,L(6)+0.7)));
+  const bq=eb(p(tv,L(7),L(7)+0.3)); show($('bq'),win(tv,L(7),L(8),0.1),0,0.6+0.4*bq);
+  const hr=eb(p(tv,L(7,0.65),L(7,0.65)+0.3)); $('hrh').style.opacity=win(tv,L(7,0.65),L(8),0.1); $('hrh').style.transform=`rotate(-5deg) scale(${1.5-0.5*hr})`;
+  $('hrh').style.top='640px'; $('bq').style.top='400px';
+  // Friday queue
+  const qOn=fri&&tv<L(11)||tv>=L(12);
+  [['q1','cust1',0],['q2','cust2',0.15],['q3','cust3',0.3]].forEach(([id,who,d],i)=>{const el=$(id);el.style.opacity=qOn?1:0;if(!qOn)return;
+    const k=eo(p(tv,L(10)+d,L(10)+d+0.45));el.style.transform=`translateX(${(1-k)*700}px) translateY(${Math.abs(Math.sin((tv+i)*8))*-10*(1-k)}px)`;
+    draw(id,who,{dy:Math.sin(t*2.2+i)*4,mouth:i==1?'grin':'smile',brow:4,ex:-28,ey:0,eye:blinkAt(t,i*0.9),lh:[150,470],rh:i==0?[280,420]:[250,470],rp:i==0?['phone',0,-20,8]:null,tilt:-3+i*2,blush:.3});});
+  [['m1',L(10,0.15)],['m2',L(10,0.35)],['m3',L(10,0.55)]].forEach(([id,a])=>{const k=eb(p(tv,a,a+0.3));$(id).style.opacity=win(tv,a,L(11),0.08);$(id).style.transform=`translateX(${(1-k)*200}px) scale(${0.8+0.2*k})`;});
+  $('I').style.transform=`scale(${1.03+0.03*Math.sin(t*0.6)})`; $('I').style.transformOrigin='40% 60%';
+
+  /* ===== STREET ===== */
+  if(street){
+    const busy=tv<L(6);
+    $('gfdim').style.opacity=busy?0:1;
+    ['gq1','gq2','gq3'].forEach((id,i)=>{$(id).style.opacity=busy?1:0;if(busy)draw(id,['cust4','cust2','cust3'][i],{dy:Math.sin(t*2.4+i)*4,mouth:'smile',ex:-20,ey:0,eye:blinkAt(t,i),tilt:-2,blush:.3});});
+    ['w1','w2'].forEach((id,i)=>{const el=$(id);el.style.opacity=busy?1:0;if(!busy)return;
+      const a=L(4)+i*0.9, k=p(tv,a,a+2.6);
+      const x=-300+k*720, sc=1-0.5*eio(p(tv,a+1.3,a+2.6)), y=-p(tv,a+1.3,a+2.6)*260;
+      el.style.transformOrigin='50% 0';el.style.transform=`translate(${x}px,${y+Math.abs(Math.sin(tv*9+i))*-12}px) scale(${sc})`;
+      draw(id,i?'cust1':'cust2',{dy:0,mouth:'smile',ex:28,ey:0,eye:blinkAt(t,i+0.3),lh:[150,470],rh:i?[280,400]:[250,470],rp:i?['phone',0,-20,8]:null,tilt:3,blush:.3});});
+    const gl=eb(p(tv,L(4)+0.4,L(4)+0.7)); show($('gfL'),win(tv,L(4)+0.4,L(5),0.1),0,0.6+0.4*gl);
+    // Barry at his A-board with a marker
+    $('barS').style.opacity=busy?0:1;
+    if(!busy){draw('barS','barry',{dy:breathe,mouth:'frown',brow:-8,browY:4,ex:-26,ey:16,eye:blinkAt(t,1.1),lh:[150,470],rh:[60,330+Math.sin(t*14)*6],rp:['marker',0,-30,-30],tilt:-4,blush:.6});}
+    const x1=eio(p(tv,L(11,0.3),L(11,0.5))), x2=eio(p(tv,L(11,0.5),L(11,0.7)));
+    $('xline').style.transform=`rotate(-14deg) scaleX(${busy?0:x1})`; $('xline2').style.transform=`rotate(14deg) scaleX(${busy?0:x2})`;
+    const z=busy?0:eio(p(tv,L(11),L(11)+0.6));
+    $('Sz').style.transform=`scale(${1+0.45*z+0.02*Math.sin(t*0.7)})`;
+  }
+
+  /* ===== PHONE ===== */
+  let phIn=0;
+  if(tv>=L(2)&&tv<L(4))phIn=eo(p(tv,L(2),L(2)+0.3))*(1-eio(p(tv,L(4)-0.25,L(4))));
+  if(tv>=L(8,0.2)&&tv<L(10))phIn=eo(p(tv,L(8,0.2),L(8,0.2)+0.3))*(1-eio(p(tv,L(10)-0.25,L(10))));
+  $('ph').style.opacity=phIn>0.001?1:0; $('ph').style.transformOrigin='0 0';
+  $('ph').style.transform=`translate(${330-205}px,${400-300+(1-phIn)*1900}px) translate(205px,300px) rotate(${2+Math.sin(t*0.8)*0.8}deg) scale(.86)`;
+  ['srch','bad','fix'].forEach(id=>$(id).style.opacity=0);
+  const sOn=tv<L(2,0.75); $(tv<L(8)?(sOn?'srch':'bad'):'fix').style.opacity=1;
+  $('tap').style.opacity=0;
+  sb.textContent=night?'23:14':'18:42';
+  $('q0').innerHTML=typed("del's chippy menu",p(tv,L(2)+0.25,L(2)+0.9))+(tv<L(2)+0.95?'<span class="caret"></span>':'');
+  const ca=eo(p(tv,L(2)+0.95,L(2)+1.15)); show($('cA'),p(tv,L(2)+0.95,L(2)+1.05),(1-ca)*30);
+  tapAt(tv,L(2,0.6),350,385); $('mnA').style.transform=`scale(${tv>=L(2,0.6)&&tv<L(2,0.6)+0.2?0.94:1})`;
+  // old menu
+  const rg=eo(p(tv,L(3)-0.1,L(3)+0.2)); $('ring').style.opacity=tv>=L(3)-0.1?1:0; $('ring').style.transform=`scale(${1.4-0.4*rg})`;
+  const s9=eb(p(tv,L(3,0.2),L(3,0.2)+0.25)); $('st19').style.opacity=tv>=L(3,0.2)?1:0; $('st19').style.transform=`rotate(-10deg) scale(${1.7-0.7*s9})`;
+  const nl=eb(p(tv,L(3,0.44),L(3,0.44)+0.25)); $('nolc').style.opacity=tv>=L(3,0.44)?1:0; $('nolc').style.transform=`scale(${0.6+0.4*nl}) rotate(${Math.sin(tv*9)*1.5}deg)`;
+  // fixed site
+  const ps=eo(p(tv,L(8,0.45),L(8,0.45)+0.3)); show($('pstr'),p(tv,L(8,0.45),L(8,0.45)+0.1),(1-ps)*30);
+  [['f1',L(9)],['f2',L(9)+0.25],['f3',L(9)+0.4]].forEach(([id,a])=>{const k=eb(p(tv,a,a+0.3));show($(id),p(tv,a,a+0.1),0,(0.7+0.3*k)*(id=='f1'?1+0.03*Math.sin(Math.max(0,tv-a-0.4)*7):1));});
+  const ob=eb(p(tv,L(9,0.5),L(9,0.5)+0.3)); show($('ordB'),p(tv,L(9,0.5),L(9,0.5)+0.1),0,(0.7+0.3*ob)*(1+0.04*Math.sin(Math.max(0,tv-L(9,0.5)-0.4)*7)));
+  tapAt(tv,L(9,0.8),245,800);
+  const okf=eb(p(tv,L(9,0.8)+0.25,L(9,0.8)+0.5)); show($('okF'),p(tv,L(9,0.8)+0.25,L(9,0.8)+0.3),0,0.8+0.2*okf);
+
+  /* ===== hook ===== */
+  const hOut=L(0,0.38);
+  $('clock').style.opacity=p(tv,hOut-0.2,hOut);
+  $('HT').style.opacity=tv<hOut?1-p(tv,hOut-0.2,hOut):0;
+  $('hk1').style.transformOrigin='0 0';$('hk1').style.transform=`scale(${1.04-0.04*eo(p(t,0,0.5))+0.01*Math.sin(t*6)})`;
+  const st=eb(p(t,0.3,0.6));
+  $('hk3').style.transformOrigin='30% 50%';$('hk3').style.transform=`rotate(${-4+Math.sin(t*7)*1.5}deg) scale(${(1.12-0.12*st)})`;
+  /* ===== re-hook ===== */
+  const rk=eb(p(tv,L(5),L(5)+0.3)); $('RH').style.opacity=win(tv,L(5),L(6),0.12); $('rh').style.transform=`scale(${0.6+0.4*rk}) rotate(${-3*rk}deg)`;
+  setCap(tv,CAP,hOut,END);
+  /* ===== end card ===== */
+  const w=eio(p(tv,END,END+0.3)); $('E').style.clipPath=`inset(${(1-w)*100}% 0 0 0)`;
+  const e0=eb(p(tv,END+0.2,END+0.55)); show($('ep'),p(tv,END+0.2,END+0.3),0,0.7+0.3*e0);
+  const e2=eo(p(tv,END+0.5,END+0.85)); show($('ep2'),e2,(1-e2)*40);
+  draw('dE','del',{dy:breathe,lh:[100,250],rh:[300,240],rp:['chips',0,-40,0],mouth:'grin',brow:8,browY:-6,ey:0,eye:blinkAt(t,0.5),tilt:-4,blush:.4});
+  const be=eo(p(tv,END+0.7,END+1.1)); show($('dE'),be,(1-be)*80);
+  const lg=eb(p(tv,END+0.9,END+1.25)); show($('elogo'),p(tv,END+0.9,END+1.0),(1-lg)*30);
+  const e3=eb(p(tv,END+1.15,END+1.45)); show($('e3'),p(tv,END+1.15,END+1.25),0,0.7+0.3*e3*(1+0.03*Math.sin(Math.max(0,t-END-1.7)*6)));
+  const e4=eo(p(tv,END+1.35,END+1.65)); show($('e4'),e4,(1-e4)*20);
+};
+render(0);
+</script>
+</body></html>
