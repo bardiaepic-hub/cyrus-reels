@@ -1,0 +1,61 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "This is Ray. He's a locksmith. But this week, his phone's dead quiet.",
+   "exaggeration": 0.55,
+   "pause": 0.35
+  },
+  {
+   "text": "So he googles himself. There's his van. And someone else's number.",
+   "exaggeration": 0.62,
+   "pause": 0.45
+  },
+  {
+   "text": "He rings it. A nan called Jean picks up.",
+   "exaggeration": 0.6,
+   "pause": 0.3
+  },
+  {
+   "text": "Locksmith? Oh, ring Lockfast, love. I always do.",
+   "exaggeration": 0.8,
+   "pause": 0.45
+  },
+  {
+   "text": "She's been sending his customers to Lockfast for months.",
+   "exaggeration": 0.62,
+   "pause": 0.4
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.8,
+   "pause": 0.45
+  },
+  {
+   "text": "Lockfast sent Jean a Christmas hamper. To say thanks.",
+   "exaggeration": 0.8,
+   "pause": 0.5
+  },
+  {
+   "text": "That night, Ray sorts it. His real number. A big call button.",
+   "exaggeration": 0.6,
+   "pause": 0.35
+  },
+  {
+   "text": "Next morning, the phone won't stop.",
+   "exaggeration": 0.65,
+   "pause": 0.3
+  },
+  {
+   "text": "First call? It's Jean. She's locked herself out.",
+   "exaggeration": 0.82,
+   "pause": 0.5
+  },
+  {
+   "text": "Google your own business. Then ring the number.",
+   "exaggeration": 0.65,
+   "pause": 0.2
+  }
+ ]
+}
