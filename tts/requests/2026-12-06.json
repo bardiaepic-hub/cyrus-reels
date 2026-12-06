@@ -1,0 +1,66 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "This is Nadia. She runs a nail bar. Gorgeous work.",
+   "exaggeration": 0.55,
+   "pause": 0.3
+  },
+  {
+   "text": "But this month? Dead quiet.",
+   "exaggeration": 0.62,
+   "pause": 0.35
+  },
+  {
+   "text": "So she looks at her own website. Lovely photos. Not one price.",
+   "exaggeration": 0.65,
+   "pause": 0.4
+  },
+  {
+   "text": "Just a little note. Call for prices. And nobody calls.",
+   "exaggeration": 0.7,
+   "pause": 0.4
+  },
+  {
+   "text": "They go next door to Glam Lab. Prices right there in the window.",
+   "exaggeration": 0.6,
+   "pause": 0.4
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.8,
+   "pause": 0.45
+  },
+  {
+   "text": "The Glam Lab owner rings her. What do you charge for gels, babe?",
+   "exaggeration": 0.78,
+   "pause": 0.3
+  },
+  {
+   "text": "Couldn't find your prices anywhere. Just want to be cheaper.",
+   "exaggeration": 0.82,
+   "pause": 0.5
+  },
+  {
+   "text": "That night, Nadia sorts it. Every price online. And a big book button.",
+   "exaggeration": 0.6,
+   "pause": 0.35
+  },
+  {
+   "text": "Saturday, every chair's full. And Glam Lab rings again.",
+   "exaggeration": 0.68,
+   "pause": 0.3
+  },
+  {
+   "text": "Don't bother, love. It's all online now.",
+   "exaggeration": 0.82,
+   "pause": 0.45
+  },
+  {
+   "text": "Put your prices where people can actually see them.",
+   "exaggeration": 0.65,
+   "pause": 0.2
+  }
+ ]
+}
