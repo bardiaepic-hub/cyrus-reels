@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#3a2140}
+body{font-family:"Inter",sans-serif;color:#fff;position:relative;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+.disp{font-family:"Inter Display","Inter",sans-serif;font-weight:800;letter-spacing:-.05em}
+svg.ch{position:absolute;overflow:visible}
+.scene{position:absolute;inset:0;overflow:hidden;opacity:0}
+
+/* NADIA'S NAIL BAR */
+.nwall{position:absolute;inset:0;background:#F3E3EF;background-image:radial-gradient(#e8cfe1 8px,transparent 9px);background-size:96px 96px}
+.nband{position:absolute;left:0;right:0;top:520px;height:120px;background:#6B3A78;color:#F7C6DC;font-weight:800;font-size:64px;letter-spacing:-.04em;display:flex;align-items:center;padding-left:60px}
+#shelf{position:absolute;left:40px;top:680px;width:420px;height:110px}
+#shelf .bd{position:absolute;left:0;right:0;bottom:0;height:16px;border-radius:6px;background:#b48a5e}
+#clock{position:absolute;left:800px;top:690px;width:170px;height:170px;border-radius:50%;background:#fff;border:12px solid #6B3A78}
+#clock i{position:absolute;left:67px;top:20px;width:12px;height:63px;border-radius:6px;background:#1b1f22;transform-origin:6px 63px}
+#clock b{position:absolute;left:68px;top:40px;width:10px;height:43px;border-radius:5px;background:#E0457B;transform-origin:5px 43px}
+#chair{position:absolute;left:600px;top:960px;width:420px;height:540px}
+#nadia{z-index:4}
+#cus{z-index:3}
+#desk{position:absolute;left:0;right:0;top:1460px;bottom:0;z-index:6}
+#desk .top{position:absolute;left:0;right:0;top:0;height:36px;background:linear-gradient(180deg,#f7f2f5,#d9ccd5)}
+#desk .front{position:absolute;left:0;right:0;top:36px;bottom:0;background:#8E5A9B;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 4px,transparent 4px 160px)}
+#lamp{position:absolute;left:860px;top:1250px;width:200px;height:220px;z-index:5}
+#cushion{position:absolute;left:640px;top:1420px;width:180px;height:56px;border-radius:28px;background:#F7C6DC;z-index:7}
+#deskP{position:absolute;left:250px;top:1360px;z-index:7}
+#cphone{position:absolute;left:420px;top:1396px;width:150px;height:76px;border-radius:14px;background:#efe8ec;border:5px solid #c9b9c4;z-index:7}
+#cphone:after{content:"";position:absolute;left:16px;top:-24px;width:108px;height:34px;border-radius:17px;background:#e5dce2;border:5px solid #c9b9c4}
+#nightS{position:absolute;inset:0;background:rgba(18,10,40,.6);opacity:0;z-index:9}
+
+/* GLAM LAB INSIDE */
+.gwall{position:absolute;inset:0;background:#FFD6E5;background-image:repeating-linear-gradient(90deg,rgba(224,69,123,.08) 0 60px,transparent 60px 120px)}
+#neon{position:absolute;left:560px;top:660px;width:420px;height:150px;border-radius:30px;border:8px solid #ff4f93;color:#fff;font-weight:800;font-size:80px;letter-spacing:-.03em;display:flex;align-items:center;justify-content:center;text-shadow:0 0 18px #ff4f93,0 0 40px #ff4f93;box-shadow:0 0 30px #ff4f93,inset 0 0 20px #ff4f93;background:rgba(80,10,40,.15)}
+#gdesk{position:absolute;left:0;right:0;top:1500px;bottom:0;background:#fbe3ec;border-top:30px solid #f2b3cb;z-index:6}
+#kayla{z-index:4}
+#gbot{position:absolute;left:640px;top:1360px;z-index:7}
+
+/* STREET */
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,#8cc6ea,#cfe9f7 900px)}
+#ns{position:absolute;left:30px;top:520px;width:440px;height:560px;background:#6B3A78}
+#ns .sg{position:absolute;left:24px;top:24px;width:392px;height:100px;border-radius:14px;background:#F7C6DC;color:#6B3A78;font-weight:800;font-size:50px;display:flex;align-items:center;justify-content:center;letter-spacing:-.04em}
+#ns .wn{position:absolute;left:24px;top:160px;width:240px;height:300px;background:linear-gradient(180deg,#e6f3fb,#bfdcef);border:10px solid #4c2756}
+#ns .nt{position:absolute;left:44px;top:250px;width:200px;padding:10px;background:#fffbe0;color:#6b767b;font-size:26px;font-style:italic;font-weight:600;text-align:center;transform:rotate(-4deg)}
+#ns .dr{position:absolute;left:290px;top:160px;width:130px;height:400px;background:#d9c2df;border:10px solid #4c2756;border-bottom:none}
+#gs{position:absolute;left:500px;top:520px;width:560px;height:560px;background:#E0457B;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 3px,transparent 3px 40px)}
+#gs .sg{position:absolute;left:24px;top:24px;width:450px;height:100px;border-radius:14px;background:#fff;color:#E0457B;font-weight:800;font-size:66px;display:flex;align-items:center;justify-content:center;letter-spacing:-.04em}
+#gs .wn{position:absolute;left:24px;top:150px;width:320px;height:340px;background:linear-gradient(180deg,#fff1f6,#ffd6e5);border:10px solid #a92c5a}
+#gs .dr{position:absolute;left:370px;top:150px;width:160px;height:410px;background:#ffe7f0;border:10px solid #a92c5a;border-bottom:none}
+#plist{position:absolute;left:44px;top:170px;width:280px;height:300px;border-radius:12px;background:#1b1f22;color:#fff;padding:18px 18px 0}
+#plist h4{font-size:32px;font-weight:800;letter-spacing:-.02em;color:#ffb3cf;margin-bottom:10px}
+#plist p{display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;height:52px;border-bottom:2px dotted #555}
+#plist p b{background:#ffb3cf;color:#1b1f22;border-radius:12px;padding:2px 12px;font-size:24px}
+.road{position:absolute;left:0;right:0;top:1100px;height:240px;background:#5a5f6a}
+.dash{position:absolute;left:0;right:0;top:1210px;height:14px;background:repeating-linear-gradient(90deg,#e8e8e8 0 90px,transparent 90px 180px)}
+.fpave{position:absolute;left:0;right:0;top:1080px;height:24px;background:#a7a39b}
+.npave{position:absolute;left:0;right:0;top:1340px;bottom:0;background:#b4afa6;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 4px,transparent 4px 180px)}
+#gq1,#gq2,#gq3{z-index:2}
+#w1,#w2,#w3{z-index:5}
+
+.lab{position:absolute;padding:10px 26px 14px;border-radius:24px;background:#F7C6DC;color:#3a1f40;font-weight:800;font-size:40px;opacity:0;z-index:12;white-space:nowrap;letter-spacing:-.02em}
+.bub{position:absolute;background:#fff;color:#1b1f22;border-radius:40px;font-weight:800;letter-spacing:-.02em;padding:24px 34px;font-size:54px;line-height:1.1;opacity:0;z-index:12;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.stamp{position:absolute;padding:8px 28px 16px;border:10px solid #E5484D;border-radius:22px;background:#fff;color:#E5484D;font-size:62px;line-height:1;opacity:0;z-index:12;white-space:nowrap}
+.mc{position:absolute;left:300px;width:560px;height:120px;border-radius:30px;background:#fff;color:#1b1f22;display:flex;align-items:center;gap:18px;padding:0 24px;font-weight:800;font-size:42px;letter-spacing:-.02em;box-shadow:0 16px 40px rgba(0,0,0,.25);opacity:0;z-index:11;white-space:nowrap}
+.mc i{flex:none;width:60px;height:60px;border-radius:50%;background:#E0457B;position:relative}
+.mc i:after{content:"";position:absolute;left:17px;top:15px;width:26px;height:26px;border-radius:4px 4px 12px 4px;border:6px solid #fff;border-top:none;border-left:none;transform:rotate(45deg)}
+.mc small{font-size:28px;color:#6b767b;font-weight:700}
+
+/* PHONE */
+#ph{left:205px;top:300px;width:530px;height:1000px;border-radius:78px;background:#1C2124;border:4px solid #2C3336;box-shadow:0 50px 120px rgba(0,0,0,.5);z-index:15}
+#scr{left:16px;top:16px;width:490px;height:960px;border-radius:62px;overflow:hidden;background:#fff;color:#1b1f22}
+#notch{left:185px;top:22px;width:120px;height:34px;border-radius:20px;background:#0b0d0e;z-index:5}
+.ps{inset:0;opacity:0;background:#fff}
+.tap{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:6px solid #1AA6A0;opacity:0;z-index:9}
+#sb{position:absolute;left:44px;top:18px;font-size:22px;font-weight:800;z-index:6;color:#1b1f22;font-variant-numeric:tabular-nums}
+.sbar{position:absolute;left:28px;top:84px;width:434px;height:76px;border-radius:38px;border:3px solid #dfe3e6;display:flex;align-items:center;padding:0 26px;gap:14px;font-size:30px;font-weight:600;color:#1b1f22;white-space:nowrap;overflow:hidden;background:#fff;z-index:3}
+.sbar i{width:24px;height:24px;border:4px solid #8a9599;border-radius:50%;position:relative;flex:none}
+.sbar i:after{content:"";position:absolute;width:4px;height:12px;background:#8a9599;right:-6px;bottom:-9px;transform:rotate(-45deg)}
+.caret{display:inline-block;width:3px;height:34px;background:#1AA6A0;vertical-align:middle;margin-left:2px}
+.site{position:absolute;left:0;right:0;top:180px}
+.shd{height:96px;background:#6B3A78;color:#F7C6DC;font-weight:800;font-size:40px;letter-spacing:-.03em;display:flex;align-items:center;padding-left:28px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 20px}
+.grid div{height:200px;border-radius:18px;overflow:hidden}
+.grid svg{width:100%;height:100%}
+.sh2{font-weight:800;font-size:42px;letter-spacing:-.03em;padding:18px 28px 6px}
+#note{position:relative;margin:8px 28px;font-size:34px;color:#8a9599;font-style:italic;font-weight:600;display:inline-block}
+#nring{position:absolute;left:-30px;top:-26px;width:350px;height:100px;border:7px solid #E5484D;border-radius:50%;opacity:0}
+.empty{margin:10px 28px;height:22px;border-radius:11px;background:#eef0f1}
+#sitec{transition:none}
+#stN{position:absolute;left:30px;top:600px;padding:6px 26px 14px;border:10px solid #E5484D;border-radius:22px;background:#fff;color:#E5484D;font-size:62px;line-height:1;opacity:0;z-index:8;white-space:nowrap}
+.prow{display:flex;justify-content:space-between;align-items:center;margin:0 28px;height:92px;border-bottom:2px solid #eef0f1;font-size:36px;font-weight:700;opacity:0}
+.prow b{background:#e6f4ec;color:#18794e;border-radius:14px;padding:4px 16px;font-size:32px}
+#bookB{position:absolute;left:28px;right:28px;top:810px;height:104px;border-radius:52px;background:#6B3A78;color:#fff;font-weight:800;font-size:44px;display:flex;align-items:center;justify-content:center;opacity:0;letter-spacing:-.02em}
+
+/* captions */
+#cap{left:60px;top:220px;width:860px;font-weight:800;font-size:60px;line-height:1.06;letter-spacing:-.035em;color:#fff;z-index:20}
+#cap span{color:#45D9D1}
+#cap span.r{color:#FF6B66}
+#cap em{font-style:normal;background:rgba(11,13,14,.86);padding:4px 20px 8px;border-radius:16px;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.28}
+/* hook */
+#HT{z-index:18}
+#hk1{left:60px;top:215px;font-size:150px;line-height:.92;color:#3a1f40;white-space:nowrap}
+#hk1 span{color:#fff;background:#E0457B;padding:0 18px 6px;border-radius:18px;margin-left:-8px}
+#hk3{left:60px;top:520px;padding:6px 30px 18px;border:12px solid #E5484D;border-radius:26px;background:#fff;white-space:nowrap;font-size:136px;line-height:.95;color:#E5484D;box-shadow:0 20px 60px rgba(90,10,10,.35)}
+/* re-hook */
+#RH{inset:0;z-index:19;opacity:0;background:rgba(11,13,14,.62)}
+#rh{left:60px;top:700px;width:880px;text-align:center;font-size:140px;line-height:.92;color:#fff}
+/* end */
+#E{inset:0;background:#0B0D0E;clip-path:inset(100% 0 0 0);border-top:14px solid #45D9D1;z-index:30}
+#ep{left:60px;top:230px;width:900px;font-size:108px;line-height:.92;color:#45D9D1}
+#ep2{left:64px;top:370px;width:860px;font-size:96px;line-height:.98;color:#fff}
+#dE{left:355px;top:560px;overflow:hidden}
+#elogo{left:330px;top:1140px;width:420px}
+#e3{left:150px;width:780px;top:1310px;height:110px;border-radius:99px;background:#45D9D1;color:#07090A;font-weight:800;font-size:44px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center}
+#e4{left:60px;width:900px;text-align:center;top:1450px;font-weight:800;font-size:42px;color:#fff;letter-spacing:-.02em}
+</style></head><body>
+
+<div class="scene" id="N">
+  <div class="nwall"></div><div class="nband">NAILS BY NADIA</div>
+  <div id="shelf"><div class="bd"></div></div>
+  <div id="clock"><i></i><b></b></div>
+  <svg id="chair" viewBox="0 0 420 540"><rect x="60" y="0" width="300" height="320" rx="80" fill="#B990C4"/><rect x="80" y="20" width="260" height="280" rx="66" fill="#caa6d4"/><rect x="20" y="300" width="380" height="120" rx="40" fill="#B990C4"/><rect x="190" y="410" width="40" height="110" fill="#9aa3a9"/><rect x="100" y="510" width="220" height="24" rx="12" fill="#7e868c"/></svg>
+  <svg class="ch" id="cus" viewBox="0 0 400 850" width="460" height="978" style="left:580px;top:860px"></svg>
+  <svg class="ch" id="nadia" viewBox="0 0 400 850" width="720" height="1530" style="left:-30px;top:600px"></svg>
+  <svg id="lamp" viewBox="0 0 200 220"><path d="M150 210 L150 80 L60 30" stroke="#6b767b" stroke-width="12" fill="none"/><path d="M20 10 L100 10 L80 70 L40 70Z" fill="#6B3A78" transform="rotate(-20 60 40)"/><rect x="110" y="200" width="80" height="20" rx="8" fill="#6b767b"/></svg>
+  <div id="desk"><div class="top"></div><div class="front"></div></div>
+  <div id="cushion"></div>
+  <svg class="ch" id="deskP" viewBox="-120 -80 240 120" width="240" height="120"></svg>
+  <div id="cphone"></div>
+  <div class="lab" id="nmN" style="left:640px;top:900px">Nadia</div>
+  <div class="lab" id="zero" style="left:330px;top:1270px;background:#fff;color:#E5484D">Calls today: 0</div>
+  <div class="lab" id="full" style="left:600px;top:880px;background:#18794e;color:#fff">Fully booked</div>
+  <div class="mc" id="mG" style="top:470px"><i></i><div>Glam Lab calling<br><small>Next door</small></div></div>
+  <div class="bub" id="bN" style="left:70px;top:420px;width:860px">"Don't bother, love. It's all online now."</div>
+  <div class="stamp disp" id="evenR" style="left:90px;top:640px">Even her rival can't find them.</div>
+  <div id="nightS"></div>
+</div>
+
+<div class="scene" id="G">
+  <div class="gwall"></div>
+  <div id="neon">GLAM LAB</div>
+  <svg class="ch" id="kayla" viewBox="0 0 400 850" width="700" height="1488" style="left:40px;top:640px"></svg>
+  <div id="gdesk"></div>
+  <svg class="ch" id="gbot" viewBox="-120 -80 240 120" width="240" height="120"></svg>
+  <div class="lab" id="nmK" style="left:110px;top:760px">Glam Lab</div>
+  <div class="bub" id="bK1" style="left:70px;top:420px;width:860px">"What do you charge for gels, babe?"</div>
+  <div class="bub" id="bK2" style="left:70px;top:420px;width:860px">"Couldn't find your prices anywhere."</div>
+  <div class="bub" id="bK3" style="left:120px;top:420px;width:760px">"Just want to be cheaper."</div>
+</div>
+
+<div class="scene" id="S"><div id="Sz" class="abs" style="inset:0;transform-origin:540px 900px">
+  <div class="sky"></div>
+  <div id="ns"><div class="sg">NADIA</div><div class="wn"></div><div class="nt">Call for prices</div><div class="dr"></div></div>
+  <div id="gs"><div class="sg">GLAM LAB</div><div class="wn"></div>
+    <div id="plist"><h4>PRICES</h4><p>Gels <b>£</b></p><p>Acrylics <b>£</b></p><p>Nail art <b>£</b></p><p>Toes <b>£</b></p></div>
+    <div class="dr"></div></div>
+  <svg class="ch" id="gq3" viewBox="0 0 400 850" width="200" height="425" style="left:860px;top:860px"></svg>
+  <svg class="ch" id="gq2" viewBox="0 0 400 850" width="200" height="425" style="left:790px;top:870px"></svg>
+  <div class="fpave"></div><div class="road"></div><div class="dash"></div><div class="npave"></div>
+  <svg class="ch" id="w1" viewBox="0 0 400 850" width="460" height="978" style="left:0;top:1100px"></svg>
+  <svg class="ch" id="w2" viewBox="0 0 400 850" width="460" height="978" style="left:0;top:1140px"></svg>
+  <svg class="ch" id="w3" viewBox="0 0 400 850" width="460" height="978" style="left:0;top:1180px"></svg>
+  <div class="lab" id="gsL" style="left:500px;top:1130px">Prices in the window.</div>
+  <div class="lab" id="nsL" style="left:60px;top:1130px;background:#fff;color:#6b767b">Call for prices</div>
+</div></div>
+
+<!-- PHONE -->
+<div class="abs" id="ph">
+  <div class="abs" id="notch"></div>
+  <div class="abs" id="scr">
+    <div class="abs ps" id="web">
+      <div class="sbar"><i></i><span id="q0"></span></div>
+      <div class="site" id="sitec">
+        <div class="shd">Nails by Nadia</div>
+        <div class="grid" id="gridA"></div>
+        <div class="sh2">Prices</div>
+        <div id="note">Call for prices.<div id="nring"></div></div>
+        <div class="empty"></div><div class="empty" style="width:60%"></div><div class="sh2">About us</div><div class="empty"></div><div class="empty" style="width:80%"></div><div class="empty" style="width:50%"></div>
+      </div>
+      <div class="abs disp" id="stN">Not one price.</div>
+    </div>
+    <div class="abs ps" id="fix">
+      <div class="site" style="top:70px">
+        <div class="shd">Nails by Nadia</div>
+        <div class="sh2">Prices</div>
+        <div class="prow" id="pr0">Gel manicure <b>£ ✓</b></div>
+        <div class="prow" id="pr1">Acrylic full set <b>£ ✓</b></div>
+        <div class="prow" id="pr2">Nail art <b>£ ✓</b></div>
+        <div class="prow" id="pr3">Pedicure <b>£ ✓</b></div>
+        <div class="prow" id="pr4">Gel removal <b>£ ✓</b></div>
+      </div>
+      <div id="bookB">Book now</div>
+    </div>
+    <div class="tap" id="tap"></div>
+  </div>
+</div>
+
+<div class="abs" id="HT" style="inset:0">
+  <div class="abs disp" id="hk1">Lovely<br><span>nails.</span></div>
+  <div class="abs disp" id="hk3">Not one<br>price.</div>
+</div>
+<div class="abs" id="RH"><div class="abs disp" id="rh">And then it got worse.</div></div>
+<div class="abs" id="cap"></div>
+
+<div class="abs" id="E">
+  <div class="abs disp" id="ep">Know a nail tech?</div>
+  <div class="abs disp" id="ep2">Send them this.</div>
+  <svg class="ch" id="dE" viewBox="0 0 400 560" width="370" height="518"></svg>
+  <img class="abs" id="elogo" src="../../brand/logo-light.svg">
+  <div class="abs" id="e3">Follow for more stories</div>
+  <div class="abs" id="e4">@cyrusdigital</div>
+</div>
+
+<script src="people.js"></script>
+<script>
+// Voice line starts in reel seconds (voice delayed 0.2s in the mix), from silencedetect on tts/out/2026-12-06.wav (Chatterbox lewis), long pauses trimmed to 0.55s in src/2026-12-06/vo_tight.wav.
+const LT=[0.41,4.06,6.73,11.06,15.16,18.81,20.88,24.66,28.59,34.07,38.24,40.8];
+const VEND=43.28;
+const L=(i,f)=>LT[i]+(f||0)*(((i+1<LT.length)?LT[i+1]:VEND)-LT[i]);
+const END=VEND+0.35;
+const sb=document.createElement('div');sb.id='sb';$('scr').appendChild(sb);
+function nails(bg,cs){return `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="${bg}"/><path d="M30 200 L40 120 Q44 96 64 96 L150 96 Q172 98 170 124 L176 200Z" fill="#C68B67"/>${[[58,60],[86,46],[114,44],[142,54]].map(([x,y],i)=>`<rect x="${x-11}" y="${y}" width="24" height="64" rx="12" fill="#C68B67"/><rect x="${x-9}" y="${y+2}" width="20" height="28" rx="10" fill="${cs[i%cs.length]}"/><rect x="${x-5}" y="${y+6}" width="5" height="12" rx="2" fill="#fff" opacity=".5"/>`).join('')}</svg>`;}
+$('gridA').innerHTML=[['#F7C6DC',['#E0457B']],['#e6f3fb',['#1AA6A0','#fff']],['#fff1d6',['#d0312d']],['#efe3f5',['#6B3A78','#F2C14E']]].map(([b,c])=>`<div>${nails(b,c)}</div>`).join('');
+// polish bottles on the shelf
+const pc=['#E0457B','#d0312d','#6B3A78','#1AA6A0','#F2C14E','#ff8fb5','#2D3E5C','#E0457B','#9B6BD0'];
+$('shelf').innerHTML+=pc.map((c,i)=>`<svg style="position:absolute;left:${10+i*46}px;top:16px" width="40" height="80" viewBox="-26 -76 52 108"><rect x="-10" y="-74" width="20" height="40" rx="5" fill="#1b1f22"/><rect x="-24" y="-36" width="48" height="66" rx="14" fill="${c}"/></svg>`).join('');
+$('deskP').innerHTML=prop('polishR',-60,10,0)+prop('polishT',0,10,0)+prop('polish',60,10,0);
+$('gbot').innerHTML=prop('polish',-60,10,0)+prop('polishT',0,10,0)+prop('polishR',60,10,0);
+function tapAt(tv,a,x,y){const k=p(tv,a,a+0.45);const el=$('tap');if(tv>=a&&tv<a+0.45){el.style.opacity=1-k;el.style.left=x+'px';el.style.top=y+'px';el.style.transform=`scale(${0.4+1.1*k})`;}}
+
+let CAP=[];
+function buildCap(){CAP=[
+[L(0,0.26),"Nadia runs a <span>nail bar.</span>"],[L(0,0.64),'<span>Gorgeous</span> work.'],
+[L(1),'This month?'],[L(1,0.42),'<span class="r">Dead quiet.</span>'],
+[L(2),'She checks her <span>own website.</span>'],[L(2,0.42),'Lovely photos.'],[L(2,0.67),'Not one <span class="r">price.</span>'],
+[L(3),'Just a little note.'],[L(3,0.3),'<span class="r">"Call for prices."</span>'],[L(3,0.62),'And nobody <span class="r">calls.</span>'],
+[L(4),'So they go next door.'],[L(4,0.3),'To <span>Glam Lab.</span>'],[L(4,0.51),'Prices right there <span>in the window.</span>'],
+[L(5)-0.05,''],
+[L(6),"Glam Lab's owner <span>rings her.</span>"],[L(6,0.45),''],
+[L(8),'That night, Nadia <span>sorts it.</span>'],[L(8,0.39),'<span>Every price</span> online.'],[L(8,0.7),'And a big <span>book button.</span>'],
+[L(9),'Saturday?'],[L(9,0.2),"Every chair's <span>full.</span>"],[L(9,0.55),'And Glam Lab <span class="r">rings again.</span>'],
+[L(10),''],
+[L(11),'Put your prices where people'],[L(11,0.5),'can actually <span>see them.</span>']];}
+buildCap();
+
+function sceneAt(tv){
+  if(tv>=L(4)&&tv<L(6))return 'S';
+  if(tv>=L(6,0.45)&&tv<L(7,0.8))return 'G';
+  return 'N';
+}
+
+window.render=function(t){
+  const tv=t; const breathe=Math.sin(t*2.2)*4;
+  const sc=sceneAt(tv);
+  ['N','G','S'].forEach(k=>$(k).style.opacity=k===sc?1:0);
+  const night=tv>=L(8)&&tv<L(9), sat=tv>=L(9);
+
+  /* ===== NAIL BAR ===== */
+  if(sc==='N'){
+    $('nightS').style.opacity=night?win(tv,L(8),L(9),0.25):0;
+    let o={dy:breathe,mouth:'smile',brow:2,tilt:2,ex:0,ey:-4,eye:blinkAt(t,0.4),lh:[150,470],rh:[250,470],blush:.3};
+    if(tv<L(0,0.64))Object.assign(o,{lh:[170,440],rh:[250,420+Math.sin(t*14)*26],rp:['file',0,-30,20+Math.sin(t*14)*10],mouth:'smile',ex:-6,ey:14,brow:4,tilt:-3});
+    else if(tv<L(1))Object.assign(o,{lh:[120,330],lp:['polish',0,-30,-8],rh:[260,470],mouth:'grin',brow:8,browY:-6,ex:-22,ey:-6,tilt:4,blush:.5});
+    else if(tv<L(2))Object.assign(o,{lh:[150,330],rh:[260,480],mouth:'flat',brow:-6,browY:4,ex:22,ey:24,tilt:-8,dy:breathe+24});
+    else if(tv<L(3,0.62))Object.assign(o,{rp:['phone',0,-20,8],rh:[280,410],mouth:tv>=L(2,0.67)?'bigo':'flat',brow:tv>=L(2,0.67)?-14:-4,browY:6,ex:16,ey:20,tilt:tv>=L(2,0.67)?6:-3,blush:tv>=L(2,0.67)?.7:.3});
+    else if(tv<L(4))Object.assign(o,{lh:[150,480],rh:[250,480],mouth:'frown',brow:-8,browY:6,ex:18,ey:40,tilt:-4,dy:breathe+14});
+    if(tv>=L(6,0.2)&&tv<L(8))Object.assign(o,{rp:['phoneear',0,0,0],rh:[300,250],mouth:tv>=L(7,0.8)?'bigo':'o',brow:tv>=L(7,0.8)?-14:0,browY:-4,ex:20,ey:0,tilt:6,blush:tv>=L(7,0.8)?.8:.4});
+    if(night&&tv>=L(8,0.12))Object.assign(o,{rp:['phoneglow',0,0,0],rh:[220,440],lh:[180,450],mouth:tv>=L(8,0.7)?'grin':'flat',brow:tv>=L(8,0.7)?-6:-2,ex:0,ey:18});
+    if(sat&&tv<L(9,0.55))Object.assign(o,{lh:[190,440],rh:[330,430+Math.sin(t*10)*8],rp:['polishT',0,-30,30],mouth:'grin',brow:8,browY:-6,ex:24,ey:4,tilt:3,blush:.45});
+    if(tv>=L(9,0.55)&&tv<L(11))Object.assign(o,{lh:[150,470],rp:['phoneear',0,0,0],rh:[300,250],mouth:tv>=L(10)?(Math.sin(t*12)>0&&tv<L(10,0.85)?'talk':'grin'):'side',brow:8,browY:-6,ex:-4,ey:0,tilt:-3,blush:.5});
+    if(tv>=L(11))Object.assign(o,{lh:[150,470],rh:[330,200],rp:null,ex:0,ey:-2,mouth:Math.sin(t*11)<0?'smile':'talk',brow:6,browY:-4,tilt:0});
+    draw('nadia','nadia',o);
+    // customer in the chair on Saturday
+    $('cus').style.opacity=sat?1:0;
+    if(sat)draw('cus','cust2',{dy:Math.sin(t*2)*3,mouth:'smile',ex:-26,ey:6,eye:blinkAt(t,1.1),lh:[120,520],rh:[60,560],tilt:-3,blush:.4});
+    $('chair').style.opacity=1;
+    // clock spins in the quiet bit
+    const spin=tv>=L(1)&&tv<L(2)?(tv-L(1))*900:0;
+    $('clock').querySelector('i').style.transform=`rotate(${spin}deg)`; $('clock').querySelector('b').style.transform=`rotate(${120+spin*12}deg)`;
+    show($('nmN'),win(tv,0.3,L(0,0.26)+1.3,0.1),0,0.6+0.4*eb(p(tv,0.3,0.6)));
+    // calls today: 0
+    const zz=eb(p(tv,L(3,0.7),L(3,0.7)+0.3)); show($('zero'),win(tv,L(3,0.7),L(4),0.1),0,0.6+0.4*zz);
+    // the desk phone rings
+    const ringing=(tv>=L(6)&&tv<L(6,0.38))||(tv>=L(9,0.55)&&tv<L(10));
+    $('cphone').style.transform=ringing?`rotate(${Math.sin(t*50)*6}deg)`:'none';
+    $('cphone').style.background=ringing?'#c9f0d8':'#efe8ec';
+    const mg=(tv>=L(6)&&tv<L(6,0.45))?[L(6),L(6,0.45)]:(tv>=L(9,0.55)&&tv<L(10)?[L(9,0.55),L(10)]:null);
+    if(mg){const k=eb(p(tv,mg[0]+0.05,mg[0]+0.35)); $('mG').style.opacity=win(tv,mg[0]+0.05,mg[1],0.08); $('mG').style.transform=`scale(${(0.7+0.3*k)*(1+0.03*Math.sin(t*20))})`;} else $('mG').style.opacity=0;
+    const ev=eb(p(tv,L(7,0.8),L(7,0.8)+0.3)); $('evenR').style.opacity=win(tv,L(7,0.8),L(8,0.12),0.08); $('evenR').style.transform=`rotate(-5deg) scale(${1.5-0.5*ev})`;
+    const fl=eb(p(tv,L(9,0.15),L(9,0.15)+0.3)); show($('full'),win(tv,L(9,0.15),L(9,0.55),0.1),0,0.6+0.4*fl);
+    const bn=eb(p(tv,L(10),L(10)+0.3)); show($('bN'),win(tv,L(10),L(11),0.1),0,0.6+0.4*bn);
+    $('N').style.transform=`scale(${1.03+0.03*Math.sin(t*0.6)})`; $('N').style.transformOrigin='40% 60%';
+  }
+
+  /* ===== GLAM LAB ===== */
+  if(sc==='G'){
+    const a=L(6,0.45);
+    const k=eo(p(tv,a,a+0.35));
+    $('kayla').style.transform=`translateX(${(1-k)*500}px)`;
+    draw('kayla','kayla',{dy:breathe,mouth:Math.sin(t*12)>0&&((tv<L(6,0.95))||(tv>=L(7)&&tv<L(7,0.86)))?'talk':'grin',brow:6,browY:-6,ex:-10,ey:-4,eye:blinkAt(t,0.7),rp:['phoneear',0,0,0],rh:[300,250],lh:[140,440+Math.sin(t*10)*10],lp:['file',0,-30,-20],tilt:-5,blush:.35});
+    show($('nmK'),win(tv,a+0.1,a+1.4,0.1),0,0.6+0.4*eb(p(tv,a+0.1,a+0.4)));
+    const b1=eb(p(tv,a+0.05,a+0.35)); show($('bK1'),win(tv,a+0.05,L(7),0.1),0,0.6+0.4*b1);
+    const b2=eb(p(tv,L(7),L(7)+0.3)); show($('bK2'),win(tv,L(7),L(7,0.56),0.08),0,0.6+0.4*b2);
+    const b3=eb(p(tv,L(7,0.56),L(7,0.56)+0.3)); show($('bK3'),win(tv,L(7,0.56),L(7,0.8),0.06),0,0.6+0.4*b3);
+    $('neon').style.opacity=0.85+0.15*Math.sin(t*9);
+    $('G').style.transform=`scale(${1.02+0.03*Math.sin(t*0.5)})`; $('G').style.transformOrigin='50% 60%';
+  }
+
+  /* ===== STREET ===== */
+  if(sc==='S'){
+    ['gq2','gq3'].forEach((id,i)=>draw(id,['cust1','cust3'][i],{dy:Math.sin(t*2.4+i)*4,mouth:'smile',ex:-20,ey:0,eye:blinkAt(t,i),tilt:-2,blush:.3}));
+    ['w1','w2','w3'].forEach((id,i)=>{const el=$(id);
+      const a=L(4)+i*0.8, k=p(tv,a,a+2.4);
+      const x=-360+k*820, s=1-0.55*eio(p(tv,a+1.2,a+2.4)), y=-p(tv,a+1.2,a+2.4)*300;
+      el.style.transformOrigin='50% 0';el.style.transform=`translate(${x}px,${y+Math.abs(Math.sin(tv*9+i))*-12}px) scale(${s})`;
+      draw(id,['cust2','cust1','cust3'][i],{dy:0,mouth:'smile',ex:28,ey:0,eye:blinkAt(t,i+0.3),lh:[150,470],rh:i===1?[280,400]:[250,470],rp:i===1?['phone',0,-20,8]:null,tilt:3,blush:.3});});
+    const nl=eb(p(tv,L(4)+0.3,L(4)+0.6)); show($('nsL'),win(tv,L(4)+0.3,L(4,0.51),0.1),0,0.6+0.4*nl);
+    const gl=eb(p(tv,L(4,0.51),L(4,0.51)+0.3)); show($('gsL'),win(tv,L(4,0.51),L(5),0.1),0,0.6+0.4*gl);
+    const pz=eb(p(tv,L(4,0.51),L(4,0.51)+0.35)); $('plist').style.transform=`scale(${1+0.08*pz*(1+0.3*Math.sin(Math.max(0,tv-L(4,0.51))*6))})`;
+    $('Sz').style.transform=`scale(${1.02+0.04*p(tv,L(4),L(6))})`;
+  }
+
+  /* ===== PHONE ===== */
+  let phIn=0;
+  if(tv>=L(2)&&tv<L(3,0.62))phIn=eo(p(tv,L(2),L(2)+0.3))*(1-eio(p(tv,L(3,0.62)-0.25,L(3,0.62))));
+  if(tv>=L(8,0.05)&&tv<L(9))phIn=eo(p(tv,L(8,0.05),L(8,0.05)+0.3))*(1-eio(p(tv,L(9)-0.25,L(9))));
+  $('ph').style.opacity=phIn>0.001?1:0; $('ph').style.transformOrigin='0 0';
+  $('ph').style.transform=`translate(${330-205}px,${400-300+(1-phIn)*1900}px) translate(205px,300px) rotate(${2+Math.sin(t*0.8)*0.8}deg) scale(.86)`;
+  $('web').style.opacity=tv<L(8)?1:0; $('fix').style.opacity=tv>=L(8)?1:0;
+  $('tap').style.opacity=0;
+  sb.textContent=night?'23:14':'11:20';
+  $('q0').innerHTML=typed("nails by nadia",p(tv,L(2)+0.25,L(2)+0.85))+(tv<L(2)+0.9?'<span class="caret"></span>':'');
+  const sa=eo(p(tv,L(2)+0.9,L(2)+1.2)); $('sitec').style.opacity=sa;
+  const scy=-240*eio(p(tv,L(2,0.55),L(2,0.67)));
+  $('sitec').style.transform=`translateY(${(1-sa)*40+scy}px)`;
+  const sn=eb(p(tv,L(2,0.7),L(2,0.7)+0.25)); $('stN').style.opacity=tv>=L(2,0.7)&&tv<L(3)?1:0; $('stN').style.transform=`rotate(-8deg) scale(${1.7-0.7*sn})`;
+  const rg=eo(p(tv,L(3,0.28),L(3,0.28)+0.3)); $('nring').style.opacity=tv>=L(3,0.28)?1:0; $('nring').style.transform=`scale(${1.3-0.3*rg})`;
+  // fixed site
+  for(let i=0;i<5;i++){const a=L(8,0.39)+i*0.18;const k=eo(p(tv,a,a+0.25));$('pr'+i).style.opacity=k;$('pr'+i).style.transform=`translateX(${(1-k)*60}px)`;}
+  const cb=eb(p(tv,L(8,0.7),L(8,0.7)+0.3)); show($('bookB'),p(tv,L(8,0.7),L(8,0.7)+0.1),0,(0.7+0.3*cb)*(1+0.04*Math.sin(Math.max(0,tv-L(8,0.7)-0.4)*7)));
+  tapAt(tv,L(9)-0.5,240,850);
+
+  /* ===== hook ===== */
+  const hOut=L(0,0.26);
+  $('HT').style.opacity=tv<hOut?1-p(tv,hOut-0.2,hOut):0;
+  $('hk1').style.transformOrigin='0 0';$('hk1').style.transform=`scale(${1.04-0.04*eo(p(t,0,0.5))+0.01*Math.sin(t*6)})`;
+  const st=eb(p(t,0.3,0.6));
+  $('hk3').style.transformOrigin='30% 50%';$('hk3').style.transform=`rotate(${-4+Math.sin(t*7)*1.5}deg) scale(${(1.12-0.12*st)})`;
+  /* ===== re-hook ===== */
+  const rk=eb(p(tv,L(5),L(5)+0.3)); $('RH').style.opacity=win(tv,L(5),L(6),0.12); $('rh').style.transform=`scale(${0.6+0.4*rk}) rotate(${-3*rk}deg)`;
+  setCap(tv,CAP,hOut,END);
+  /* ===== end card ===== */
+  const w=eio(p(tv,END,END+0.3)); $('E').style.clipPath=`inset(${(1-w)*100}% 0 0 0)`;
+  const e0=eb(p(tv,END+0.2,END+0.55)); show($('ep'),p(tv,END+0.2,END+0.3),0,0.7+0.3*e0);
+  const e2=eo(p(tv,END+0.5,END+0.85)); show($('ep2'),e2,(1-e2)*40);
+  draw('dE','nadia',{dy:breathe,lh:[100,250],lp:['polish',0,-30,-10],rh:[300,240],rp:['file',0,-30,15],mouth:'grin',brow:8,browY:-6,ey:0,eye:blinkAt(t,0.5),tilt:-4,blush:.4});
+  const be=eo(p(tv,END+0.7,END+1.1)); show($('dE'),be,(1-be)*80);
+  const lg=eb(p(tv,END+0.9,END+1.25)); show($('elogo'),p(tv,END+0.9,END+1.0),(1-lg)*30);
+  const e3=eb(p(tv,END+1.15,END+1.45)); show($('e3'),p(tv,END+1.15,END+1.25),0,0.7+0.3*e3*(1+0.03*Math.sin(Math.max(0,t-END-1.7)*6)));
+  const e4=eo(p(tv,END+1.35,END+1.65)); show($('e4'),e4,(1-e4)*20);
+};
+render(0);
+</script>
+</body></html>
