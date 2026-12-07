@@ -1,0 +1,66 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "This is Frank. He's a butcher. Best sausages for miles.",
+   "exaggeration": 0.55,
+   "pause": 0.3
+  },
+  {
+   "text": "It's turkey season. Should be mad busy. But the shop's dead.",
+   "exaggeration": 0.62,
+   "pause": 0.35
+  },
+  {
+   "text": "So he googles himself. One photo. His bins.",
+   "exaggeration": 0.7,
+   "pause": 0.3
+  },
+  {
+   "text": "In the rain. So people take one look, and go to Prime Cuts.",
+   "exaggeration": 0.65,
+   "pause": 0.3
+  },
+  {
+   "text": "Shiny counter. Proper photos.",
+   "exaggeration": 0.6,
+   "pause": 0.4
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.8,
+   "pause": 0.45
+  },
+  {
+   "text": "The Prime Cuts bloke pops in. Buys a pound of Frank's sausages.",
+   "exaggeration": 0.75,
+   "pause": 0.3
+  },
+  {
+   "text": "Don't tell anyone, mate. Mine are rubbish.",
+   "exaggeration": 0.85,
+   "pause": 0.5
+  },
+  {
+   "text": "That night, Frank sorts it. Real photos. The sausages.",
+   "exaggeration": 0.6,
+   "pause": 0.3
+  },
+  {
+   "text": "And an order button for turkeys.",
+   "exaggeration": 0.62,
+   "pause": 0.35
+  },
+  {
+   "text": "Saturday, there's a queue out the door. And guess who's in it.",
+   "exaggeration": 0.75,
+   "pause": 0.45
+  },
+  {
+   "text": "Go and look at your own photos on Google.",
+   "exaggeration": 0.65,
+   "pause": 0.2
+  }
+ ]
+}
