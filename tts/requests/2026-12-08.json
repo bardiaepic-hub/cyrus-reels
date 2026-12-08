@@ -1,0 +1,81 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "This is Dev. He runs a car wash.",
+   "exaggeration": 0.55,
+   "pause": 0.3
+  },
+  {
+   "text": "Sunny Saturday. Not one car.",
+   "exaggeration": 0.62,
+   "pause": 0.35
+  },
+  {
+   "text": "So he googles himself. One review. One star.",
+   "exaggeration": 0.7,
+   "pause": 0.3
+  },
+  {
+   "text": "Washed my car, then it rained. Never answered.",
+   "exaggeration": 0.68,
+   "pause": 0.35
+  },
+  {
+   "text": "So everyone goes to Sparkle Bros instead.",
+   "exaggeration": 0.6,
+   "pause": 0.35
+  },
+  {
+   "text": "Then he sees who wrote it. His own mum.",
+   "exaggeration": 0.82,
+   "pause": 0.5
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.8,
+   "pause": 0.45
+  },
+  {
+   "text": "Mum's over at Sparkle Bros. In the queue.",
+   "exaggeration": 0.72,
+   "pause": 0.3
+  },
+  {
+   "text": "The bloke waves. Lovely woman, your mum.",
+   "exaggeration": 0.85,
+   "pause": 0.5
+  },
+  {
+   "text": "That night, Dev answers the review.",
+   "exaggeration": 0.6,
+   "pause": 0.3
+  },
+  {
+   "text": "Sorry about the rain, Mum. Tea's on me.",
+   "exaggeration": 0.7,
+   "pause": 0.35
+  },
+  {
+   "text": "And asks every regular for a review.",
+   "exaggeration": 0.6,
+   "pause": 0.35
+  },
+  {
+   "text": "Next Saturday? Queue round the block.",
+   "exaggeration": 0.75,
+   "pause": 0.3
+  },
+  {
+   "text": "Newest review? Five stars. From Mum.",
+   "exaggeration": 0.8,
+   "pause": 0.45
+  },
+  {
+   "text": "Read your own reviews. Then answer them.",
+   "exaggeration": 0.65,
+   "pause": 0.2
+  }
+ ]
+}
