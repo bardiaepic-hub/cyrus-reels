@@ -1,0 +1,81 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "This is Jess. She fixes bikes.",
+   "exaggeration": 0.55,
+   "pause": 0.3
+  },
+  {
+   "text": "Last month, she moved to a bigger shop. Two streets away.",
+   "exaggeration": 0.58,
+   "pause": 0.3
+  },
+  {
+   "text": "But it's dead quiet. So she googles herself.",
+   "exaggeration": 0.62,
+   "pause": 0.35
+  },
+  {
+   "text": "Still the old address. And guess who's in her old shop now.",
+   "exaggeration": 0.72,
+   "pause": 0.35
+  },
+  {
+   "text": "Spoke and Chain. Another bike shop.",
+   "exaggeration": 0.7,
+   "pause": 0.35
+  },
+  {
+   "text": "So all her regulars walk straight in there.",
+   "exaggeration": 0.6,
+   "pause": 0.4
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.8,
+   "pause": 0.45
+  },
+  {
+   "text": "Then Pete rings. Her oldest regular.",
+   "exaggeration": 0.62,
+   "pause": 0.3
+  },
+  {
+   "text": "Love the new place, Jess. Bit pricey though.",
+   "exaggeration": 0.82,
+   "pause": 0.3
+  },
+  {
+   "text": "And who's the new bloke?",
+   "exaggeration": 0.85,
+   "pause": 0.5
+  },
+  {
+   "text": "That night, Jess sorts it. The new address. Fresh photos.",
+   "exaggeration": 0.6,
+   "pause": 0.3
+  },
+  {
+   "text": "And a book a repair button.",
+   "exaggeration": 0.6,
+   "pause": 0.35
+  },
+  {
+   "text": "Saturday, the shop's rammed. And Pete's back.",
+   "exaggeration": 0.75,
+   "pause": 0.3
+  },
+  {
+   "text": "New bloke was nice. But he's not Jess.",
+   "exaggeration": 0.78,
+   "pause": 0.45
+  },
+  {
+   "text": "Moved recently? Make sure Google knows.",
+   "exaggeration": 0.65,
+   "pause": 0.2
+  }
+ ]
+}
