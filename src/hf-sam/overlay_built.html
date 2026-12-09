@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+body{font-family:"Inter",sans-serif;color:#fff;position:relative;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+.disp{font-family:"Inter Display","Inter",sans-serif;font-weight:800;letter-spacing:-.05em}
+#cap{left:60px;top:220px;width:860px;font-weight:800;font-size:60px;line-height:1.06;letter-spacing:-.035em;color:#fff;z-index:20}
+#cap span{color:#45D9D1}
+#cap em{font-style:normal;background:rgba(11,13,14,.86);padding:4px 20px 8px;border-radius:16px;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.28}
+#HT{left:60px;top:230px;width:900px;z-index:18}
+#hk1{font-size:132px;line-height:.95;color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.55)}
+#hk2{margin-top:26px;display:inline-block;padding:8px 26px 16px;border-radius:22px;background:#45D9D1;color:#07090A;font-size:112px;line-height:.95}
+#RH{inset:0;z-index:19;opacity:0;background:rgba(11,13,14,.66)}
+#rh{left:60px;top:760px;width:880px;text-align:center;font-size:140px;line-height:.92;color:#fff}
+#ph{left:330px;top:760px;width:520px;height:940px;border-radius:64px;background:#0B0D0E;padding:18px;z-index:15;opacity:0;box-shadow:0 40px 100px rgba(0,0,0,.6)}
+#scr{position:relative;width:100%;height:100%;border-radius:48px;background:#fff;overflow:hidden;color:#202124}
+.sb{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 34px;font-weight:700;font-size:24px}
+.gq{margin:18px 26px 0;height:76px;border-radius:38px;border:2px solid #dadce0;display:flex;align-items:center;padding:0 28px;font-size:30px;font-weight:600}
+.gl{margin:30px 0 0;text-align:center;font-weight:800;font-size:52px;letter-spacing:-.03em}
+.gl b:nth-child(1){color:#4285F4}.gl b:nth-child(2){color:#EA4335}.gl b:nth-child(3){color:#FBBC05}.gl b:nth-child(4){color:#4285F4}.gl b:nth-child(5){color:#34A853}.gl b:nth-child(6){color:#EA4335}
+#nores{position:absolute;left:30px;right:30px;top:330px;text-align:center}
+#nores .big{font-size:56px;font-weight:800;letter-spacing:-.03em;color:#202124}
+#nores .sm{margin-top:14px;font-size:28px;color:#5f6368;font-weight:600;line-height:1.3}
+#nores .ico{font-size:110px;line-height:1;margin-bottom:18px}
+#card{position:absolute;left:24px;right:24px;top:250px;border-radius:28px;border:2px solid #e3e3e3;padding:26px;opacity:0}
+#card .nm{font-size:40px;font-weight:800;letter-spacing:-.02em}
+#card .st{margin-top:6px;font-size:26px;color:#5f6368;font-weight:600}
+#card .st b{color:#E8A317}
+#phs{margin-top:20px;display:flex;gap:10px}
+#phs div{flex:1;height:150px;border-radius:16px;background-size:cover;background-position:center;opacity:0}
+#hrs{margin-top:18px;font-size:27px;font-weight:700;color:#188038;opacity:0}
+#bk{margin-top:22px;height:92px;border-radius:46px;background:#1A73E8;color:#fff;font-size:38px;font-weight:800;display:flex;align-items:center;justify-content:center;opacity:0}
+#tap{position:absolute;width:90px;height:90px;border-radius:50%;border:8px solid rgba(26,115,232,.8);opacity:0}
+#NIGHT{inset:0;z-index:5;opacity:0;background:rgba(10,16,48,.55)}
+#Q{left:90px;top:620px;width:900px;z-index:16;opacity:0}
+#Q .b{display:inline-block;background:#fff;color:#0B0D0E;border-radius:40px;padding:26px 40px 32px;font-size:86px;line-height:.98;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#Q .who{margin-top:16px;margin-left:30px;font-weight:800;font-size:40px;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.7)}
+#E{inset:0;background:#0B0D0E;clip-path:inset(100% 0 0 0);border-top:14px solid #45D9D1;z-index:30}
+#ep{left:60px;top:250px;width:900px;font-size:112px;line-height:.94;color:#45D9D1}
+#ep2{left:64px;top:470px;width:860px;font-size:100px;line-height:.98;color:#fff}
+#ephoto{left:270px;top:640px;width:540px;height:420px;border-radius:36px;background-size:cover;background-position:50% 22%;border:8px solid #fff}
+#elogo{left:330px;top:1140px;width:420px}
+#e3{left:150px;width:780px;top:1310px;height:110px;border-radius:99px;background:#45D9D1;color:#07090A;font-weight:800;font-size:44px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center}
+#e4{left:60px;width:900px;text-align:center;top:1450px;font-weight:800;font-size:42px;color:#fff;letter-spacing:-.02em}
+</style></head><body>
+<div class="abs" id="NIGHT"></div>
+<div class="abs" id="HT"><div class="disp" id="hk1">His barber shop?</div><div class="disp" id="hk2">Invisible.</div></div>
+<div class="abs" id="ph"><div id="scr">
+  <div class="sb"><span id="clk">14:12</span><span>●●● 5G</span></div>
+  <div class="gl"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></div>
+  <div class="gq" id="q0"></div>
+  <div id="nores"><div class="ico">🤷‍♂️</div><div class="big">No results</div><div class="sm">for "sam's barbers"</div></div>
+  <div id="card"><div class="nm">Sam's Barbers</div><div class="st"><b>★★★★★</b> Barber shop · Open now</div>
+    <div id="phs"><div style="background-image:url(frames/f4.png)"></div><div style="background-image:url(frames/sam.png)"></div><div style="background-image:url(frames/f1.png)"></div></div>
+    <div id="hrs">Open today · 9am to 7pm</div><div id="bk">Book now</div></div>
+  <div id="tap"></div>
+</div></div>
+<div class="abs" id="Q"><div class="b disp">Thought you'd shut down, mate.</div><div class="who">Mick, his oldest regular</div></div>
+<div class="abs" id="RH"><div class="abs disp" id="rh">And then it got worse.</div></div>
+<div class="abs" id="cap"></div>
+<div class="abs" id="E">
+  <div class="abs disp" id="ep">Know a barber?</div>
+  <div class="abs disp" id="ep2">Send them this.</div>
+  <div class="abs" id="ephoto" style="background-image:url(frames/f4.png)"></div>
+  <img class="abs" id="elogo" src="../../brand/logo-light.svg">
+  <div class="abs" id="e3">Follow for more stories</div>
+  <div class="abs" id="e4">@cyrusdigital</div>
+</div>
+<script>
+// T: [start,end] of each voice line in seconds (from silencedetect), END: end card start
+const T=[[0.424, 2.315], [2.815, 4.706], [5.206, 7.241], [7.741, 9.485], [9.985, 11.833], [12.333, 14.775], [15.275, 17.111], [17.611, 20.766], [21.266, 23.512], [24.012, 25.524], [26.024, 29.346], [29.846, 30.832], [31.332, 32.823], [33.323, 34.993], [35.493, 36.768], [37.268, 40.584]], END=41.084;
+const CAP=["This is Sam. He's a <span>barber.</span>","Busy street. Great cuts.","But nobody comes in.","It's like they can't even <span>see the shop.</span>","So he googles himself. <span>Nothing.</span>","To Google, his shop <span>doesn't exist.</span>","","His oldest regular, <span>Mick.</span> Walks right past.","Straight into the <span>new place</span> over the road.","That night, Sam sorts it.","His shop on Google. Real photos. His hours.","And a <span>book now</span> button.","Next morning? <span>Queue out the door.</span>","And guess who's first in the chair.","","Is your business on Google? <span>Go and check.</span>"];
+const $=id=>document.getElementById(id);
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x)), p=(t,a,b)=>cl((t-a)/(b-a),0,1);
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, eb=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const L=(i,f=0)=>T[i][0]+(T[i][1]-T[i][0])*f;
+const win=(t,a,b,f=.15)=>p(t,a,a+f)*(1-p(t,b-f,b));
+const HOOK=2.4;
+function typed(s,k){return s.slice(0,Math.round(s.length*k));}
+window.render=function(t){
+  // hook (first 2.4s), captions take over after
+  $('HT').style.opacity=t<HOOK?1-p(t,HOOK-0.2,HOOK):0;
+  const h1=eo(p(t,0,0.35)), h2=eb(p(t,0.35,0.7));
+  $('hk1').style.transform=`translateY(${(1-h1)*-60}px)`; $('hk1').style.opacity=h1;
+  $('hk2').style.transform=`scale(${0.6+0.4*h2}) rotate(${-3*h2+Math.sin(t*5)*0.6}deg)`; $('hk2').style.opacity=p(t,0.35,0.45);
+  // captions
+  let c=''; for(let i=0;i<T.length;i++){ if(t>=T[i][0]-0.05 && t<(i+1<T.length?T[i+1][0]-0.05:END) && t>=HOOK) c=CAP[i]; }
+  if(t>=END) c='';
+  if($('cap')._c!==c){$('cap').innerHTML=c?`<em>${c}</em>`:'';$('cap')._c=c;}
+  // phone: search (lines 4-5), then night edit (lines 9-11)
+  const s0=L(4), s1=T[5][1]+0.3, n0=L(9), n1=T[11][1]+0.4;
+  let ph=0; if(t>=s0&&t<s1) ph=eo(p(t,s0,s0+0.35))*(1-eio(p(t,s1-0.3,s1))); if(t>=n0&&t<n1) ph=eo(p(t,n0,n0+0.35))*(1-eio(p(t,n1-0.3,n1)));
+  $('ph').style.opacity=ph>0.001?1:0; $('ph').style.transform=`translateY(${(1-ph)*1500}px) rotate(${2+Math.sin(t*0.8)*0.8}deg)`;
+  const night=t>=n0-0.1;
+  $('clk').textContent=night?'23:41':'14:12';
+  $('q0').textContent=typed("sam's barbers",p(t,s0+0.2,s0+0.9))+(t<s0+0.95||night?'':'');
+  if(night) $('q0').textContent="sam's barbers";
+  const nr=eb(p(t,L(4,0.6),L(4,0.6)+0.3)); $('nores').style.opacity=night?0:p(t,L(4,0.6),L(4,0.6)+0.1); $('nores').style.transform=`scale(${0.7+0.3*nr})`;
+  // night: listing builds
+  $('NIGHT').style.opacity=win(t,n0-0.2,n1+0.1,0.3);
+  const cd=eo(p(t,L(9,0.4),L(9,0.4)+0.35)); $('card').style.opacity=night?cd:0; $('card').style.transform=`translateY(${(1-cd)*40}px)`;
+  document.querySelectorAll('#phs div').forEach((d,i)=>{const a=L(10,0.15)+i*0.25,k=eb(p(t,a,a+0.3));d.style.opacity=p(t,a,a+0.08);d.style.transform=`scale(${0.5+0.5*k})`;});
+  const hr=eo(p(t,L(10,0.7),L(10,0.7)+0.3)); $('hrs').style.opacity=hr; $('hrs').style.transform=`translateX(${(1-hr)*-30}px)`;
+  const bb=eb(p(t,L(11),L(11)+0.35)); $('bk').style.opacity=p(t,L(11),L(11)+0.1); $('bk').style.transform=`scale(${(0.6+0.4*bb)*(1-0.06*win(t,L(11,0.6),L(11,0.6)+0.25,0.1))})`;
+  const tp=p(t,L(11,0.6),L(11,0.6)+0.4); $('tap').style.opacity=t>=L(11,0.6)?(1-tp):0; $('tap').style.left='220px'; $('tap').style.top='800px'; $('tap').style.transform=`scale(${0.6+tp*1.2})`;
+  // re-hook
+  const rk=eb(p(t,L(6),L(6)+0.3)); $('RH').style.opacity=win(t,L(6),T[6][1]+0.25,0.12); $('rh').style.transform=`scale(${0.6+0.4*rk}) rotate(${-3*rk}deg)`;
+  // Mick's line
+  const q=eb(p(t,L(14),L(14)+0.35)); $('Q').style.opacity=win(t,L(14),T[14][1]+0.35,0.1); $('Q').style.transform=`scale(${0.7+0.3*q}) rotate(${-2*q}deg)`;
+  // end card
+  const w=eio(p(t,END,END+0.3)); $('E').style.clipPath=`inset(${(1-w)*100}% 0 0 0)`;
+  const e0=eb(p(t,END+0.2,END+0.55)); $('ep').style.opacity=p(t,END+0.2,END+0.3); $('ep').style.transform=`scale(${0.7+0.3*e0})`;
+  const e2=eo(p(t,END+0.45,END+0.8)); $('ep2').style.opacity=e2; $('ep2').style.transform=`translateY(${(1-e2)*40}px)`;
+  const ph2=eo(p(t,END+0.6,END+1.0)); $('ephoto').style.opacity=ph2; $('ephoto').style.transform=`translateY(${(1-ph2)*80}px) rotate(${-2*ph2}deg)`;
+  const lg=eb(p(t,END+0.9,END+1.25)); $('elogo').style.opacity=p(t,END+0.9,END+1.0); $('elogo').style.transform=`translateY(${(1-lg)*30}px)`;
+  const e3=eb(p(t,END+1.15,END+1.45)); $('e3').style.opacity=p(t,END+1.15,END+1.25); $('e3').style.transform=`scale(${0.7+0.3*e3*(1+0.03*Math.sin(Math.max(0,t-END-1.7)*6))})`;
+  const e4=eo(p(t,END+1.35,END+1.65)); $('e4').style.opacity=e4;
+};
+</script>
+</body></html>
