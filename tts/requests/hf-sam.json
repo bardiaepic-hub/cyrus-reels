@@ -1,0 +1,86 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "This is Sam. He's a barber.",
+   "exaggeration": 0.6,
+   "pause": 0.35
+  },
+  {
+   "text": "Busy street. Great cuts.",
+   "exaggeration": 0.6,
+   "pause": 0.3
+  },
+  {
+   "text": "But nobody comes in.",
+   "exaggeration": 0.75,
+   "pause": 0.45
+  },
+  {
+   "text": "It's like they can't even see the shop.",
+   "exaggeration": 0.7,
+   "pause": 0.4
+  },
+  {
+   "text": "So he googles himself. Nothing.",
+   "exaggeration": 0.7,
+   "pause": 0.5
+  },
+  {
+   "text": "To Google, his shop doesn't exist.",
+   "exaggeration": 0.8,
+   "pause": 0.5
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.85,
+   "pause": 0.45
+  },
+  {
+   "text": "His oldest regular, Mick. Walks right past.",
+   "exaggeration": 0.65,
+   "pause": 0.3
+  },
+  {
+   "text": "Straight into the new place over the road.",
+   "exaggeration": 0.75,
+   "pause": 0.5
+  },
+  {
+   "text": "That night, Sam sorts it.",
+   "exaggeration": 0.6,
+   "pause": 0.3
+  },
+  {
+   "text": "His shop on Google. Real photos. His hours.",
+   "exaggeration": 0.6,
+   "pause": 0.25
+  },
+  {
+   "text": "And a book now button.",
+   "exaggeration": 0.6,
+   "pause": 0.45
+  },
+  {
+   "text": "Next morning? Queue out the door.",
+   "exaggeration": 0.75,
+   "pause": 0.4
+  },
+  {
+   "text": "And guess who's first in the chair.",
+   "exaggeration": 0.7,
+   "pause": 0.35
+  },
+  {
+   "text": "Thought you'd shut down, mate.",
+   "exaggeration": 0.85,
+   "pause": 0.5
+  },
+  {
+   "text": "Is your business on Google? Go and check. Tonight.",
+   "exaggeration": 0.75,
+   "pause": 0.2
+  }
+ ]
+}
