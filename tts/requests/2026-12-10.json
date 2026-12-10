@@ -1,0 +1,81 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "This is Mo. He's a plumber.",
+   "exaggeration": 0.55,
+   "pause": 0.3
+  },
+  {
+   "text": "His website looks great. But his phone's dead quiet.",
+   "exaggeration": 0.6,
+   "pause": 0.35
+  },
+  {
+   "text": "So he tests his own contact form.",
+   "exaggeration": 0.6,
+   "pause": 0.3
+  },
+  {
+   "text": "It goes to his old email. The one he stopped checking years ago.",
+   "exaggeration": 0.75,
+   "pause": 0.45
+  },
+  {
+   "text": "He logs in. It's rammed. Leaky taps. Burst pipes. Boilers.",
+   "exaggeration": 0.68,
+   "pause": 0.35
+  },
+  {
+   "text": "Nobody heard back. So they all rang Flow Fix.",
+   "exaggeration": 0.7,
+   "pause": 0.45
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.82,
+   "pause": 0.45
+  },
+  {
+   "text": "The newest message is from Flow Fix.",
+   "exaggeration": 0.62,
+   "pause": 0.3
+  },
+  {
+   "text": "We're swamped, mate. Fancy a job? Boiler on your street.",
+   "exaggeration": 0.82,
+   "pause": 0.5
+  },
+  {
+   "text": "That night, Mo sorts it. The form goes to his phone.",
+   "exaggeration": 0.6,
+   "pause": 0.3
+  },
+  {
+   "text": "And a big call button.",
+   "exaggeration": 0.6,
+   "pause": 0.35
+  },
+  {
+   "text": "Next morning, the phone won't stop.",
+   "exaggeration": 0.72,
+   "pause": 0.35
+  },
+  {
+   "text": "Flow Fix rings. Still want that boiler job?",
+   "exaggeration": 0.75,
+   "pause": 0.3
+  },
+  {
+   "text": "Nah, mate. I'm booked.",
+   "exaggeration": 0.82,
+   "pause": 0.45
+  },
+  {
+   "text": "Fill in your own contact form. See where it goes.",
+   "exaggeration": 0.65,
+   "pause": 0.2
+  }
+ ]
+}
