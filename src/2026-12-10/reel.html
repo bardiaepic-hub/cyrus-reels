@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#EEF3F1}
+body{font-family:"Inter",sans-serif;color:#fff;position:relative;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+.disp{font-family:"Inter Display","Inter",sans-serif;font-weight:800;letter-spacing:-.05em}
+svg.ch{position:absolute;overflow:visible}
+.scene{position:absolute;inset:0;overflow:hidden;opacity:0}
+
+/* MO'S WORKSHOP */
+.mwall{position:absolute;inset:0;background:#EEF3F1;background-image:linear-gradient(90deg,rgba(0,0,0,.06) 3px,transparent 3px),linear-gradient(0deg,rgba(0,0,0,.06) 3px,transparent 3px);background-size:120px 120px}
+.mband{position:absolute;left:0;right:0;top:470px;height:120px;background:#1F6E43;color:#fff;font-weight:800;font-size:62px;letter-spacing:-.04em;display:flex;align-items:center;padding-left:60px}
+.mband b{color:#F2C230;margin-left:18px}
+.mfloor{position:absolute;left:0;right:0;top:1240px;bottom:0;background:#8C9AA0;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 4px,transparent 4px 160px)}
+#pipes{position:absolute;left:0;top:600px}
+#tapS{position:absolute;left:760px;top:760px}
+#mo{z-index:6}
+#nightS{position:absolute;inset:0;background:rgba(14,18,48,.64);opacity:0;z-index:9}
+#lamp{position:absolute;left:640px;top:200px;width:420px;height:1100px;background:radial-gradient(ellipse at 50% 20%,rgba(255,220,140,.35),transparent 60%);opacity:0;z-index:10}
+
+/* OLD LAPTOP */
+#O{background:#4A4038}
+.oshelf{position:absolute;left:0;right:0;top:1140px;height:40px;background:#6B5A48}
+.obox{position:absolute;border-radius:8px;background:#8a7154}
+#lap{position:absolute;left:140px;top:560px;width:800px;height:620px}
+#lscr{position:absolute;left:0;top:0;width:800px;height:540px;border-radius:26px;background:#2a2d30;padding:22px}
+#lin{position:relative;width:100%;height:100%;border-radius:10px;background:#dfe7ea;overflow:hidden;color:#1b1f22}
+#lbase{position:absolute;left:-50px;top:540px;width:900px;height:60px;background:#3a3e42;clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);border-radius:0 0 18px 18px}
+.ih{height:70px;background:#5d7a8a;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-weight:800;font-size:32px}
+.ih b{background:#E5484D;border-radius:22px;padding:2px 16px 6px;font-size:32px;font-variant-numeric:tabular-nums}
+#rows{position:absolute;left:0;right:0;top:70px}
+.ir{height:82px;display:flex;align-items:center;gap:16px;padding:0 22px;border-bottom:2px solid #c9d3d7;background:#eef3f5;font-size:27px;white-space:nowrap;overflow:hidden}
+.ir i{width:16px;height:16px;border-radius:50%;background:#1a73e8;flex:none}
+.ir strong{font-weight:800;width:150px;flex:none}
+.ir span{color:#3f4a4f;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.ir.ffr{background:#FFF1B8}
+.ir.ffr strong{color:#1F7AE0}
+#dust{position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.25) 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.2) 0 2px,transparent 3px);background-size:90px 110px,130px 90px;opacity:.55;pointer-events:none}
+#env{position:absolute;left:0;top:0;z-index:5}
+
+/* FLOW FIX STREET */
+.ssky{position:absolute;inset:0;background:linear-gradient(180deg,#9fd3ef,#e6f4fb 900px)}
+.bld{position:absolute;left:0;right:0;top:420px;height:700px;background:#C9B79C;background-image:linear-gradient(90deg,rgba(0,0,0,.05) 2px,transparent 2px);background-size:60px 100%}
+.bwin{position:absolute;width:200px;height:240px;background:#bfe3f2;border:12px solid #fff}
+.road{position:absolute;left:0;right:0;top:1120px;height:40px;background:#a7a39b}
+.npave{position:absolute;left:0;right:0;top:1160px;bottom:0;background:#b4afa6;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 4px,transparent 4px 180px)}
+#vanF{z-index:3}
+#ffm{z-index:5}
+.nb{position:absolute;padding:14px 28px 18px;border-radius:30px;background:#fff;color:#1b1f22;font-weight:800;font-size:42px;letter-spacing:-.02em;opacity:0;z-index:8;box-shadow:0 16px 40px rgba(0,0,0,.22);white-space:nowrap}
+.nb small{display:block;font-size:22px;color:#1F7AE0;letter-spacing:0;margin-bottom:2px}
+
+.lab{position:absolute;padding:10px 26px 14px;border-radius:24px;background:#fff;color:#1b1f22;font-weight:800;font-size:40px;opacity:0;z-index:12;white-space:nowrap;letter-spacing:-.02em}
+.bub{position:absolute;background:#fff;color:#1b1f22;border-radius:40px;font-weight:800;letter-spacing:-.02em;padding:24px 34px;font-size:54px;line-height:1.1;opacity:0;z-index:12;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.stamp{position:absolute;padding:8px 28px 16px;border:10px solid #E5484D;border-radius:22px;background:#fff;color:#E5484D;font-size:62px;line-height:1;opacity:0;z-index:12;white-space:nowrap}
+#inset{position:absolute;left:660px;top:1130px;width:300px;height:300px;border-radius:50%;overflow:hidden;background:#EEF3F1;border:10px solid #fff;box-shadow:0 20px 50px rgba(0,0,0,.3);opacity:0;z-index:16}
+#inset svg{position:absolute;left:-40px;top:-30px;width:380px;height:380px}
+
+/* PHONE */
+#ph{left:205px;top:300px;width:530px;height:1000px;border-radius:78px;background:#1C2124;border:4px solid #2C3336;box-shadow:0 50px 120px rgba(0,0,0,.5);z-index:15}
+#scr{left:16px;top:16px;width:490px;height:960px;border-radius:62px;overflow:hidden;background:#fff;color:#1b1f22}
+#notch{left:185px;top:22px;width:120px;height:34px;border-radius:20px;background:#0b0d0e;z-index:5}
+.ps{inset:0;opacity:0;background:#fff}
+#sb{position:absolute;left:44px;top:18px;font-size:22px;font-weight:800;z-index:6;color:#1b1f22;font-variant-numeric:tabular-nums}
+.shead{height:170px;background:#1F6E43;color:#fff;padding:78px 28px 0;font-size:36px;font-weight:800;letter-spacing:-.03em}
+.shead b{color:#F2C230}
+.shero{padding:26px 28px 10px;font-size:46px;font-weight:800;line-height:1.02;letter-spacing:-.04em}
+.shero span{color:#1F6E43}
+.fl{padding:12px 28px 4px;font-size:22px;font-weight:800;color:#5f6b70}
+.fi{margin:0 28px;height:66px;border-radius:16px;border:3px solid #dfe3e6;font-size:28px;font-weight:600;display:flex;align-items:center;padding:0 18px;white-space:nowrap;overflow:hidden}
+.fi.tall{height:120px;align-items:flex-start;padding-top:16px}
+.caret{display:inline-block;width:3px;height:30px;background:#1AA6A0;vertical-align:middle;margin-left:2px}
+#sendB{margin:22px 28px 0;height:84px;border-radius:42px;background:#1F6E43;color:#fff;font-size:34px;font-weight:800;display:flex;align-items:center;justify-content:center}
+#sent{position:absolute;left:28px;right:28px;top:760px;height:84px;border-radius:42px;background:#18794e;color:#fff;font-size:34px;font-weight:800;display:flex;align-items:center;justify-content:center;opacity:0}
+.edh{padding:90px 28px 10px;font-size:40px;font-weight:800;letter-spacing:-.03em}
+.edr{margin:14px 20px 0;padding:18px 22px;border-radius:22px;background:#f5f7f8}
+.edr small{display:block;font-size:22px;color:#5f6b70;font-weight:700;margin-bottom:6px}
+.edv{font-size:32px;font-weight:800;position:relative;height:40px}
+.edv span{position:absolute;left:0;top:0;white-space:nowrap}
+.edv s{color:#9aa3a9}
+.edv b{color:#18794e}
+#callB{margin:26px 20px 0;height:104px;border-radius:52px;background:#1F6E43;color:#fff;font-size:42px;font-weight:800;display:flex;align-items:center;justify-content:center;letter-spacing:-.02em;opacity:0}
+#tap{position:absolute;width:70px;height:70px;border-radius:50%;background:rgba(26,166,160,.45);border:5px solid #1AA6A0;opacity:0;z-index:7}
+#lock{background:linear-gradient(180deg,#1F6E43,#0f3a24)}
+#lkT{position:absolute;left:0;right:0;top:110px;text-align:center;color:#fff;font-size:120px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.nt{position:absolute;left:20px;right:20px;height:112px;border-radius:26px;background:rgba(255,255,255,.94);padding:14px 20px;opacity:0}
+.nt small{display:block;font-size:20px;font-weight:800;color:#1F6E43;letter-spacing:.02em}
+.nt div{font-size:28px;font-weight:800;margin-top:4px;white-space:nowrap;overflow:hidden}
+
+/* captions */
+#cap{left:60px;top:220px;width:860px;font-weight:800;font-size:60px;line-height:1.06;letter-spacing:-.035em;color:#fff;z-index:20}
+#cap span{color:#45D9D1}
+#cap span.r{color:#FF6B66}
+#cap em{font-style:normal;background:rgba(11,13,14,.86);padding:4px 20px 8px;border-radius:16px;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.28}
+/* hook */
+#HT{z-index:18}
+#hk1{left:60px;top:205px;font-size:150px;line-height:1.04;color:#0B0D0E;white-space:nowrap}
+#hk1 span{color:#fff;background:#1F6E43;padding:0 18px 6px;border-radius:18px;margin-left:-4px}
+#hkR{left:610px;top:560px;width:380px;height:290px;border-radius:26px;overflow:hidden;background:#4A4038;border:8px solid #fff;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+#hkR svg{position:absolute;left:0;top:0}
+#hk3{left:60px;top:580px;padding:10px 30px 22px;border:12px solid #E5484D;border-radius:26px;background:#fff;font-size:136px;line-height:.92;color:#E5484D;box-shadow:0 20px 60px rgba(90,10,10,.35)}
+/* re-hook */
+#RH{inset:0;z-index:19;opacity:0;background:rgba(11,13,14,.62)}
+#rh{left:60px;top:700px;width:880px;text-align:center;font-size:140px;line-height:.92;color:#fff}
+/* end */
+#E{inset:0;background:#0B0D0E;clip-path:inset(100% 0 0 0);border-top:14px solid #45D9D1;z-index:30}
+#ep{left:60px;top:230px;width:900px;font-size:120px;line-height:.94;color:#45D9D1}
+#ep2{left:64px;top:370px;width:860px;font-size:96px;line-height:.98;color:#fff}
+#dE{left:355px;top:540px;overflow:hidden}
+#elogo{left:330px;top:1140px;width:420px}
+#e3{left:150px;width:780px;top:1310px;height:110px;border-radius:99px;background:#45D9D1;color:#07090A;font-weight:800;font-size:44px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center}
+#e4{left:60px;width:900px;text-align:center;top:1450px;font-weight:800;font-size:42px;color:#fff;letter-spacing:-.02em}
+</style></head><body>
+
+<div class="scene" id="W">
+  <div class="mwall"></div><div class="mband" id="mband">MO'S <b>PLUMBING</b></div>
+  <svg id="pipes" width="1080" height="200" viewBox="0 0 1080 200"></svg>
+  <svg id="tapS" width="240" height="480" viewBox="0 0 240 480"></svg>
+  <div class="mfloor"></div>
+  <svg class="ch" id="mo" viewBox="0 0 400 850" width="720" height="1530" style="left:-80px;top:700px"></svg>
+  <div class="lab" id="nmM" style="left:560px;top:1060px;background:#1F6E43;color:#fff">Mo</div>
+  <div class="lab" id="c0" style="left:60px;top:1420px;color:#E5484D">Calls today: 0</div>
+  <div class="lab" id="mornL" style="left:600px;top:1080px;background:#F2C230;color:#1b1f22">Next morning</div>
+  <div class="bub" id="bF" style="left:120px;top:420px;width:820px">"Still want that boiler job?"</div>
+  <div class="bub" id="bM" style="left:200px;top:600px;width:740px;background:#1F6E43;color:#fff">"Nah, mate. I'm booked."</div>
+  <div class="lab" id="fullL" style="left:120px;top:1420px;background:#18794e;color:#fff">Diary: full</div>
+  <div id="lamp"></div>
+  <div id="nightS"></div>
+</div>
+
+<div class="scene" id="O"><div id="Oz" class="abs" style="inset:0;transform-origin:540px 830px">
+  <div class="obox" style="left:40px;top:960px;width:150px;height:180px"></div>
+  <div class="obox" style="left:900px;top:1000px;width:140px;height:140px;background:#7a6248"></div>
+  <div class="oshelf"></div>
+  <div id="lap"><div id="lscr"><div id="lin">
+    <div class="ih">Old inbox <b id="unr">0 unread</b></div>
+    <div id="rows"></div>
+  </div></div><div id="lbase"></div></div>
+  <svg class="abs" id="webs" width="1080" height="1920" viewBox="0 0 1080 1920" style="left:0;top:0"></svg>
+  <div id="dust"></div>
+  <svg id="env" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <div class="stamp disp" id="oldL" style="left:100px;top:1230px">His OLD email.</div>
+  <div class="lab" id="agoL" style="left:120px;top:1400px;background:#2a2d30;color:#fff">Last checked: years ago</div>
+</div></div>
+
+<div class="scene" id="F"><div id="Fz" class="abs" style="inset:0;transform-origin:540px 900px">
+  <div class="ssky"></div><div class="bld"></div>
+  <div class="bwin" style="left:90px;top:560px"></div><div class="bwin" style="left:440px;top:560px"></div><div class="bwin" style="left:790px;top:560px"></div>
+  <div class="road"></div><div class="npave"></div>
+  <svg class="ch" id="vanF" viewBox="-280 -170 560 320" width="700" height="400" style="left:330px;top:820px"></svg>
+  <svg class="ch" id="ffm" viewBox="0 0 400 850" width="540" height="1148" style="left:-40px;top:790px"></svg>
+  <div class="nb" id="n1" style="left:520px;top:520px"><small>INCOMING CALL</small>Leaky tap?</div>
+  <div class="nb" id="n2" style="left:430px;top:690px"><small>INCOMING CALL</small>Burst pipe!</div>
+  <div class="nb" id="n3" style="left:560px;top:860px"><small>INCOMING CALL</small>New boiler?</div>
+  <div class="lab" id="ffL" style="left:80px;top:1420px;background:#1F7AE0;color:#fff">Flow Fix</div>
+  <div class="bub" id="bE1" style="left:80px;top:420px;width:760px"><span style="display:block;font-size:26px;color:#1F7AE0;margin-bottom:6px">FROM: FLOW FIX</span>"We're swamped, mate."</div>
+  <div class="bub" id="bE2" style="left:380px;top:640px;width:540px">"Fancy a job?"</div>
+  <div class="bub" id="bE3" style="left:180px;top:800px;width:760px">"Boiler on your street."</div>
+  <div class="stamp disp" id="hisS" style="left:60px;top:1330px">His customers. Their leftovers.</div>
+</div></div>
+
+<div id="inset"></div>
+
+<!-- PHONE -->
+<div class="abs" id="ph">
+  <div class="abs" id="notch"></div>
+  <div class="abs" id="scr">
+    <div class="abs ps" id="site">
+      <div class="shead">MO'S <b>PLUMBING</b></div>
+      <div class="shero">Leaks. Boilers.<br><span>Sorted today.</span></div>
+      <div class="fl">GET A QUOTE</div>
+      <div class="fl">Name</div><div class="fi" id="fN"></div>
+      <div class="fl">Message</div><div class="fi tall" id="fM"></div>
+      <div id="sendB">Send</div>
+      <div id="sent">Sent ✓</div>
+    </div>
+    <div class="abs ps" id="ed">
+      <div class="edh">Contact form</div>
+      <div class="edr"><small>Sends enquiries to</small><div class="edv"><span id="adO"><s>Old email</s></span><span id="adN"><b>Mo's phone ✓</b></span></div></div>
+      <div class="edr"><small>Text me when someone asks</small><div class="edv"><span id="txO"><s>Off</s></span><span id="txN"><b>On ✓</b></span></div></div>
+      <div id="callB">Call Mo now</div>
+      <div id="tap"></div>
+    </div>
+    <div class="abs ps" id="lock">
+      <div id="lkT">07:02</div>
+      <div class="nt" id="nt0" style="top:330px"><small>WEBSITE FORM</small><div>New enquiry: leaky tap</div></div>
+      <div class="nt" id="nt1" style="top:456px"><small>WEBSITE FORM</small><div>New enquiry: boiler service</div></div>
+      <div class="nt" id="nt2" style="top:582px"><small>MISSED? NOPE</small><div>Call from a new customer</div></div>
+      <div class="nt" id="nt3" style="top:708px"><small>WEBSITE FORM</small><div>New enquiry: new bathroom</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="abs" id="HT" style="inset:0">
+  <div class="abs disp" id="hk1">Every<br><span>enquiry.</span></div>
+  <div class="abs" id="hkR"><svg id="hkS" width="380" height="290" viewBox="0 0 380 290"></svg></div>
+  <div class="abs disp" id="hk3">Wrong<br>inbox.</div>
+</div>
+<div class="abs" id="RH"><div class="abs disp" id="rh">And then it got worse.</div></div>
+<div class="abs" id="cap"></div>
+
+<div class="abs" id="E">
+  <div class="abs disp" id="ep">Know a plumber?</div>
+  <div class="abs disp" id="ep2">Send them this.</div>
+  <svg class="ch" id="dE" viewBox="0 0 400 560" width="420" height="588"></svg>
+  <img class="abs" id="elogo" src="../../brand/logo-light.svg">
+  <div class="abs" id="e3">Follow for more stories</div>
+  <div class="abs" id="e4">@cyrusdigital</div>
+</div>
+
+<script src="people.js"></script>
+<script>
+// Voice timings in reel seconds (voice delayed 0.2s in the mix), from silencedetect on src/2026-12-10/vo_tight.wav (tts/out/2026-12-10.wav, Chatterbox lewis, pauses over 0.6s trimmed to 0.42s, others capped at 0.3s). LT = line starts (15 lines, see tts/requests/2026-12-10.json), VEND = end of the last word.
+const LT=[0.54,2.37,5.64,8.51,12.21,17.05,20.16,22.02,24.60,28.21,31.58,33.02,35.17,38.65,40.79];
+const VEND=43.69;
+const L=(i,f)=>LT[i]+(f||0)*(((i+1<LT.length)?LT[i+1]:VEND)-LT[i]);
+const END=VEND+0.4;
+const sb=document.createElement('div');sb.id='sb';$('scr').appendChild(sb);
+
+// pipes on the workshop wall
+$('pipes').innerHTML=`<path d="M0 60 L700 60 Q740 60 740 100 L740 200" fill="none" stroke="#C47F3E" stroke-width="30"/><path d="M0 60 L700 60 Q740 60 740 100 L740 200" fill="none" stroke="#E0A060" stroke-width="8" opacity=".6" transform="translate(0 -8)"/>`+[120,340,560].map(x=>`<rect x="${x}" y="40" width="34" height="40" rx="6" fill="#9c6330"/>`).join('')+`<path d="M860 0 L860 200" stroke="#c7ccd0" stroke-width="30"/><rect x="840" y="90" width="40" height="40" rx="8" fill="#9aa3a9"/>`;
+function tapSvg(t){let s=`<path d="M40 40 L150 40 Q190 40 190 80 L190 120" fill="none" stroke="#c7ccd0" stroke-width="34" stroke-linecap="round"/><rect x="60" y="0" width="60" height="30" rx="10" fill="#9aa3a9"/><rect x="80" y="-30" width="20" height="40" fill="#9aa3a9"/><rect x="0" y="20" width="40" height="40" rx="8" fill="#9aa3a9"/>`;
+  for(let i=0;i<3;i++){const k=((t*0.9+i/3)%1);s+=`<path d="M190 ${140+k*300} q-12 18 0 26 q12 -8 0 -26z" fill="#4fb3e8" opacity="${1-k*0.6}"/>`;}
+  s+=`<ellipse cx="190" cy="460" rx="60" ry="14" fill="#4fb3e8" opacity=".5"/>`;return s;}
+
+function cobweb(x,y,r,rot){let s=`<g transform="translate(${x} ${y}) rotate(${rot})" stroke="rgba(255,255,255,.55)" stroke-width="2.5" fill="none">`;
+  for(let i=0;i<6;i++){const a=i/5*Math.PI/2;s+=`<path d="M0 0 L${r*Math.cos(a)} ${r*Math.sin(a)}"/>`;}
+  for(let k=1;k<=4;k++){let d='';for(let i=0;i<6;i++){const a=i/5*Math.PI/2,rr=r*k/4.4;d+=(i?' L':'M')+(rr*Math.cos(a))+' '+(rr*Math.sin(a));}s+=`<path d="${d}"/>`;}
+  return s+'</g>';}
+$('webs').innerHTML=cobweb(140,560,150,0)+cobweb(940,560,150,90)+cobweb(0,0,260,0)+cobweb(1080,0,240,90);
+
+const ROWS=[['Sarah','Leaky tap, can you come?'],['Tom','Burst pipe!! Please ring'],['Linda','New boiler quote?'],['Raj','Hello?? Anyone there?'],['Ann','Bathroom, when are you free?'],['Gary','Toilet won\'t stop running']];
+$('rows').innerHTML=`<div class="ir ffr" id="ffRow"><i></i><strong>Flow Fix</strong><span>Fancy a job, mate?</span></div>`+ROWS.map((r,i)=>`<div class="ir" id="ir${i}"><i></i><strong>${r[0]}</strong><span>${r[1]}</span></div>`).join('');
+
+function hookCard(t){let s=`<rect width="380" height="290" fill="#4A4038"/>`;
+  s+=`<rect x="70" y="60" width="240" height="160" rx="12" fill="#2a2d30"/><rect x="80" y="70" width="220" height="140" rx="6" fill="#dfe7ea"/><path d="M50 222 L330 222 L345 240 L35 240Z" fill="#3a3e42"/>`;
+  s+=`<rect x="80" y="70" width="220" height="30" fill="#5d7a8a"/><rect x="214" y="76" width="80" height="20" rx="10" fill="#E5484D"/><text x="254" y="91" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="15" fill="#fff">${Math.min(214,Math.round(40+t*160))}</text>`;
+  for(let i=0;i<4;i++)s+=`<rect x="92" y="${110+i*24}" width="${150-i*14}" height="12" rx="6" fill="#9aa9b0"/>`;
+  s+=cobweb(70,60,70,0)+cobweb(310,60,60,90);
+  const k=(t*0.8)%1, ex=-40+k*230, ey=40+Math.sin(k*Math.PI)*-30+k*80;
+  s+=`<g transform="translate(${ex} ${ey}) scale(${0.55-0.25*k}) rotate(${-15+k*20})" opacity="${k<0.9?1:(1-k)*10}">${prop('envelope',0,0,0)}</g>`;
+  return s;}
+
+let CAP=[];
+function buildCap(){CAP=[
+[L(0,0.4),"Mo's a <span>plumber.</span>"],
+[L(1),'His website looks <span>great.</span>'],[L(1,0.5),"But his phone's <span class=\"r\">dead quiet.</span>"],
+[L(2),'So he tests his own <span>contact form.</span>'],
+[L(3),'It goes to his <span class="r">old email.</span>'],[L(3,0.42),'The one he stopped checking <span class="r">years ago.</span>'],
+[L(4),"He logs in. It's <span class=\"r\">rammed.</span>"],[L(4,0.45),'Leaky taps. Burst pipes. <span>Boilers.</span>'],
+[L(5),'Nobody heard back.'],[L(5,0.45),'So they all rang <span class="r">Flow Fix.</span>'],
+[L(6)-0.05,''],
+[L(7),'The newest message is from <span class="r">Flow Fix.</span>'],
+[L(8),''],
+[L(9),'That night, Mo <span>sorts it.</span>'],[L(9,0.45),'The form goes to <span>his phone.</span>'],
+[L(10),'And a big <span>call button.</span>'],
+[L(11),"Next morning, the phone <span>won't stop.</span>"],
+[L(12),'Flow Fix rings.'],[L(12,0.4),''],
+[L(13),''],
+[L(14),'Fill in your own <span>contact form.</span>'],[L(14,0.5),'See where it <span>goes.</span>']];}
+buildCap();
+
+function sceneAt(tv){
+  if(tv>=L(3)&&tv<L(5))return 'O';
+  if(tv>=L(5)&&tv<L(7))return 'F';
+  if(tv>=L(7)&&tv<L(8))return 'O';
+  if(tv>=L(8)&&tv<L(9))return 'F';
+  return 'W';
+}
+function setInset(who,o,key){const el=$('inset');const h=`<svg viewBox="80 90 240 240">${person(who,o)}</svg>`;if(el._h!==h){el.innerHTML=h;el._h=h;}}
+
+window.render=function(t){
+  const tv=t; const breathe=Math.sin(t*2.2)*4;
+  const sc=sceneAt(tv);
+  ['W','O','F'].forEach(k=>$(k).style.opacity=k===sc?1:0);
+  const night=tv>=L(9)&&tv<L(11), morn=tv>=L(11);
+  const hOut=L(0,0.4);
+  let insetOn=0;
+
+  /* ===== MO'S WORKSHOP ===== */
+  if(sc==='W'){
+    $('nightS').style.opacity=night?win(tv,L(9),L(11),0.25):0; $('lamp').style.opacity=night?0.9*win(tv,L(9),L(11),0.25):0;
+    $('tapS').innerHTML=tapSvg(t);
+    let o={dy:breathe,mouth:'smile',brow:2,tilt:2,ex:0,ey:-4,eye:blinkAt(t,0.4),lh:[150,470],rh:[250,470],blush:.3};
+    if(tv<hOut)Object.assign(o,{rp:['phone',0,-20,8],rh:[290,400],mouth:'bigo',brow:-14,browY:6,ex:16,ey:22,tilt:6+Math.sin(t*5)*2,blush:.7});
+    else if(tv<L(1))Object.assign(o,{rh:[330,330+Math.sin(t*9)*18],rp:['wrench',0,-10,30+Math.sin(t*9)*20],mouth:'grin',brow:8,browY:-6,ex:24,ey:-2,tilt:4,blush:.5});
+    else if(tv<L(3))Object.assign(o,{rp:['phone',0,-20,8],rh:[290,400],mouth:tv>=L(1,0.5)?'flat':'smile',brow:tv>=L(1,0.5)?-6:4,browY:4,ex:22,ey:tv>=L(1,0.5)?20:6,tilt:tv>=L(1,0.5)?-6:3,dy:breathe+(tv>=L(1,0.5)?20:0)});
+    if(night)Object.assign(o,{rp:['phoneglow',0,0,0],rh:[220,440],lh:[180,450],mouth:tv>=L(10)?'grin':'flat',brow:tv>=L(10)?-6:-2,ex:16,ey:18});
+    if(morn&&tv<L(12))Object.assign(o,{rp:['phone',0,-20,8],rh:[290,400],lh:[100,330+Math.sin(t*8)*10],mouth:'grin',brow:8,browY:-6,ex:20,ey:8,tilt:4+Math.sin(t*6)*2,blush:.6});
+    if(tv>=L(12)&&tv<L(14)){const talk=tv>=L(13)&&tv<L(13,0.95)&&Math.sin(t*12)>0;Object.assign(o,{rp:['phoneear',-6,-20,0],rh:[290,250],lh:[150,470],mouth:talk?'talk':(tv>=L(13)?'grin':'side'),brow:tv>=L(13)?8:-8,browY:tv>=L(13)?-6:2,ex:24,ey:tv>=L(13)?0:4,tilt:tv>=L(13)?6:-3,blush:.5});}
+    if(tv>=L(14))Object.assign(o,{rh:[300,380],rp:['phone',0,-30,10],lh:[110,330],ex:0,ey:-2,mouth:Math.sin(t*11)<0?'smile':'talk',brow:6,browY:-4,tilt:0});
+    draw('mo','mo',o);
+    show($('nmM'),win(tv,hOut,L(1),0.1),0,0.6+0.4*eb(p(tv,hOut,hOut+0.3)));
+    show($('c0'),win(tv,L(1,0.5),L(2),0.1),0,0.6+0.4*eb(p(tv,L(1,0.5),L(1,0.5)+0.3)));
+    show($('mornL'),win(tv,L(11),L(11,0.6),0.1),0,0.6+0.4*eb(p(tv,L(11),L(11)+0.3)));
+    show($('bF'),win(tv,L(12,0.35),L(13),0.08),0,0.6+0.4*eb(p(tv,L(12,0.35),L(12,0.35)+0.3)));
+    show($('bM'),win(tv,L(13),L(14),0.08),0,0.6+0.4*eb(p(tv,L(13),L(13)+0.3)));
+    show($('fullL'),win(tv,L(13,0.5),L(14),0.08),0,0.6+0.4*eb(p(tv,L(13,0.5),L(13,0.5)+0.3)));
+    if(tv>=L(12)&&tv<L(14)){insetOn=eb(p(tv,L(12),L(12)+0.35));setInset('ff',{mouth:tv<L(13)&&Math.sin(t*12)>0?'talk':(tv>=L(13)?'bigo':'grin'),brow:tv>=L(13)?-12:6,browY:tv>=L(13)?6:-4,ex:-16,ey:6,blush:.4});}
+    $('mband').style.opacity=tv<hOut?0:1;
+    $('W').style.transform=`scale(${1.03+0.03*Math.sin(t*0.6)})`; $('W').style.transformOrigin='40% 60%';
+  }
+
+  /* ===== OLD LAPTOP ===== */
+  if(sc==='O'){
+    const inA=tv<L(5);
+    // envelope flies into the old laptop on line 3
+    const ek=eio(p(tv,L(3),L(3)+0.9));
+    if(inA&&tv<L(3)+1.0){const x=-150+ek*690, y=260+ek*560-Math.sin(ek*Math.PI)*200; $('env').innerHTML=`<g transform="translate(${x} ${y}) scale(${2.2-1.6*ek}) rotate(${-20+ek*20})">${prop('envelope',0,0,0)}</g>`;}else $('env').innerHTML='';
+    const so=eb(p(tv,L(3)+0.85,L(3)+1.15)); $('oldL').style.opacity=inA&&tv>=L(3)+0.85&&tv<L(4)?1:0; $('oldL').style.transform=`rotate(-5deg) scale(${1.5-0.5*so})`;
+    show($('agoL'),inA?win(tv,L(3,0.45),L(4),0.1):0,0,0.6+0.4*eb(p(tv,L(3,0.45),L(3,0.45)+0.3)));
+    // inbox fills up on line 4
+    const n=inA?Math.round(214*eo(p(tv,L(4),L(4,0.8)))):214;
+    $('unr').textContent=(tv<L(4)?0:n)+' unread';
+    ROWS.forEach((r,i)=>{const a=L(4)+0.15+i*0.32, k=eb(p(tv,a,a+0.3));const el=$('ir'+i);el.style.opacity=(tv>=a||!inA)?1:0;el.style.transform=`translateX(${(1-k)*(inA?60:0)}px)`;});
+    // Flow Fix row lands on top on line 7
+    const fk=eo(p(tv,L(7)+0.1,L(7)+0.5)); $('ffRow').style.display=inA?'none':'flex'; $('ffRow').style.transform=`translateY(${(1-fk)*-80}px)`; $('ffRow').style.opacity=fk;
+    if(!inA)$('unr').textContent='215 unread';
+    const z=inA?1+0.32*eio(p(tv,L(4)-0.1,L(4)+0.5)):1.32+0.04*p(tv,L(7),L(8));
+    $('Oz').style.transform=`scale(${z+0.01*Math.sin(t*0.8)})`;
+    if(tv>=L(4)+0.4){insetOn=eb(p(tv,L(4)+0.4,L(4)+0.75))*(inA?1:eb(p(tv,L(7),L(7)+0.3)));setInset('mo',{mouth:'bigo',brow:-14,browY:6,ex:-6,ey:16,blush:.7,tilt:Math.sin(t*6)*3});}
+  }
+
+  /* ===== FLOW FIX ===== */
+  if(sc==='F'){
+    const A=tv<L(7);
+    drawVan(A?0:t*0);
+    if(A){
+      const ring=Math.sin(t*14)*3;
+      draw('ffm','ff',{dy:breathe,mouth:Math.sin(t*10)>0?'grin':'talk',brow:6,browY:-6,ex:20,ey:0,eye:blinkAt(t,0.3),lh:[120,470],rh:[290,250],rp:['phoneear',-6,-20,ring],tilt:5,blush:.4});
+      ['n1','n2','n3'].forEach((id,i)=>{const a=L(5)+0.2+i*0.55;show($(id),win(tv,a,L(7),0.12),0,0.6+0.4*eb(p(tv,a,a+0.3)),Math.sin(t*20+i)*(tv<a+0.5?4:0));});
+      show($('ffL'),win(tv,L(5,0.45),L(7),0.1),0,0.6+0.4*eb(p(tv,L(5,0.45),L(5,0.45)+0.3)));
+      ['bE1','bE2','bE3'].forEach(id=>$(id).style.opacity=0); $('hisS').style.opacity=0;
+    }else{
+      draw('ffm','ff',{dy:breathe,mouth:Math.sin(t*12)>0?'grin':'talk',brow:8,browY:-6,ex:16,ey:10,eye:blinkAt(t,0.3),lh:[170,420+Math.sin(t*16)*6],rh:[250,420+Math.cos(t*16)*6],rp:['phone',0,-30,0],tilt:-3,blush:.5});
+      ['n1','n2','n3'].forEach(id=>$(id).style.opacity=0); $('ffL').style.opacity=0;
+      show($('bE1'),win(tv,L(8),L(9),0.08),0,0.6+0.4*eb(p(tv,L(8),L(8)+0.3)));
+      show($('bE2'),win(tv,L(8,0.36),L(9),0.08),0,0.6+0.4*eb(p(tv,L(8,0.36),L(8,0.36)+0.3)));
+      show($('bE3'),win(tv,L(8,0.58),L(9),0.08),0,0.6+0.4*eb(p(tv,L(8,0.58),L(8,0.58)+0.3)));
+      const hs=eb(p(tv,L(8,0.8),L(8,0.8)+0.3)); $('hisS').style.opacity=win(tv,L(8,0.8),L(9),0.08); $('hisS').style.transform=`rotate(-4deg) scale(${1.5-0.5*hs})`;
+      insetOn=eb(p(tv,L(8,0.2),L(8,0.2)+0.35)); setInset('mo',{mouth:tv>=L(8,0.58)?'bigo':'o',brow:-14,browY:6,ex:-6,ey:14,blush:.8,tilt:Math.sin(t*6)*2});
+    }
+    $('Fz').style.transform=`scale(${1.02+0.04*p(tv,A?L(5):L(8),A?L(7):L(9))})`;
+  }
+  $('inset').style.opacity=insetOn>0.01?1:0; $('inset').style.transform=`scale(${0.3+0.7*insetOn})`;
+  $('inset').style.top=(sc==='W'?1120:sc==='F'?1080:1150)+'px'; $('inset').style.left=(sc==='O'?700:660)+'px';
+
+  /* ===== PHONE ===== */
+  let phIn=0;
+  const win2=(a,b)=>eo(p(tv,a,a+0.3))*(1-eio(p(tv,b-0.25,b)));
+  if(tv>=L(1)&&tv<L(3))phIn=win2(L(1),L(3));
+  if(tv>=L(9)+0.3&&tv<L(12))phIn=win2(L(9)+0.3,L(12));
+  $('ph').style.opacity=phIn>0.001?1:0; $('ph').style.transformOrigin='0 0';
+  $('ph').style.transform=`translate(${330-205}px,${400-300+(1-phIn)*1900}px) translate(205px,300px) rotate(${2+Math.sin(t*0.8)*0.8}deg) scale(.86)`;
+  $('site').style.opacity=tv<L(3)?1:0; $('ed').style.opacity=night?1:0; $('lock').style.opacity=morn&&tv<L(12)?1:0;
+  sb.textContent=night?'23:08':(morn?'':'10:14'); sb.style.color=night?'#1b1f22':'#fff';
+  // form test on line 2
+  $('fN').innerHTML=typed('Mo',p(tv,L(2)+0.1,L(2)+0.4))+(tv>=L(2)&&tv<L(2)+0.45?'<span class="caret"></span>':'');
+  $('fM').innerHTML=typed('Testing. Is this on?',p(tv,L(2)+0.5,L(2,0.75)))+(tv>=L(2)+0.45&&tv<L(2,0.78)?'<span class="caret"></span>':'');
+  const se=eb(p(tv,L(2,0.85),L(2,0.85)+0.3)); $('sent').style.opacity=p(tv,L(2,0.85),L(2,0.85)+0.08); $('sent').style.transform=`scale(${0.7+0.3*se})`;
+  // night edit
+  const sw=p(tv,L(9,0.45),L(9,0.45)+0.25); $('adO').style.opacity=1-sw; $('adO').style.transform=`translateY(${-sw*30}px)`; $('adN').style.opacity=sw; $('adN').style.transform=`translateY(${(1-sw)*30}px)`;
+  const sw2=p(tv,L(9,0.75),L(9,0.75)+0.25); $('txO').style.opacity=1-sw2; $('txO').style.transform=`translateY(${-sw2*30}px)`; $('txN').style.opacity=sw2; $('txN').style.transform=`translateY(${(1-sw2)*30}px)`;
+  const bb=eb(p(tv,L(10),L(10)+0.35)); $('callB').style.opacity=p(tv,L(10),L(10)+0.1); $('callB').style.transform=`scale(${(0.6+0.4*bb)*(1-0.06*win(tv,L(10,0.6),L(10,0.6)+0.25,0.1))})`;
+  const tp=p(tv,L(10,0.6),L(10,0.6)+0.4); $('tap').style.opacity=tv>=L(10,0.6)?(1-tp):0; $('tap').style.left='300px'; $('tap').style.top='470px'; $('tap').style.transform=`scale(${0.6+tp*1.2})`;
+  // morning notifications
+  for(let i=0;i<4;i++){const a=L(11)+0.25+i*0.4, k=eb(p(tv,a,a+0.3));const el=$('nt'+i);el.style.opacity=p(tv,a,a+0.08);el.style.transform=`translateY(${(1-k)*-40}px) scale(${0.9+0.1*k})`;}
+  if(morn&&tv<L(12))$('ph').style.transform+=` translateX(${Math.sin(t*60)*(Math.sin(t*3)>0?3:0)}px)`;
+
+  /* ===== hook ===== */
+  $('HT').style.opacity=tv<hOut?1-p(tv,hOut-0.2,hOut):0;
+  if(tv<hOut)$('hkS').innerHTML=hookCard(t);
+  $('hk1').style.transformOrigin='0 0';$('hk1').style.transform=`scale(${1.04-0.04*eo(p(t,0,0.5))+0.01*Math.sin(t*6)})`;
+  $('hkR').style.transform=`rotate(${5+Math.sin(t*2)*1.5}deg) translateY(${(1-eo(p(t,0,0.4)))*-60}px)`;
+  const hs3=eb(p(t,0.25,0.55));
+  $('hk3').style.transformOrigin='30% 50%';$('hk3').style.transform=`rotate(${-4+Math.sin(t*7)*1.5}deg) scale(${(1.12-0.12*hs3)})`;
+  /* ===== re-hook ===== */
+  const rk=eb(p(tv,L(6),L(6)+0.3)); $('RH').style.opacity=win(tv,L(6),L(7),0.12); $('rh').style.transform=`scale(${0.6+0.4*rk}) rotate(${-3*rk}deg)`;
+  setCap(tv,CAP,hOut,END);
+  /* ===== end card ===== */
+  const w=eio(p(tv,END,END+0.3)); $('E').style.clipPath=`inset(${(1-w)*100}% 0 0 0)`;
+  const e0=eb(p(tv,END+0.2,END+0.55)); show($('ep'),p(tv,END+0.2,END+0.3),0,0.7+0.3*e0);
+  const e2=eo(p(tv,END+0.5,END+0.85)); show($('ep2'),e2,(1-e2)*40);
+  draw('dE','mo',{dy:breathe,rh:[330,300+Math.sin(t*6)*14],rp:['wrench',0,-10,20],lh:[100,250],mouth:'grin',brow:8,browY:-6,ey:0,eye:blinkAt(t,0.5),tilt:-4,blush:.4});
+  const be=eo(p(tv,END+0.7,END+1.1)); show($('dE'),be,(1-be)*80);
+  const lg=eb(p(tv,END+0.9,END+1.25)); show($('elogo'),p(tv,END+0.9,END+1.0),(1-lg)*30);
+  const e3=eb(p(tv,END+1.15,END+1.45)); show($('e3'),p(tv,END+1.15,END+1.25),0,0.7+0.3*e3*(1+0.03*Math.sin(Math.max(0,t-END-1.7)*6)));
+  const e4=eo(p(tv,END+1.35,END+1.65)); show($('e4'),e4,(1-e4)*20);
+};
+function drawVan(a){const el=$('vanF');const s='v'+a;if(el._s!==s){el.innerHTML=van({c:'#1F7AE0',t:'FLOW FIX',wheel:a});el._s=s;}}
+render(0);
+</script>
+</body></html>
