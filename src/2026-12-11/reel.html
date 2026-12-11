@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#DDEFF8}
+body{font-family:"Inter",sans-serif;color:#fff;position:relative;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+.disp{font-family:"Inter Display","Inter",sans-serif;font-weight:800;letter-spacing:-.05em}
+svg.ch{position:absolute;overflow:visible}
+.scene{position:absolute;inset:0;overflow:hidden;opacity:0}
+
+/* GAZ'S STREET */
+.gsky{position:absolute;inset:0;background:linear-gradient(180deg,#8fcbec,#e3f3fb 700px)}
+.wall{position:absolute;left:0;right:0;top:380px;height:880px;background:#B9694C;background-image:linear-gradient(0deg,rgba(255,255,255,.18) 4px,transparent 4px),linear-gradient(90deg,rgba(255,255,255,.18) 4px,transparent 4px);background-size:100% 56px,120px 112px}
+.gwin{position:absolute;left:560px;top:540px;width:440px;height:440px;background:#f4f4f4;padding:22px;border-radius:6px}
+.gwin i{position:absolute;inset:22px;background:linear-gradient(135deg,#a9d7ee,#dff2fb);display:block}
+.gwin b{position:absolute;left:22px;right:22px;top:50%;height:16px;background:#f4f4f4;margin-top:-8px}
+.gwin u{position:absolute;top:22px;bottom:22px;left:50%;width:16px;background:#f4f4f4;margin-left:-8px}
+#soap{position:absolute;inset:22px;overflow:hidden}
+#spark{position:absolute;inset:0;z-index:2}
+.gwin2{position:absolute;left:60px;top:500px;width:300px;height:300px;background:#f4f4f4;padding:20px;border-radius:6px}
+.gwin2 i{position:absolute;inset:20px;background:linear-gradient(135deg,#8ec7e2,#cfe8f5);display:block}
+.pave{position:absolute;left:0;right:0;top:1260px;bottom:0;background:#a9a49b;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 4px,transparent 4px 180px)}
+#vanG{z-index:3}
+#gaz{z-index:6}
+#ladder{position:absolute;left:470px;top:420px;z-index:2}
+#nightS{position:absolute;inset:0;background:rgba(14,18,48,.66);opacity:0;z-index:9}
+#lamp{position:absolute;left:560px;top:200px;width:480px;height:1100px;background:radial-gradient(ellipse at 50% 20%,rgba(255,220,140,.35),transparent 60%);opacity:0;z-index:10}
+
+/* CRYSTAL CLEAR STREET */
+.ssky{position:absolute;inset:0;background:linear-gradient(180deg,#b9a8e6,#eee9fb 900px)}
+.bld{position:absolute;left:0;right:0;top:420px;height:700px;background:#D8CDB8;background-image:linear-gradient(90deg,rgba(0,0,0,.05) 2px,transparent 2px);background-size:60px 100%}
+.bwin{position:absolute;width:200px;height:240px;background:#bfe3f2;border:12px solid #fff}
+.road{position:absolute;left:0;right:0;top:1120px;height:40px;background:#a7a39b}
+.npave{position:absolute;left:0;right:0;top:1160px;bottom:0;background:#b4afa6;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 4px,transparent 4px 180px)}
+#vanC{z-index:3}
+#ccm{z-index:5}
+.nb{position:absolute;padding:14px 28px 18px;border-radius:30px;background:#fff;color:#1b1f22;font-weight:800;font-size:42px;letter-spacing:-.02em;opacity:0;z-index:8;box-shadow:0 16px 40px rgba(0,0,0,.22);white-space:nowrap}
+.nb small{display:block;font-size:22px;color:#7B4FB8;letter-spacing:0;margin-bottom:2px}
+
+.lab{position:absolute;padding:10px 26px 14px;border-radius:24px;background:#fff;color:#1b1f22;font-weight:800;font-size:40px;opacity:0;z-index:12;white-space:nowrap;letter-spacing:-.02em}
+.bub{position:absolute;background:#fff;color:#1b1f22;border-radius:40px;font-weight:800;letter-spacing:-.02em;padding:24px 34px;font-size:54px;line-height:1.1;opacity:0;z-index:12;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.stamp{position:absolute;padding:8px 28px 16px;border:10px solid #E5484D;border-radius:22px;background:#fff;color:#E5484D;font-size:62px;line-height:1;opacity:0;z-index:16;white-space:nowrap}
+#inset{position:absolute;left:660px;top:1130px;width:300px;height:300px;border-radius:50%;overflow:hidden;background:#EEF3F1;border:10px solid #fff;box-shadow:0 20px 50px rgba(0,0,0,.3);opacity:0;z-index:17}
+#inset svg{position:absolute;left:-40px;top:-30px;width:380px;height:380px}
+#ringC{position:absolute;left:330px;top:560px;width:420px;padding:26px 30px 30px;border-radius:40px;background:rgba(20,22,26,.92);color:#fff;text-align:center;opacity:0;z-index:14;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+#ringC small{display:block;font-size:26px;font-weight:700;color:#bbb;margin-bottom:6px}
+#ringC div{font-size:54px;font-weight:800;letter-spacing:-.03em}
+#ringC p{display:flex;justify-content:space-around;margin-top:22px}
+#ringC p i{width:90px;height:90px;border-radius:50%;display:block}
+
+/* PHONE */
+#ph{left:205px;top:300px;width:530px;height:1000px;border-radius:78px;background:#1C2124;border:4px solid #2C3336;box-shadow:0 50px 120px rgba(0,0,0,.5);z-index:15}
+#scr{left:16px;top:16px;width:490px;height:960px;border-radius:62px;overflow:hidden;background:#fff;color:#1b1f22}
+#notch{left:185px;top:22px;width:120px;height:34px;border-radius:20px;background:#0b0d0e;z-index:5}
+.ps{inset:0;opacity:0;background:#fff}
+#sb{position:absolute;left:44px;top:18px;font-size:22px;font-weight:800;z-index:6;color:#1b1f22;font-variant-numeric:tabular-nums}
+#ubar{position:absolute;left:20px;right:20px;top:70px;height:70px;border-radius:35px;background:#eef1f3;font-size:28px;font-weight:700;display:flex;align-items:center;padding:0 26px;white-space:nowrap;overflow:hidden;z-index:3}
+.caret{display:inline-block;width:3px;height:30px;background:#1AA6A0;vertical-align:middle;margin-left:2px}
+#spin{position:absolute;left:205px;top:400px;width:80px;height:80px;border-radius:50%;border:9px solid #dfe3e6;border-top-color:#1AA6A0}
+#park{position:absolute;left:0;right:0;top:160px;bottom:0;background:#F6F1E3;opacity:0;padding:40px 30px 0;text-align:center}
+#park .dn{font-size:36px;font-weight:800;color:#1b1f22;letter-spacing:-.02em;margin-top:8px}
+#park .fs{font-size:66px;font-weight:800;color:#E5484D;letter-spacing:-.04em;line-height:1;margin:22px 0 10px}
+#park .pr{font-size:26px;color:#6b6555;font-weight:600}
+#park .bn{margin:34px 20px 0;height:90px;border-radius:45px;background:#E5484D;color:#fff;font-size:36px;font-weight:800;display:flex;align-items:center;justify-content:center}
+#park .mo{margin:16px 20px 0;height:80px;border-radius:40px;border:4px solid #1b1f22;font-size:32px;font-weight:800;display:flex;align-items:center;justify-content:center}
+#park .ad{position:absolute;left:30px;right:30px;bottom:40px;height:160px;border-radius:20px;background:repeating-linear-gradient(45deg,#ebe4d0 0 18px,#e2dac3 18px 36px);color:#9a9278;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center}
+#sign{position:absolute;left:0;top:0}
+.edh{padding:90px 28px 10px;font-size:40px;font-weight:800;letter-spacing:-.03em}
+.edr{margin:14px 20px 0;padding:18px 22px;border-radius:22px;background:#f5f7f8}
+.edr small{display:block;font-size:22px;color:#5f6b70;font-weight:700;margin-bottom:6px}
+.edv{font-size:32px;font-weight:800;position:relative;height:40px}
+.edv span{position:absolute;left:0;top:0;white-space:nowrap}
+.edv s{color:#E5484D;text-decoration:none}
+.edv b{color:#18794e}
+#callB{margin:26px 20px 0;height:104px;border-radius:52px;background:#2E86C1;color:#fff;font-size:42px;font-weight:800;display:flex;align-items:center;justify-content:center;letter-spacing:-.02em;opacity:0}
+#tap{position:absolute;width:70px;height:70px;border-radius:50%;background:rgba(26,166,160,.45);border:5px solid #1AA6A0;opacity:0;z-index:7}
+#lock{background:linear-gradient(180deg,#2E86C1,#123a57)}
+#lkT{position:absolute;left:0;right:0;top:110px;text-align:center;color:#fff;font-size:120px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.nt{position:absolute;left:20px;right:20px;height:112px;border-radius:26px;background:rgba(255,255,255,.94);padding:14px 20px;opacity:0}
+.nt small{display:block;font-size:20px;font-weight:800;color:#2E86C1;letter-spacing:.02em}
+.nt div{font-size:28px;font-weight:800;margin-top:4px;white-space:nowrap;overflow:hidden}
+
+/* captions */
+#cap{left:60px;top:220px;width:860px;font-weight:800;font-size:60px;line-height:1.06;letter-spacing:-.035em;color:#fff;z-index:20}
+#cap span{color:#45D9D1}
+#cap span.r{color:#FF6B66}
+#cap em{font-style:normal;background:rgba(11,13,14,.86);padding:4px 20px 8px;border-radius:16px;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.28}
+/* hook */
+#HT{z-index:18}
+#hk1{left:60px;top:205px;font-size:150px;line-height:1.04;color:#0B0D0E;white-space:nowrap}
+#hk1 span{color:#fff;background:#2E86C1;padding:0 18px 6px;border-radius:18px;margin-left:-4px}
+#hkR{left:550px;top:600px;width:380px;height:300px;border-radius:26px;overflow:hidden;background:#F6F1E3;border:8px solid #fff;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+#hkR svg{position:absolute;left:0;top:0}
+#hk3{left:60px;top:590px;padding:10px 30px 22px;border:12px solid #E5484D;border-radius:26px;background:#fff;font-size:136px;line-height:.92;color:#E5484D;box-shadow:0 20px 60px rgba(90,10,10,.35)}
+/* re-hook */
+#RH{inset:0;z-index:19;opacity:0;background:rgba(11,13,14,.62)}
+#rh{left:60px;top:700px;width:880px;text-align:center;font-size:140px;line-height:.92;color:#fff}
+/* end */
+#E{inset:0;background:#0B0D0E;clip-path:inset(100% 0 0 0);border-top:14px solid #45D9D1;z-index:30}
+#ep{left:60px;top:230px;width:960px;font-size:112px;line-height:.94;color:#45D9D1}
+#ep2{left:64px;top:470px;width:860px;font-size:96px;line-height:.98;color:#fff}
+#dE{left:355px;top:600px;overflow:hidden}
+#elogo{left:330px;top:1160px;width:420px}
+#e3{left:150px;width:780px;top:1310px;height:110px;border-radius:99px;background:#45D9D1;color:#07090A;font-weight:800;font-size:44px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center}
+#e4{left:60px;width:900px;text-align:center;top:1450px;font-weight:800;font-size:42px;color:#fff;letter-spacing:-.02em}
+</style></head><body>
+
+<div class="scene" id="W"><div id="Wz" class="abs" style="inset:0;transform-origin:40% 60%">
+  <div class="gsky"></div><div class="wall"></div>
+  <div class="gwin2"><i></i></div>
+  <div class="gwin"><i></i><div id="soap"></div><b></b><u></u><svg id="spark" width="440" height="440" viewBox="0 0 440 440"></svg></div>
+  <div class="pave"></div>
+  <svg class="ch" id="vanG" viewBox="-280 -170 560 320" width="700" height="400" style="left:10px;top:900px"></svg>
+  <svg class="ch" id="gaz" viewBox="0 0 400 850" width="640" height="1360" style="left:470px;top:720px"></svg>
+  <div class="lab" id="nmG" style="left:560px;top:1440px;background:#2E86C1;color:#fff">Gaz</div>
+  <div class="lab" id="urlL" style="left:70px;top:1330px;background:#1AA6A0;color:#fff">His website, on the van</div>
+  <div class="lab" id="c0" style="left:70px;top:1430px;color:#E5484D">Calls today: 0</div>
+  <div id="ringC"><small>Incoming call</small><div>Crystal Clear</div><p><i style="background:#E5484D"></i><i style="background:#34C759"></i></p></div>
+  <div class="lab" id="mornL" style="left:600px;top:1080px;background:#F2C230;color:#1b1f22">Next morning</div>
+  <div class="bub" id="bF" style="left:120px;top:420px;width:760px">"Still selling, mate?"</div>
+  <div class="bub" id="bM" style="left:100px;top:600px;width:840px;background:#2E86C1;color:#fff">"Not a chance. I'm using it."</div>
+  <div class="lab" id="fullL" style="left:80px;top:1440px;background:#18794e;color:#fff">Diary: full</div>
+  <div id="lamp"></div>
+  <div id="nightS"></div>
+</div></div>
+
+<div class="scene" id="C"><div id="Cz" class="abs" style="inset:0;transform-origin:540px 900px">
+  <div class="ssky"></div><div class="bld"></div>
+  <div class="bwin" style="left:90px;top:560px"></div><div class="bwin" style="left:440px;top:560px"></div><div class="bwin" style="left:790px;top:560px"></div>
+  <div class="road"></div><div class="npave"></div>
+  <svg class="ch" id="vanC" viewBox="-280 -170 560 320" width="700" height="400" style="left:330px;top:820px"></svg>
+  <svg class="ch" id="ccm" viewBox="0 0 400 850" width="540" height="1148" style="left:-40px;top:790px"></svg>
+  <div class="nb" id="n1" style="left:500px;top:520px"><small>INCOMING CALL</small>Window clean?</div>
+  <div class="nb" id="n2" style="left:430px;top:690px"><small>INCOMING CALL</small>Gutters too?</div>
+  <div class="nb" id="n3" style="left:540px;top:860px"><small>INCOMING CALL</small>Conservatory?</div>
+  <div class="lab" id="ccL" style="left:80px;top:1430px;background:#7B4FB8;color:#fff">Crystal Clear</div>
+  <div class="bub" id="bE1" style="left:80px;top:420px;width:840px"><span style="display:block;font-size:26px;color:#7B4FB8;margin-bottom:6px">CRYSTAL CLEAR</span>"How much for your website, mate?"</div>
+  <div class="bub" id="bE2" style="left:200px;top:720px;width:740px">"I'll take it off your hands."</div>
+  <div class="stamp disp" id="hisS" style="left:60px;top:1330px">His website. Their offer.</div>
+</div></div>
+
+<div id="inset"></div>
+
+<!-- PHONE -->
+<div class="abs" id="ph">
+  <div class="abs" id="notch"></div>
+  <div class="abs" id="scr">
+    <div class="abs ps" id="br">
+      <div id="ubar"></div>
+      <div id="spin"></div>
+      <div id="park">
+        <svg id="sign" width="490" height="800" viewBox="0 0 490 800"></svg>
+        <div class="pr" style="margin-top:150px">This domain</div>
+        <div class="dn">gazswindows.co.uk</div>
+        <div class="fs">is for sale!</div>
+        <div class="pr">Buy it today</div>
+        <div class="bn">Buy now</div>
+        <div class="mo">Make an offer</div>
+        <div class="ad">Sponsored links</div>
+      </div>
+    </div>
+    <div class="abs ps" id="ed">
+      <div class="edh">My website</div>
+      <div class="edr"><small>gazswindows.co.uk</small><div class="edv"><span id="adO"><s>Expired</s></span><span id="adN"><b>Renewed ✓</b></span></div></div>
+      <div class="edr"><small>Auto renew</small><div class="edv"><span id="txO"><s>Off</s></span><span id="txN"><b>On ✓</b></span></div></div>
+      <div id="callB">Book a clean</div>
+      <div id="tap"></div>
+    </div>
+    <div class="abs ps" id="lock">
+      <div id="lkT">07:04</div>
+      <div class="nt" id="nt0" style="top:330px"><small>NEW BOOKING</small><div>Front windows, Tuesday</div></div>
+      <div class="nt" id="nt1" style="top:456px"><small>NEW BOOKING</small><div>Conservatory clean</div></div>
+      <div class="nt" id="nt2" style="top:582px"><small>NEW BOOKING</small><div>Windows and gutters</div></div>
+      <div class="nt" id="nt3" style="top:708px"><small>NEW BOOKING</small><div>Shop front, every month</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="abs" id="HT" style="inset:0">
+  <div class="abs disp" id="hk1">His own<br><span>website.</span></div>
+  <div class="abs" id="hkR"><svg id="hkS" width="380" height="300" viewBox="0 0 380 300"></svg></div>
+  <div class="abs disp" id="hk3">FOR<br>SALE.</div>
+</div>
+<div class="abs" id="RH"><div class="abs disp" id="rh">And then it got worse.</div></div>
+<div class="abs" id="cap"></div>
+
+<div class="abs" id="E">
+  <div class="abs disp" id="ep">Know a window cleaner?</div>
+  <div class="abs disp" id="ep2">Send them this.</div>
+  <svg class="ch" id="dE" viewBox="0 0 400 560" width="400" height="560"></svg>
+  <img class="abs" id="elogo" src="../../brand/logo-light.svg">
+  <div class="abs" id="e3">Follow for more stories</div>
+  <div class="abs" id="e4">@cyrusdigital</div>
+</div>
+
+<script src="people.js"></script>
+<script>
+// Voice timings in reel seconds (voice delayed 0.2s in the mix), from silencedetect on src/2026-12-11/vo_tight.wav (tts/out/2026-12-11.wav, Chatterbox lewis, pauses over 0.6s trimmed to 0.42s, others capped at 0.3s, 47.3s raw to 40.4s). LT = line starts (14 lines, see tts/requests/2026-12-11.json), VEND = end of the last word.
+const LT=[0.3,2.88,6.48,8.78,11.97,16.02,17.47,18.86,23.9,28.05,30.4,32.92,36.1,38.63];
+const VEND=40.49;
+const L=(i,f)=>LT[i]+(f||0)*(((i+1<LT.length)?LT[i+1]:VEND)-LT[i]);
+const END=VEND+0.4;
+const URL='gazswindows.co.uk';
+const sb=document.createElement('div');sb.id='sb';$('scr').appendChild(sb);
+
+function sparkles(t,k){let s='';const pts=[[90,80],[300,120],[200,260],[350,330],[120,360],[260,60]];
+  pts.forEach(([x,y],i)=>{const ph=(t*1.6+i*0.37)%1, a=Math.sin(ph*Math.PI)*k, r=10+16*Math.sin(ph*Math.PI);
+    s+=`<path d="M${x} ${y-r} L${x+r*.25} ${y-r*.25} L${x+r} ${y} L${x+r*.25} ${y+r*.25} L${x} ${y+r} L${x-r*.25} ${y+r*.25} L${x-r} ${y} L${x-r*.25} ${y-r*.25}Z" fill="#fff" opacity="${a}"/>`;});
+  return s;}
+function signSvg(t,sw,W,H,cx,top,sc){ // swinging FOR SALE sign hanging from two strings
+  const ang=Math.sin(t*3.2)*6*sw;
+  return `<g transform="translate(${cx} ${top}) rotate(${ang}) scale(${sc})"><path d="M-70 0 L-90 60 M70 0 L90 60" stroke="#6b5a48" stroke-width="5"/><circle r="9" fill="#6b5a48" cx="0" cy="0" transform="translate(-70 0)"/><circle r="9" fill="#6b5a48" transform="translate(70 0)"/><rect x="-130" y="56" width="260" height="110" rx="14" fill="#E5484D" stroke="#fff" stroke-width="8"/><text x="0" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="58" fill="#fff" letter-spacing="-2">FOR SALE</text></g>`;}
+function hookCard(t){let s=`<rect width="380" height="300" fill="#F6F1E3"/><rect x="0" y="0" width="380" height="56" fill="#e7e2d4"/><rect x="18" y="12" width="344" height="32" rx="16" fill="#fff"/><text x="190" y="35" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="18" fill="#1b1f22">${URL}</text>`;
+  s+=signSvg(t,1,380,300,190,70,0.82);
+  s+=`<rect x="50" y="240" width="280" height="38" rx="19" fill="#E5484D"/><text x="190" y="266" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="20" fill="#fff">Buy now</text>`;
+  return s;}
+function ladderSvg(){let s='<g stroke="#b8bec4" stroke-width="16" stroke-linecap="round">';s+='<path d="M20 0 L60 860"/><path d="M130 0 L170 860"/>';for(let i=0;i<9;i++){const y=40+i*95;s+=`<path d="M${22+y*0.046} ${y} L${132+y*0.046} ${y}"/>`;}return s+'</g>';}
+$('ladder')||document.querySelector('.wall').insertAdjacentHTML('afterend','<svg id="ladder" width="200" height="880" viewBox="0 0 200 880"></svg>');
+$('ladder').innerHTML=ladderSvg();
+
+let CAP=[];
+function buildCap(){CAP=[
+[L(0,0.4),'Gaz cleans <span>windows.</span>'],
+[L(1),"His website's right there <span>on his van.</span>"],[L(1,0.52),"But the phone's gone <span class=\"r\">quiet.</span>"],
+[L(2),'So he types it in <span>himself.</span>'],
+[L(3),'This domain is <span class="r">for sale.</span>'],[L(3,0.5),'He forgot to <span class="r">renew it.</span>'],
+[L(4),'So people try it.'],[L(4,0.3),'Give up.'],[L(4,0.5),'And ring <span class="r">Crystal Clear</span> instead.'],
+[L(5)-0.05,''],
+[L(6),'Crystal Clear <span class="r">rings him.</span>'],
+[L(7),''],
+[L(8),'That night, Gaz <span>sorts it.</span>'],[L(8,0.45),'Renewed. Auto renew <span>on.</span>'],
+[L(9),'And a big <span>book a clean</span> button.'],
+[L(10),"Next morning, the bookings <span>won't stop.</span>"],
+[L(11),'Crystal Clear rings again.'],[L(11,0.5),''],
+[L(12),''],
+[L(13),'Type your own website <span>in.</span>'],[L(13,0.55),'<span>Today.</span>']];}
+buildCap();
+
+function sceneAt(tv){
+  if(tv>=L(4)&&tv<L(6))return 'C';
+  if(tv>=L(7)&&tv<L(8))return 'C';
+  return 'W';
+}
+function setInset(who,o){const el=$('inset');const h=`<svg viewBox="80 90 240 240">${person(who,o)}</svg>`;if(el._h!==h){el.innerHTML=h;el._h=h;}}
+function drawVanG(){const el=$('vanG');if(!el._s){el.innerHTML=van({c:'#2E86C1',t:"GAZ'S",sub:'Window Cleaning',url:URL,urlBg:'#F2C230',tc:'#fff'});el._s=1;
+  el.innerHTML=el.innerHTML.replace(/<text([^>]*)fill="#fff">gazswindows/,'<text$1fill="#1b1f22">gazswindows');}}
+function drawVanC(){const el=$('vanC');if(!el._s){el.innerHTML=van({c:'#7B4FB8',t:'CRYSTAL',sub:'Clear Windows',tc:'#fff'});el._s=1;}}
+drawVanG();drawVanC();
+
+window.render=function(t){
+  const tv=t; const breathe=Math.sin(t*2.2)*4;
+  const sc=sceneAt(tv);
+  ['W','C'].forEach(k=>$(k).style.opacity=k===sc?1:0);
+  const night=tv>=L(8)&&tv<L(10), morn=tv>=L(10);
+  const hOut=L(0,0.4);
+  let insetOn=0;
+
+  /* ===== GAZ'S STREET ===== */
+  if(sc==='W'){
+    $('nightS').style.opacity=night?win(tv,L(8),L(10),0.25):0; $('lamp').style.opacity=night?0.9*win(tv,L(8),L(10),0.25):0;
+    // window: soapy streak wiped clean during line 0
+    const wipe=p(tv,hOut,L(1)-0.2);
+    $('soap').innerHTML=`<div style="position:absolute;left:0;top:0;height:100%;width:100%;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(230,240,245,.6));clip-path:inset(0 0 0 ${wipe*100}%)"></div>`;
+    $('spark').innerHTML=sparkles(t,tv<hOut?0.4:Math.max(eo(wipe),0.5));
+    let o={dy:breathe,mouth:'smile',brow:2,tilt:2,ex:0,ey:-4,eye:blinkAt(t,0.4),lh:[150,470],rh:[250,470],blush:.3};
+    if(tv<hOut)Object.assign(o,{rp:['phone',0,-20,8],rh:[290,400],mouth:'bigo',brow:-14,browY:6,ex:-16,ey:22,tilt:-6+Math.sin(t*5)*2,blush:.7});
+    else if(tv<L(1)){const sw=Math.sin(t*7);Object.assign(o,{rh:[300+sw*40,190+Math.cos(t*7)*30],rp:['squeegee',0,-20,-10+sw*10],mouth:'grin',brow:8,browY:-6,ex:24,ey:-14,tilt:4,blush:.5});}
+    else if(tv<L(2))Object.assign(o,{lh:[60,330],rh:[250,470],mouth:tv>=L(1,0.52)?'flat':'smile',brow:tv>=L(1,0.52)?-6:4,browY:4,ex:-24,ey:tv>=L(1,0.52)?20:6,tilt:tv>=L(1,0.52)?-6:-3,dy:breathe+(tv>=L(1,0.52)?20:0)});
+    else if(tv<L(4))Object.assign(o,{rp:['phone',0,-20,8],rh:[290,400],mouth:tv>=L(3)?'bigo':'flat',brow:tv>=L(3)?-14:-4,browY:6,ex:-18,ey:20,tilt:-4,blush:tv>=L(3)?.8:.3});
+    if(tv>=L(6)&&tv<L(7)){const rg=tv<L(6,0.55)?Math.sin(t*40)*6:0;Object.assign(o,{rp:[tv<L(6,0.55)?'phone':'phoneear',tv<L(6,0.55)?0:-6,-20,rg],rh:tv<L(6,0.55)?[290,400]:[290,250],mouth:tv<L(6,0.55)?'o':'flat',brow:-8,browY:4,ex:-18,ey:16,tilt:-3});}
+    if(night)Object.assign(o,{rp:['phoneglow',0,0,0],rh:[220,440],lh:[180,450],mouth:tv>=L(9)?'grin':'flat',brow:tv>=L(9)?-6:-2,ex:-16,ey:18});
+    if(morn&&tv<L(11))Object.assign(o,{rp:['phone',0,-20,8],rh:[290,400],lh:[100,330+Math.sin(t*8)*10],mouth:'grin',brow:8,browY:-6,ex:-20,ey:8,tilt:4+Math.sin(t*6)*2,blush:.6});
+    if(tv>=L(11)&&tv<L(13)){const talk=tv>=L(12)&&tv<L(12,0.95)&&Math.sin(t*12)>0;Object.assign(o,{rp:['phoneear',-6,-20,0],rh:[290,250],lh:[150,470],mouth:talk?'talk':(tv>=L(12)?'grin':'side'),brow:tv>=L(12)?8:-8,browY:tv>=L(12)?-6:2,ex:-24,ey:tv>=L(12)?0:4,tilt:tv>=L(12)?6:-3,blush:.5});}
+    if(tv>=L(13))Object.assign(o,{rh:[300,380],rp:['squeegee',0,-30,10],lh:[110,330],ex:0,ey:-2,mouth:Math.sin(t*11)<0?'smile':'talk',brow:6,browY:-4,tilt:0});
+    draw('gaz','gaz',o);
+    show($('nmG'),win(tv,hOut,L(1),0.1),0,0.6+0.4*eb(p(tv,hOut,hOut+0.3)));
+    show($('urlL'),win(tv,L(1,0.1),L(2),0.1),0,0.6+0.4*eb(p(tv,L(1,0.1),L(1,0.1)+0.3)));
+    show($('c0'),win(tv,L(1,0.52),L(2),0.1),0,0.6+0.4*eb(p(tv,L(1,0.52),L(1,0.52)+0.3)));
+    // incoming call card on line 6
+    show($('ringC'),win(tv,L(6)+0.1,L(6,0.6),0.1),0,(0.6+0.4*eb(p(tv,L(6)+0.1,L(6)+0.4)))*(1+0.03*Math.sin(t*30)));
+    if(tv>=L(6,0.55)&&tv<L(7)){insetOn=eb(p(tv,L(6,0.55),L(6,0.55)+0.3));setInset('cc',{mouth:Math.sin(t*12)>0?'talk':'grin',brow:6,browY:-4,ex:-16,ey:6,blush:.4});}
+    show($('mornL'),win(tv,L(10),L(10,0.6),0.1),0,0.6+0.4*eb(p(tv,L(10),L(10)+0.3)));
+    show($('bF'),win(tv,L(11,0.45),L(12),0.08),0,0.6+0.4*eb(p(tv,L(11,0.45),L(11,0.45)+0.3)));
+    show($('bM'),win(tv,L(12),L(13),0.08),0,0.6+0.4*eb(p(tv,L(12),L(12)+0.3)));
+    show($('fullL'),win(tv,L(12,0.5),L(13),0.08),0,0.6+0.4*eb(p(tv,L(12,0.5),L(12,0.5)+0.3)));
+    if(tv>=L(11)&&tv<L(13)){insetOn=eb(p(tv,L(11),L(11)+0.35));setInset('cc',{mouth:tv<L(12)&&Math.sin(t*12)>0?'talk':(tv>=L(12)?'bigo':'grin'),brow:tv>=L(12)?-12:6,browY:tv>=L(12)?6:-4,ex:-16,ey:6,blush:.4});}
+    // van URL highlight pulse on line 1
+    const vz=tv>=L(1)&&tv<L(2)?eio(p(tv,L(1),L(1)+0.5)):0;
+    $('Wz').style.transform=`scale(${1.03+0.03*Math.sin(t*0.6)+0.12*vz}) translate(${vz*150}px,${-vz*40}px)`;
+  }
+
+  /* ===== CRYSTAL CLEAR ===== */
+  if(sc==='C'){
+    const A=tv<L(6);
+    if(A){
+      const ring=Math.sin(t*14)*3;
+      draw('ccm','cc',{dy:breathe,mouth:Math.sin(t*10)>0?'grin':'talk',brow:6,browY:-6,ex:20,ey:0,eye:blinkAt(t,0.3),lh:[120,470],rh:[290,250],rp:['phoneear',-6,-20,ring],tilt:5,blush:.4});
+      ['n1','n2','n3'].forEach((id,i)=>{const a=L(4,0.45)+i*0.5;show($(id),win(tv,a,L(5)+0.3,0.12),0,0.6+0.4*eb(p(tv,a,a+0.3)),Math.sin(t*20+i)*(tv<a+0.5?4:0));});
+      show($('ccL'),win(tv,L(4,0.5),L(5)+0.3,0.1),0,0.6+0.4*eb(p(tv,L(4,0.5),L(4,0.5)+0.3)));
+      ['bE1','bE2'].forEach(id=>$(id).style.opacity=0); $('hisS').style.opacity=0;
+    }else{
+      draw('ccm','cc',{dy:breathe,mouth:Math.sin(t*12)>0?'grin':'talk',brow:8,browY:-6,ex:16,ey:6,eye:blinkAt(t,0.3),lh:[120,470],rh:[290,250],rp:['phoneear',-6,-20,0],tilt:-3,blush:.5});
+      ['n1','n2','n3'].forEach(id=>$(id).style.opacity=0); $('ccL').style.opacity=0;
+      show($('bE1'),win(tv,L(7),L(8),0.08),0,0.6+0.4*eb(p(tv,L(7),L(7)+0.3)));
+      show($('bE2'),win(tv,L(7,0.5),L(8),0.08),0,0.6+0.4*eb(p(tv,L(7,0.5),L(7,0.5)+0.3)));
+      const hs=eb(p(tv,L(7,0.75),L(7,0.75)+0.3)); $('hisS').style.opacity=win(tv,L(7,0.75),L(8),0.08); $('hisS').style.transform=`rotate(-4deg) scale(${1.5-0.5*hs})`;
+      insetOn=eb(p(tv,L(7,0.2),L(7,0.2)+0.35)); setInset('gaz',{mouth:tv>=L(7,0.5)?'bigo':'o',brow:-14,browY:6,ex:-6,ey:14,blush:.8,tilt:Math.sin(t*6)*2});
+    }
+    $('Cz').style.transform=`scale(${1.02+0.04*p(tv,A?L(4):L(7),A?L(6):L(8))})`;
+  }
+  drawVanC();
+  $('inset').style.opacity=insetOn>0.01?1:0; $('inset').style.transform=`scale(${0.3+0.7*insetOn})`;
+  $('inset').style.top=(sc==='W'?1000:1080)+'px'; $('inset').style.left=(sc==='W'?90:660)+'px';
+
+  /* ===== PHONE ===== */
+  let phIn=0;
+  const win2=(a,b)=>eo(p(tv,a,a+0.3))*(1-eio(p(tv,b-0.25,b)));
+  if(tv>=L(2)-0.1&&tv<L(4))phIn=win2(L(2)-0.1,L(4));
+  if(tv>=L(8)+0.3&&tv<L(11))phIn=win2(L(8)+0.3,L(11));
+  $('ph').style.opacity=phIn>0.001?1:0; $('ph').style.transformOrigin='0 0';
+  $('ph').style.transform=`translate(${300-205}px,${400-300+(1-phIn)*1900}px) translate(205px,300px) rotate(${-2+Math.sin(t*0.8)*0.8}deg) scale(.86)`;
+  $('br').style.opacity=tv<L(4)?1:0; $('ed').style.opacity=night?1:0; $('lock').style.opacity=morn&&tv<L(11)?1:0;
+  sb.textContent=night?'23:12':(morn?'':'10:41'); sb.style.color=morn?'#fff':'#1b1f22';
+  // typing the address on line 2
+  const tk=p(tv,L(2)+0.25,L(2,0.85));
+  $('ubar').innerHTML=(tv<L(2)+0.25?'<span style="color:#9aa3a9">Search or type address</span>':typed(URL,tk))+(tv>=L(2)&&tv<L(3)?'<span class="caret"></span>':'');
+  const ld=p(tv,L(2,0.88),L(3));
+  $('spin').style.opacity=tv>=L(2,0.88)&&tv<L(3)?1:0; $('spin').style.transform=`rotate(${t*720}deg)`;
+  const pk=eo(p(tv,L(3),L(3)+0.25)); $('park').style.opacity=pk; $('park').style.transform=`translateY(${(1-pk)*40}px)`;
+  $('sign').innerHTML=tv>=L(3)?signSvg(t,1,490,800,245,0,1.1):'';
+  // night edit
+  const sw=p(tv,L(8,0.45),L(8,0.45)+0.25); $('adO').style.opacity=1-sw; $('adO').style.transform=`translateY(${-sw*30}px)`; $('adN').style.opacity=sw; $('adN').style.transform=`translateY(${(1-sw)*30}px)`;
+  const sw2=p(tv,L(8,0.75),L(8,0.75)+0.25); $('txO').style.opacity=1-sw2; $('txO').style.transform=`translateY(${-sw2*30}px)`; $('txN').style.opacity=sw2; $('txN').style.transform=`translateY(${(1-sw2)*30}px)`;
+  const bb=eb(p(tv,L(9),L(9)+0.35)); $('callB').style.opacity=p(tv,L(9),L(9)+0.1); $('callB').style.transform=`scale(${(0.6+0.4*bb)*(1-0.06*win(tv,L(9,0.6),L(9,0.6)+0.25,0.1))})`;
+  const tp=p(tv,L(9,0.6),L(9,0.6)+0.4); $('tap').style.opacity=tv>=L(9,0.6)?(1-tp):0; $('tap').style.left='300px'; $('tap').style.top='470px'; $('tap').style.transform=`scale(${0.6+tp*1.2})`;
+  // morning bookings
+  for(let i=0;i<4;i++){const a=L(10)+0.25+i*0.4, k=eb(p(tv,a,a+0.3));const el=$('nt'+i);el.style.opacity=p(tv,a,a+0.08);el.style.transform=`translateY(${(1-k)*-40}px) scale(${0.9+0.1*k})`;}
+  if(morn&&tv<L(11))$('ph').style.transform+=` translateX(${Math.sin(t*60)*(Math.sin(t*3)>0?3:0)}px)`;
+  // FOR SALE stamp over the phone on line 3
+  /* ===== hook ===== */
+  $('HT').style.opacity=tv<hOut?1-p(tv,hOut-0.2,hOut):0;
+  if(tv<hOut)$('hkS').innerHTML=hookCard(t);
+  $('hk1').style.transformOrigin='0 0';$('hk1').style.transform=`scale(${1.04-0.04*eo(p(t,0,0.5))+0.01*Math.sin(t*6)})`;
+  $('hkR').style.transform=`rotate(${5+Math.sin(t*2)*1.5}deg) translateY(${(1-eo(p(t,0,0.4)))*-60}px)`;
+  const hs3=eb(p(t,0.25,0.55));
+  $('hk3').style.transformOrigin='30% 50%';$('hk3').style.transform=`rotate(${-4+Math.sin(t*7)*1.5}deg) scale(${(1.12-0.12*hs3)})`;
+  /* ===== re-hook ===== */
+  const rk=eb(p(tv,L(5),L(5)+0.3)); $('RH').style.opacity=win(tv,L(5),L(6),0.12); $('rh').style.transform=`scale(${0.6+0.4*rk}) rotate(${-3*rk}deg)`;
+  setCap(tv,CAP,hOut,END);
+  /* ===== end card ===== */
+  const w=eio(p(tv,END,END+0.3)); $('E').style.clipPath=`inset(${(1-w)*100}% 0 0 0)`;
+  const e0=eb(p(tv,END+0.2,END+0.55)); show($('ep'),p(tv,END+0.2,END+0.3),0,0.7+0.3*e0);
+  const e2=eo(p(tv,END+0.5,END+0.85)); show($('ep2'),e2,(1-e2)*40);
+  draw('dE','gaz',{dy:breathe,rh:[330,300+Math.sin(t*6)*14],rp:['squeegee',0,-10,20],lh:[100,250],mouth:'grin',brow:8,browY:-6,ey:0,eye:blinkAt(t,0.5),tilt:-4,blush:.4});
+  const be=eo(p(tv,END+0.7,END+1.1)); show($('dE'),be,(1-be)*80);
+  const lg=eb(p(tv,END+0.9,END+1.25)); show($('elogo'),p(tv,END+0.9,END+1.0),(1-lg)*30);
+  const e3=eb(p(tv,END+1.15,END+1.45)); show($('e3'),p(tv,END+1.15,END+1.25),0,0.7+0.3*e3*(1+0.03*Math.sin(Math.max(0,t-END-1.7)*6)));
+  const e4=eo(p(tv,END+1.35,END+1.65)); show($('e4'),e4,(1-e4)*20);
+};
+render(0);
+</script>
+</body></html>
