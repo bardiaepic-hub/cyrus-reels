@@ -1,0 +1,76 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "This is Gaz. He cleans windows.",
+   "exaggeration": 0.55,
+   "pause": 0.3
+  },
+  {
+   "text": "His website's right there on his van. But the phone's gone quiet.",
+   "exaggeration": 0.6,
+   "pause": 0.35
+  },
+  {
+   "text": "So he types it in himself.",
+   "exaggeration": 0.6,
+   "pause": 0.3
+  },
+  {
+   "text": "This domain is for sale. He forgot to renew it.",
+   "exaggeration": 0.78,
+   "pause": 0.45
+  },
+  {
+   "text": "So people try it, give up, and ring Crystal Clear instead.",
+   "exaggeration": 0.68,
+   "pause": 0.45
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.82,
+   "pause": 0.45
+  },
+  {
+   "text": "Crystal Clear rings him.",
+   "exaggeration": 0.62,
+   "pause": 0.3
+  },
+  {
+   "text": "How much for your website, mate? I'll take it off your hands.",
+   "exaggeration": 0.82,
+   "pause": 0.5
+  },
+  {
+   "text": "That night, Gaz sorts it. Renewed. Auto renew on.",
+   "exaggeration": 0.6,
+   "pause": 0.3
+  },
+  {
+   "text": "And a big book a clean button.",
+   "exaggeration": 0.6,
+   "pause": 0.35
+  },
+  {
+   "text": "Next morning, the bookings won't stop.",
+   "exaggeration": 0.72,
+   "pause": 0.35
+  },
+  {
+   "text": "Crystal Clear rings again. Still selling, mate?",
+   "exaggeration": 0.75,
+   "pause": 0.3
+  },
+  {
+   "text": "Not a chance. I'm using it.",
+   "exaggeration": 0.82,
+   "pause": 0.45
+  },
+  {
+   "text": "Type your own website in. Today.",
+   "exaggeration": 0.65,
+   "pause": 0.2
+  }
+ ]
+}
