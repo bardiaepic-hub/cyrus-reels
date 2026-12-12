@@ -1,0 +1,76 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "This is Tash. She runs a pilates studio.",
+   "exaggeration": 0.55,
+   "pause": 0.3
+  },
+  {
+   "text": "But her classes are half empty. So she checks her own website.",
+   "exaggeration": 0.6,
+   "pause": 0.35
+  },
+  {
+   "text": "Coming soon. It still says coming soon.",
+   "exaggeration": 0.8,
+   "pause": 0.45
+  },
+  {
+   "text": "Her nephew started it. Then went travelling.",
+   "exaggeration": 0.68,
+   "pause": 0.35
+  },
+  {
+   "text": "So people think she's not open yet. And book Core Club instead.",
+   "exaggeration": 0.65,
+   "pause": 0.45
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.82,
+   "pause": 0.45
+  },
+  {
+   "text": "Core Club's owner pops in. With flowers.",
+   "exaggeration": 0.62,
+   "pause": 0.3
+  },
+  {
+   "text": "Good luck with the grand opening, babe. When is it?",
+   "exaggeration": 0.85,
+   "pause": 0.5
+  },
+  {
+   "text": "That night, Tash sorts it. Timetable. Real photos.",
+   "exaggeration": 0.6,
+   "pause": 0.3
+  },
+  {
+   "text": "And a big book a class button.",
+   "exaggeration": 0.6,
+   "pause": 0.35
+  },
+  {
+   "text": "Saturday morning, every mat's taken.",
+   "exaggeration": 0.72,
+   "pause": 0.35
+  },
+  {
+   "text": "Back row? The Core Club owner. Taking notes.",
+   "exaggeration": 0.8,
+   "pause": 0.45
+  },
+  {
+   "text": "Open your own website. Is it finished?",
+   "exaggeration": 0.65,
+   "pause": 0.35
+  },
+  {
+   "text": "Follow Cyrus Digital.",
+   "exaggeration": 0.6,
+   "pause": 0.2
+  }
+ ]
+}
