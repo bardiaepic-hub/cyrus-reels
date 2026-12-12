@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#EFE4D6}
+body{font-family:"Inter",sans-serif;color:#fff;position:relative;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+.disp{font-family:"Inter Display","Inter",sans-serif;font-weight:800;letter-spacing:-.05em}
+svg.ch{position:absolute;overflow:visible}
+.scene{position:absolute;inset:0;overflow:hidden;opacity:0}
+.ly{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 960px}
+
+.lab{position:absolute;padding:10px 26px 14px;border-radius:24px;background:#fff;color:#1b1f22;font-weight:800;font-size:40px;opacity:0;z-index:12;white-space:nowrap;letter-spacing:-.02em;box-shadow:0 14px 34px rgba(0,0,0,.18)}
+.bub{position:absolute;background:#fff;color:#1b1f22;border-radius:40px;font-weight:800;letter-spacing:-.02em;padding:24px 34px;font-size:56px;line-height:1.1;opacity:0;z-index:12;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.bub small{display:block;font-size:26px;color:#6c8f1f;margin-bottom:6px;letter-spacing:.02em}
+.stamp{position:absolute;padding:8px 28px 16px;border:10px solid #E5484D;border-radius:22px;background:#fff;color:#E5484D;font-size:64px;line-height:1;opacity:0;z-index:16;white-space:nowrap}
+
+/* depth-of-field veil used when the phone or a card is in front */
+#veil{position:absolute;inset:0;z-index:14;opacity:0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:radial-gradient(ellipse at 50% 55%,rgba(20,14,8,.18),rgba(20,14,8,.55))}
+
+/* PHONE */
+#ph{left:205px;top:330px;width:670px;height:1270px;z-index:15;opacity:0;transform-origin:335px 635px}
+#phb{position:absolute;inset:0;border-radius:96px;background:#1C2124;border:5px solid #2C3336;box-shadow:0 60px 140px rgba(0,0,0,.55),inset 0 0 0 3px #3a4246}
+#scr{position:absolute;left:20px;top:20px;width:630px;height:1230px;border-radius:78px;overflow:hidden;background:#F4EFE6;color:#1b1f22}
+#notch{position:absolute;left:250px;top:30px;width:170px;height:46px;border-radius:24px;background:#0b0d0e;z-index:9}
+#glare{position:absolute;inset:0;z-index:8;background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.13) 48%,rgba(255,255,255,0) 58%);pointer-events:none}
+#sb{position:absolute;left:58px;top:28px;font-size:28px;font-weight:800;z-index:6;font-variant-numeric:tabular-nums}
+#ubar{position:absolute;left:24px;right:24px;top:92px;height:84px;border-radius:42px;background:#fff;font-size:34px;font-weight:700;display:flex;align-items:center;padding:0 32px;white-space:nowrap;overflow:hidden;z-index:6;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+#ubar i{width:22px;height:22px;border-radius:50%;background:#5E8C78;display:inline-block;margin-right:16px}
+.pg{position:absolute;left:0;right:0;top:196px;bottom:0}
+#csPg{background:#F4EFE6}
+#csTitle{position:absolute;left:0;right:0;top:300px;text-align:center;font-size:104px;line-height:.9;color:#1b1f22}
+#csSub{position:absolute;left:0;right:0;top:520px;text-align:center;font-size:34px;font-weight:700;color:#8a8276}
+#csBarW{position:absolute;left:80px;right:80px;top:600px;height:28px;border-radius:14px;background:#e2dbcf;overflow:hidden}
+#csBar{height:100%;width:12%;background:#F2C230;border-radius:14px}
+#csPct{position:absolute;left:0;right:0;top:650px;text-align:center;font-size:30px;font-weight:800;color:#8a8276}
+#cone{position:absolute;left:225px;top:720px}
+#csFoot{position:absolute;left:0;right:0;bottom:40px;text-align:center;font-size:24px;color:#a59d90;font-weight:700}
+.tape{position:absolute;left:-80px;width:800px;height:96px;background:#F2C230;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.tape div{position:absolute;top:0;height:96px;white-space:nowrap;font-weight:900;font-size:44px;line-height:96px;color:#111;letter-spacing:.02em}
+.tape:before,.tape:after{content:"";position:absolute;left:0;right:0;height:16px;background:repeating-linear-gradient(45deg,#111 0 18px,#F2C230 18px 36px)}
+.tape:before{top:0}.tape:after{bottom:0}
+#nwPg{background:#fff;opacity:0}
+#nwHero{position:absolute;left:0;right:0;top:0;height:330px;overflow:hidden}
+#nwH{position:absolute;left:36px;top:348px;font-size:58px;color:#1b1f22}
+#nwOpen{position:absolute;left:38px;top:418px;font-size:30px;font-weight:800;color:#18794e}
+.tt{position:absolute;left:30px;right:30px;height:74px;border-radius:20px;background:#F3F6F4;display:flex;align-items:center;padding:0 24px;font-size:30px;font-weight:800;opacity:0}
+.tt b{color:#5E8C78;width:150px;font-variant-numeric:tabular-nums}
+.tt span{margin-left:auto;font-size:24px;color:#5E8C78}
+#thumbs{position:absolute;left:30px;right:30px;top:738px;height:120px;display:flex;gap:16px;opacity:0}
+#thumbs i{flex:1;border-radius:20px;display:block}
+#bookB{position:absolute;left:30px;right:30px;top:880px;height:116px;border-radius:60px;background:#2F6B57;color:#fff;font-size:48px;font-weight:800;display:flex;align-items:center;justify-content:center;letter-spacing:-.02em;opacity:0;box-shadow:0 16px 36px rgba(47,107,87,.4)}
+#tap{position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(69,217,209,.45);border:6px solid #1AA6A0;opacity:0;z-index:7}
+#bkN{position:absolute;inset:0;background:rgba(10,14,30,.0);z-index:5;pointer-events:none}
+
+/* postcard */
+#post{left:150px;top:560px;width:780px;height:540px;z-index:16;opacity:0;border-radius:18px;background:#fffaf0;box-shadow:0 40px 90px rgba(0,0,0,.45);overflow:hidden;transform-origin:50% 60%}
+#post svg{position:absolute;left:0;top:0}
+
+/* captions */
+#cap{left:60px;top:220px;width:860px;font-weight:800;font-size:60px;line-height:1.06;letter-spacing:-.035em;color:#fff;z-index:20}
+#cap span{color:#45D9D1}
+#cap span.r{color:#FF6B66}
+#cap em{font-style:normal;background:rgba(11,13,14,.86);padding:4px 20px 8px;border-radius:16px;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.28}
+/* hook */
+#HT{inset:0;z-index:18}
+.hk{left:60px;font-size:138px;line-height:1;color:#0B0D0E;white-space:nowrap}
+#hkC{left:52px;top:545px;padding:26px 40px 34px;background:#F2C230;color:#0B0D0E;font-size:150px;line-height:.9;white-space:nowrap;border-radius:10px;box-shadow:0 26px 60px rgba(60,40,0,.35)}
+#hkC:before,#hkC:after{content:"";position:absolute;left:0;right:0;height:18px;background:repeating-linear-gradient(45deg,#111 0 20px,#F2C230 20px 40px)}
+#hkC:before{top:0;border-radius:10px 10px 0 0}#hkC:after{bottom:0;border-radius:0 0 10px 10px}
+/* re-hook */
+#RH{inset:0;z-index:19;opacity:0;background:rgba(11,13,14,.66)}
+#rh{left:60px;top:700px;width:880px;text-align:center;font-size:140px;line-height:.92;color:#fff}
+/* end */
+#E{inset:0;background:#0B0D0E;clip-path:inset(100% 0 0 0);border-top:14px solid #45D9D1;z-index:30}
+#ep{left:60px;top:230px;width:900px;font-size:108px;line-height:.94;color:#45D9D1}
+#ep2{left:64px;top:470px;width:860px;font-size:96px;line-height:.98;color:#fff}
+#dE{left:370px;top:610px;overflow:hidden}
+#elogo{left:360px;top:1150px;width:360px}
+#e3{left:150px;width:780px;top:1345px;height:110px;border-radius:99px;background:#45D9D1;color:#07090A;font-weight:800;font-size:44px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center}
+#e4{left:60px;width:900px;text-align:center;top:1478px;font-weight:800;font-size:42px;color:#fff;letter-spacing:-.02em}
+#grain{position:absolute;inset:0;z-index:25;pointer-events:none;opacity:.05;background-image:repeating-radial-gradient(circle at 17% 23%,#000 0 1px,transparent 1px 3px)}
+#vig{position:absolute;inset:0;z-index:13;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(30,20,10,.28))}
+</style></head><body>
+
+<!-- ===== STUDIO (day, night, Saturday, close-up) ===== -->
+<div class="scene" id="S">
+  <div class="ly" id="sWall"><svg id="wallSvg" width="1500" height="1300" viewBox="0 0 1500 1300" style="position:absolute;left:-210px;top:0"></svg></div>
+  <div class="ly" id="sFloor"><svg id="floorSvg" width="1700" height="900" viewBox="0 0 1700 900" style="position:absolute;left:-310px;top:1080px"></svg></div>
+  <div class="ly" id="sMid">
+    <svg id="matSvg" width="1080" height="900" viewBox="0 0 1080 900" style="position:absolute;left:0;top:1080px"></svg>
+    <svg class="ch" id="mb1" viewBox="0 0 400 1040" width="210" height="546"></svg>
+    <svg class="ch" id="mb2" viewBox="0 0 400 1040" width="210" height="546"></svg>
+    <svg class="ch" id="mb3" viewBox="0 0 400 1040" width="210" height="546"></svg>
+    <svg class="ch" id="mf1" viewBox="0 0 400 1040" width="290" height="754"></svg>
+    <svg class="ch" id="mf2" viewBox="0 0 400 1040" width="290" height="754"></svg>
+    <svg class="ch" id="mf3" viewBox="0 0 400 1040" width="290" height="754"></svg>
+    <svg class="ch" id="tash" viewBox="0 0 400 1040" width="540" height="1404"></svg>
+  </div>
+  <div class="ly" id="sFg"><svg id="fgSvg" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0;filter:blur(9px)"></svg></div>
+  <div id="sNight" class="abs" style="inset:0;background:linear-gradient(180deg,rgba(12,18,46,.78),rgba(18,20,40,.62));opacity:0"></div>
+  <div id="sLamp" class="abs" style="left:-200px;top:500px;width:1100px;height:1300px;background:radial-gradient(ellipse at 45% 50%,rgba(255,206,130,.42),transparent 62%);opacity:0;mix-blend-mode:screen"></div>
+  <div class="lab" id="nmT" style="left:90px;top:1380px;background:#5E8C78;color:#fff">Tash</div>
+  <div class="lab" id="clsL" style="left:560px;top:1080px;color:#E5484D">Today's class: 2</div>
+  <div class="lab" id="satL" style="left:90px;top:1420px;background:#18794e;color:#fff">Saturday, 9am. Full.</div>
+  <svg id="dust" width="1080" height="1920" style="position:absolute;left:0;top:0;mix-blend-mode:screen"></svg>
+</div>
+
+<!-- ===== STREET ===== -->
+<div class="scene" id="T">
+  <div class="abs" style="inset:0;background:linear-gradient(180deg,#F6B98E,#FBE3CC 55%,#FFF1E2)"></div>
+  <div class="ly" id="tFar"><svg id="farSvg" width="2400" height="900" viewBox="0 0 2400 900" style="position:absolute;left:-200px;top:280px"></svg></div>
+  <div class="ly" id="tShops">
+    <svg id="shopSvg" width="2100" height="1640" viewBox="0 0 2100 1640" style="position:absolute;left:-60px;top:280px"></svg>
+    <svg class="ch" id="w1" viewBox="0 0 400 1040" width="300" height="780"></svg>
+    <svg class="ch" id="w2" viewBox="0 0 400 1040" width="300" height="780"></svg>
+    <svg class="ch" id="w3" viewBox="0 0 400 1040" width="300" height="780"></svg>
+    <div class="bub" id="thk" style="font-size:46px;padding:18px 28px;border-radius:34px;white-space:nowrap">"Not open yet."</div>
+    <div class="lab" id="ccL" style="background:#1E2326;color:#B8F04A">Core Club</div>
+  </div>
+  <div class="ly" id="tFg"><svg id="tfgSvg" width="2600" height="1920" viewBox="0 0 2600 1920" style="position:absolute;left:0;top:0;filter:blur(10px)"></svg></div>
+</div>
+
+<!-- ===== STUDIO DOOR ===== -->
+<div class="scene" id="D">
+  <div class="ly" id="dBack"><svg id="doorSvg" width="1400" height="1920" viewBox="0 0 1400 1920" style="position:absolute;left:-160px;top:0"></svg></div>
+  <div class="ly" id="dMid">
+    <svg class="ch" id="balloon" viewBox="0 0 300 700" width="300" height="700" style="left:640px;top:330px"></svg>
+    <svg class="ch" id="bexD" viewBox="0 0 400 1040" width="520" height="1352"></svg>
+    <svg class="ch" id="tashD" viewBox="0 0 400 1040" width="540" height="1404"></svg>
+    <div class="bub" id="b1" style="left:80px;top:250px;width:860px"><small>BEX, CORE CLUB</small>"Good luck with the grand opening, babe!"</div>
+    <div class="bub" id="b2" style="left:70px;top:480px">"When is it?"</div>
+    <div class="stamp disp" id="st1" style="left:70px;top:1360px">Open 3 years.</div>
+  </div>
+</div>
+
+<div id="vig"></div>
+<div id="veil"></div>
+
+<!-- PHONE -->
+<div class="abs" id="ph"><div id="phb"></div>
+  <div id="scr">
+    <div id="sb">10:41</div>
+    <div id="ubar"><i></i><span id="url">tashpilates.co.uk</span></div>
+    <div class="pg" id="csPg">
+      <div class="tape" id="tp1" style="top:70px;transform:rotate(-7deg)"><div id="tp1t"></div></div>
+      <div class="disp" id="csTitle">COMING<br>SOON!</div>
+      <div id="csSub">Launching spring 2022</div>
+      <div id="csBarW"><div id="csBar"></div></div>
+      <div id="csPct">Loading our new site... 12%</div>
+      <svg id="cone" width="180" height="200" viewBox="0 0 180 200"><path d="M90 10 L150 170 L30 170Z" fill="#F07A2E"/><path d="M68 70 L112 70 L124 104 L56 104Z" fill="#fff"/><path d="M48 124 L132 124 L142 150 L38 150Z" fill="#fff"/><rect x="10" y="166" width="160" height="22" rx="8" fill="#d2621f"/></svg>
+      <div class="tape" id="tp2" style="top:900px;transform:rotate(5deg)"><div id="tp2t"></div></div>
+      <div id="csFoot">© 2022 Tash Pilates</div>
+    </div>
+    <div class="pg" id="nwPg">
+      <div id="nwHero"><svg width="630" height="330" viewBox="0 0 630 330">
+        <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E6D2"/><stop offset="1" stop-color="#E9D3B8"/></linearGradient></defs>
+        <rect width="630" height="330" fill="url(#hg)"/><path d="M60 40 h140 v160 h-140z M250 40 h140 v160 h-140z M440 40 h140 v160 h-140z" fill="#CFE7F0"/>
+        <path d="M0 230 L630 230 L630 330 L0 330Z" fill="#C8955F"/>
+        <path d="M80 250 L200 250 L220 300 L60 300Z M260 250 L380 250 L400 300 L240 300Z M440 250 L560 250 L580 300 L420 300Z" fill="#9C8BC4"/>
+        <path d="M60 40 L0 230 L120 230 L200 40Z M250 40 L200 230 L320 230 L390 40Z" fill="#fff" opacity=".22"/>
+        <rect x="18" y="18" width="120" height="40" rx="20" fill="rgba(255,255,255,.9)"/><text x="78" y="45" text-anchor="middle" font-family="Inter" font-weight="800" font-size="20" fill="#2F6B57">Real photo</text></svg></div>
+      <div class="disp" id="nwH">Tash Pilates</div>
+      <div id="nwOpen">● Open today, 7am to 8pm</div>
+      <div class="tt" id="tt0" style="top:478px"><b>Mon 7:00</b>Mat class<span>3 spaces</span></div>
+      <div class="tt" id="tt1" style="top:562px"><b>Tue 18:00</b>Reformer<span>5 spaces</span></div>
+      <div class="tt" id="tt2" style="top:646px"><b>Sat 9:00</b>Mat class<span>2 spaces</span></div>
+      <div id="thumbs"><i style="background:linear-gradient(135deg,#9C8BC4,#E9D3B8)"></i><i style="background:linear-gradient(135deg,#5E8C78,#CFE7F0)"></i><i style="background:linear-gradient(135deg,#C8955F,#F6E6D2)"></i></div>
+      <div id="bookB">Book a class</div>
+      <div id="tap"></div>
+    </div>
+    <div id="bkN"></div>
+  </div>
+  <div id="notch"></div><div id="glare"></div>
+</div>
+
+<div class="abs" id="post"><svg id="postSvg" width="780" height="540" viewBox="0 0 780 540"></svg></div>
+
+<div class="abs" id="HT">
+  <div class="abs hk disp" id="hk1" style="top:200px">Open 3 years.</div>
+  <div class="abs hk disp" id="hk2" style="top:345px">Website says</div>
+  <div class="abs disp" id="hkC">COMING<br>SOON.</div>
+</div>
+<div class="abs" id="RH"><div class="abs disp" id="rh">And then it got worse.</div></div>
+<div class="abs" id="cap"></div>
+
+<div class="abs" id="E">
+  <div class="abs disp" id="ep">Know a pilates teacher?</div>
+  <div class="abs disp" id="ep2">Send them this.</div>
+  <svg class="ch" id="dE" viewBox="0 0 400 560" width="380" height="532"></svg>
+  <img class="abs" id="elogo" src="../../brand/logo-light.svg">
+  <div class="abs" id="e3">Follow for more stories</div>
+  <div class="abs" id="e4">@cyrusdigital</div>
+</div>
+<div id="grain"></div>
+
+<script src="people.js"></script>
+<script>
+// Voice timings in reel seconds (voice delayed 0.2s in the mix), from silencedetect (noise=-35dB:d=0.2) on src/2026-12-12/vo_tight.wav
+// (tts/out/2026-12-12.wav, Chatterbox lewis, -1dB, pauses over 0.6s trimmed to 0.45s, others capped at 0.3s, 47.3s raw to 41.0s).
+// SG = start of every spoken phrase (27), LT = line starts (14 lines, tts/requests/2026-12-12.json), VEND = end of the last word.
+const SG=[0.4,1.843,4.142,5.832,7.793,10.780,12.439,13.878,15.770,17.666,19.357,20.972,22.231,24.042,25.084,25.837,27.034,27.939,29.357,30.382,31.747,32.877,34.286,35.160,36.307,37.419,39.805];
+let LT=[0,2,4,5,7,9,10,12,14,18,20,22,25,26].map(i=>SG[i]);
+let VEND=40.92;
+const L=(i,f)=>LT[i]+(f||0)*(((i+1<LT.length)?LT[i+1]:VEND)-LT[i]);
+let END=LT[13]-0.15;
+
+/* ---------- full-figure member: person() torso clipped at the hips, plus leggings ---------- */
+function member(who,o){
+  const P=PEOPLE[who]; const st=o.step||0, wide=o.wide||0, legC=o.legC||'#2b2f36';
+  const hipY=690;
+  const fA=[150-wide*40+st*46,1000-Math.max(0,-st)*20], fB=[250+wide*40-st*46,1000-Math.max(0,st)*20];
+  let s=`<defs><clipPath id="cp_${o.cid||who}"><rect x="-200" y="-200" width="800" height="${hipY+200+20}"/></clipPath></defs>`;
+  s+=`<g transform="translate(0 ${o.dy||0})">`;
+  s+=`<path d="M150 ${hipY-10} L${fA[0]} ${fA[1]}" stroke="${legC}" stroke-width="66" stroke-linecap="round"/>`;
+  s+=`<path d="M250 ${hipY-10} L${fB[0]} ${fB[1]}" stroke="${legC}" stroke-width="66" stroke-linecap="round"/>`;
+  s+=`<ellipse cx="${fA[0]-8}" cy="${fA[1]+22}" rx="44" ry="20" fill="#f1f1f1"/><ellipse cx="${fB[0]+8}" cy="${fB[1]+22}" rx="44" ry="20" fill="#f1f1f1"/>`;
+  s+=`<path d="M108 ${hipY-40} Q200 ${hipY+10} 292 ${hipY-40} L300 ${hipY+20} Q200 ${hipY+50} 100 ${hipY+20}Z" fill="${legC}"/>`;
+  s+=`</g>`;
+  const po=Object.assign({},o); delete po.step; delete po.wide; delete po.legC; delete po.cid;
+  s+=`<g clip-path="url(#cp_${o.cid||who})">${person(who,po)}</g>`;
+  return s;
+}
+function drawM(id,who,o){const el=$(id);o=Object.assign({cid:id},o);const s=who+JSON.stringify(o);if(el._s!==s){el.innerHTML=member(who,o);el._s=s;}}
+function place(id,x,y,sc){const el=$(id);el.style.left=x+'px';el.style.top=y+'px';el.style.transform=sc?`scale(${sc})`:'';el.style.transformOrigin='50% 100%';}
+
+/* ---------- static art ---------- */
+function wallArt(night){
+  let s=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${night?'#1b2550':'#BFE3F1'}"/><stop offset="1" stop-color="${night?'#2c3466':'#F7F1E4'}"/></linearGradient>
+  <linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8e6" stop-opacity=".55"/><stop offset="1" stop-color="#fff8e6" stop-opacity="0"/></linearGradient>
+  <linearGradient id="wallg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EADCC9"/><stop offset=".5" stop-color="#F3E8DA"/><stop offset="1" stop-color="#E6D6C1"/></linearGradient></defs>`;
+  s+=`<rect width="1500" height="1300" fill="url(#wallg)"/>`;
+  s+=`<rect x="0" y="1010" width="1500" height="40" fill="#d9c7ae"/>`;
+  [140,600,1060].forEach(x=>{
+    s+=`<path d="M${x} 1000 L${x} 420 Q${x} 260 ${x+150} 260 Q${x+300} 260 ${x+300} 420 L${x+300} 1000Z" fill="#fff"/>`;
+    s+=`<path d="M${x+18} 982 L${x+18} 424 Q${x+18} 280 ${x+150} 280 Q${x+282} 280 ${x+282} 424 L${x+282} 982Z" fill="url(#sky)"/>`;
+    if(!night)s+=`<circle cx="${x+90}" cy="760" r="60" fill="#9cc89a" opacity=".6"/><circle cx="${x+210}" cy="800" r="80" fill="#8bbd8c" opacity=".55"/>`;
+    else s+=`<circle cx="${x+200}" cy="400" r="4" fill="#fff"/><circle cx="${x+90}" cy="480" r="3" fill="#fff"/>`;
+    s+=`<path d="M${x+150} 280 L${x+150} 982 M${x+18} 620 L${x+282} 620" stroke="#fff" stroke-width="14"/>`;
+  });
+  if(night)s+=`<circle cx="1190" cy="420" r="46" fill="#F3EBD0"/>`;
+  // shelf with rolled mats and a plant
+  s+=`<rect x="470" y="1110" width="0" height="0"/>`;
+  s+=`<g transform="translate(470 860)"><rect x="0" y="0" width="100" height="10" fill="#b48a5e"/></g>`;
+  // round sign between windows
+  s+=`<g transform="translate(525 560)"><circle r="58" fill="#5E8C78"/><text y="-6" text-anchor="middle" font-family="Inter" font-weight="800" font-size="24" fill="#fff">TASH</text><text y="22" text-anchor="middle" font-family="Inter" font-weight="700" font-size="16" fill="#cfe8dd" letter-spacing="2">PILATES</text></g>`;
+  s+=`<g transform="translate(985 560)"><rect x="-40" y="-60" width="80" height="120" rx="8" fill="#fff" opacity=".9"/><path d="M-26 -30 h52 M-26 -6 h40 M-26 18 h52" stroke="#c9b9a2" stroke-width="7"/></g>`;
+  return s;
+}
+function shafts(k){let s='';[140,600,1060].forEach((x,i)=>{s+=`<path d="M${x+30} 300 L${x+290} 300 L${x+600} 1300 L${x+120} 1300Z" fill="url(#shaft)" opacity="${k*(0.75+0.25*Math.sin(i*2.1))}"/>`;});return s;}
+function floorArt(){
+  let s=`<defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C08A57"/><stop offset="1" stop-color="#A8743F"/></linearGradient></defs><rect width="1700" height="900" fill="url(#fl)"/>`;
+  for(let i=-10;i<=20;i++){const xb=850+(i-5)*170, xt=850+(i-5)*60;s+=`<path d="M${xt} 0 L${xb} 900" stroke="#9a6a3a" stroke-width="3" opacity=".5"/>`;}
+  s+=`<rect width="1700" height="60" fill="#000" opacity=".08"/>`;
+  return s;
+}
+function matsArt(){ // trapezoid mats in perspective, frame coords minus 1080
+  const M=[[360,160,190,250,62],[700,160,190,250,62],[1010,160,190,250,62],[160,360,280,380,110],[470,360,280,380,110],[790,360,280,380,110]];
+  const C=['#9C8BC4','#7FB3A3','#E3A6B4','#7FB3A3','#9C8BC4','#E3A6B4'];
+  let s='';M.forEach(([cx,y,wt,wb,h],i)=>{s+=`<path d="M${cx-wt/2} ${y} L${cx+wt/2} ${y} L${cx+wb/2} ${y+h} L${cx-wb/2} ${y+h}Z" fill="${C[i]}"/><path d="M${cx-wb/2} ${y+h} L${cx+wb/2} ${y+h} L${cx+wb/2} ${y+h+10} L${cx-wb/2} ${y+h+10}Z" fill="#000" opacity=".18"/>`;});
+  return s;
+}
+function fgArt(){ // blurred foreground: a big plant at bottom left, a reformer frame at right
+  let s='';
+  [[-60,1700,-30],[30,1620,-12],[110,1680,10],[-20,1560,-40],[160,1760,24]].forEach(([x,y,r])=>{s+=`<ellipse cx="${x+80}" cy="${y}" rx="70" ry="210" fill="#3f6e4d" transform="rotate(${r} ${x+80} ${y+200})"/>`;});
+  s+=`<rect x="-20" y="1820" width="300" height="120" rx="30" fill="#c76f45"/>`;
+  s+=`<rect x="920" y="1660" width="260" height="40" rx="20" fill="#2b2f36"/><rect x="940" y="1700" width="30" height="240" fill="#2b2f36"/>`;
+  return s;
+}
+function doorArt(){
+  let s=`<rect width="1400" height="1920" fill="#EDE1D1"/><rect x="0" y="1300" width="1400" height="620" fill="#B98250"/>`;
+  for(let i=0;i<14;i++)s+=`<path d="M${i*110} 1300 L${i*150-200} 1920" stroke="#9a6a3a" stroke-width="3" opacity=".45"/>`;
+  // glass door on the right, open, daylight spilling in
+  s+=`<rect x="760" y="300" width="520" height="1010" fill="#fff"/><rect x="785" y="325" width="470" height="985" fill="#FFF4DF"/>`;
+  s+=`<path d="M785 1310 L1255 1310 L1500 1920 L520 1920Z" fill="#FFF4DF" opacity=".35"/>`;
+  s+=`<path d="M785 325 L1000 380 L1000 1260 L785 1310Z" fill="#cfe6ee" opacity=".85"/><text x="890" y="760" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" fill="#5E8C78" transform="skewY(14) translate(0 -215)">TASH</text>`;
+  s+=`<rect x="20" y="520" width="240" height="380" rx="10" fill="#fff" opacity=".7"/><path d="M50 580 h180 M50 640 h140 M50 700 h180 M50 760 h120" stroke="#cdbda5" stroke-width="12"/>`;
+  s+=`<g transform="translate(560 560)"><circle r="58" fill="#5E8C78"/><text y="-6" text-anchor="middle" font-family="Inter" font-weight="800" font-size="24" fill="#fff">TASH</text><text y="22" text-anchor="middle" font-family="Inter" font-weight="700" font-size="16" fill="#cfe8dd" letter-spacing="2">PILATES</text></g>`;
+  return s;
+}
+function balloonArt(t){const sw=Math.sin(t*1.8)*6;return `<g transform="rotate(${sw} 150 660)"><path d="M150 330 Q170 480 150 660" stroke="#888" stroke-width="3" fill="none"/><ellipse cx="150" cy="190" rx="120" ry="140" fill="#9BD03A"/><ellipse cx="110" cy="140" rx="26" ry="44" fill="#fff" opacity=".35"/><path d="M140 328 L160 328 L150 344Z" fill="#7fb02a"/><text x="150" y="182" text-anchor="middle" font-family="Inter" font-weight="800" font-size="40" fill="#1b1f22">GOOD</text><text x="150" y="226" text-anchor="middle" font-family="Inter" font-weight="800" font-size="40" fill="#1b1f22">LUCK!</text></g>`;}
+function farArt(){let s='';for(let i=0;i<16;i++){const x=i*150,h=180+((i*73)%120);s+=`<rect x="${x}" y="${300-h}" width="140" height="${h+600}" fill="#E8B794" opacity=".7"/><rect x="${x+30}" y="${300-h-40}" width="20" height="40" fill="#d9a27e" opacity=".7"/>`;}return s;}
+function shopArt(t){
+  let s=`<defs><filter id="glow" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
+  <linearGradient id="ccw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7B0"/><stop offset="1" stop-color="#F7C987"/></linearGradient></defs>`;
+  // pavement
+  s+=`<rect x="0" y="1060" width="2100" height="600" fill="#B8B0A4"/><rect x="0" y="1060" width="2100" height="14" fill="#a39b8f"/>`;
+  for(let i=0;i<14;i++)s+=`<path d="M${i*170} 1074 L${i*170-60} 1640" stroke="#a39b8f" stroke-width="4"/>`;
+  // Tash's studio (left)
+  s+=`<rect x="40" y="120" width="880" height="940" fill="#8FB5A3"/><rect x="40" y="120" width="880" height="30" fill="#7aa08e"/>`;
+  s+=`<rect x="110" y="210" width="740" height="130" rx="10" fill="#F4EFE6"/><text x="480" y="300" text-anchor="middle" font-family="Inter" font-weight="800" font-size="76" fill="#2F6B57" letter-spacing="-3">TASH PILATES</text>`;
+  s+=`<rect x="100" y="420" width="470" height="560" fill="#E9F3F3"/><path d="M100 420 L570 420 L570 600 L100 600Z" fill="#dfe8e6"/>`;
+  for(let i=0;i<8;i++)s+=`<rect x="100" y="${420+i*22}" width="470" height="10" fill="#c9d6d2"/>`;
+  s+=`<path d="M160 900 L280 900 L300 940 L140 940Z M330 900 L450 900 L470 940 L310 940Z" fill="#9C8BC4" opacity=".8"/>`;
+  s+=`<rect x="640" y="440" width="220" height="620" fill="#2F6B57"/><circle cx="830" cy="760" r="10" fill="#e9d9a8"/>`;
+  // Core Club (right)
+  s+=`<rect x="980" y="60" width="1080" height="1000" fill="#1E2326"/>`;
+  const gl=0.75+0.25*Math.sin(t*9)*Math.sin(t*2.3);
+  s+=`<text x="1520" y="250" text-anchor="middle" font-family="Inter" font-weight="900" font-size="130" fill="#B8F04A" filter="url(#glow)" opacity="${gl}" letter-spacing="-4">CORE CLUB</text>`;
+  s+=`<text x="1520" y="250" text-anchor="middle" font-family="Inter" font-weight="900" font-size="130" fill="#E9FFC2" letter-spacing="-4">CORE CLUB</text>`;
+  s+=`<rect x="1040" y="360" width="620" height="620" fill="url(#ccw)"/>`;
+  for(let i=0;i<5;i++){const x=1100+i*115, y=640+((i%2)*30), bb=Math.sin(t*5+i)*10;s+=`<circle cx="${x}" cy="${y+bb}" r="34" fill="#3a2c22" opacity=".55"/><rect x="${x-40}" y="${y+40+bb}" width="80" height="200" rx="36" fill="#3a2c22" opacity=".5"/>`;}
+  s+=`<rect x="1720" y="380" width="260" height="680" fill="#B8F04A"/><rect x="1740" y="400" width="220" height="660" fill="#FFE7B0" opacity=".9"/>`;
+  // A-board
+  s+=`<g transform="translate(1610 900)"><path d="M0 160 L40 0 L200 0 L240 160Z" fill="#1E2326"/><text x="120" y="70" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" fill="#B8F04A">CLASSES</text><text x="120" y="110" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" fill="#fff">ON NOW</text></g>`;
+  // warm glow spill on pavement
+  s+=`<ellipse cx="1520" cy="1140" rx="560" ry="80" fill="#FFE7B0" opacity=".35"/>`;
+  return s;
+}
+function tfgArt(){return `<rect x="1180" y="0" width="60" height="1920" fill="#2b2f36"/><rect x="1150" y="1500" width="120" height="420" rx="20" fill="#2b2f36"/><rect x="2140" y="1300" width="200" height="620" rx="30" fill="#4a5056"/>`;}
+function postArt(){
+  let s=`<rect width="780" height="540" fill="#fffaf0"/><rect x="24" y="24" width="460" height="492" rx="8" fill="#7FD0E6"/><rect x="24" y="330" width="460" height="186" fill="#2FA3C6"/><path d="M24 420 Q140 390 254 420 T484 420 L484 516 L24 516Z" fill="#F4DDA6"/>`;
+  s+=`<circle cx="390" cy="110" r="52" fill="#FFD25A"/><path d="M90 420 Q100 260 120 200" stroke="#7a5230" stroke-width="16" fill="none"/>`;
+  [[-60,-10],[-20,-40],[30,-30],[60,10],[-40,30]].forEach(([dx,dy])=>{s+=`<ellipse cx="${120+dx}" cy="${200+dy}" rx="60" ry="18" fill="#3E8E5A" transform="rotate(${dx/2} 120 200)"/>`;});
+  s+=`<g transform="translate(220 230) scale(.62)">${person('ollie',{mouth:'grin',brow:8,browY:-6,ex:6,ey:-2,rh:[330,120],lh:[150,470],blush:.5})}</g>`;
+  s+=`<path d="M520 60 L520 480" stroke="#e3dccb" stroke-width="3"/>`;
+  s+=`<text x="540" y="140" font-family="Georgia" font-style="italic" font-size="40" fill="#2d3a5a">Back soon!</text>`;
+  s+=`<text x="540" y="200" font-family="Georgia" font-style="italic" font-size="34" fill="#2d3a5a">Site nearly</text><text x="540" y="244" font-family="Georgia" font-style="italic" font-size="34" fill="#2d3a5a">done x</text>`;
+  s+=`<text x="560" y="320" font-family="Georgia" font-style="italic" font-size="40" fill="#2d3a5a">Ollie</text>`;
+  s+=`<rect x="650" y="40" width="96" height="116" fill="#E5484D" opacity=".85"/><rect x="660" y="50" width="76" height="96" fill="#fff" opacity=".35"/>`;
+  s+=`<path d="M540 400 h200 M540 440 h200" stroke="#cfc7b4" stroke-width="3"/>`;
+  return s;
+}
+
+/* ---------- helpers ---------- */
+function setL(id,k,dy){show($(id),win(...k),0,0.6+0.4*eb(p(...dy)));}
+function camLayers(ids,ds,x,y,z){ids.forEach((id,i)=>{const d=ds[i];$(id).style.transform=`translate(${-x*d}px,${-y*d}px) scale(${1+(z-1)*d})`;});}
+function dustArt(t,k){let s='';for(let i=0;i<26;i++){const x=(i*137+t*14*(1+(i%3)))%1080, y=(i*263+Math.sin(t*0.7+i)*40)%1300+300, r=2+(i%3);s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff6dc" opacity="${k*(0.35+0.4*Math.sin(t*1.3+i)**2)}"/>`;}return s;}
+
+/* static content */
+$('floorSvg').innerHTML=floorArt(); $('matSvg').innerHTML=matsArt(); $('fgSvg').innerHTML=fgArt();
+$('farSvg').innerHTML=farArt(); $('tfgSvg').innerHTML=tfgArt(); $('doorSvg').innerHTML=doorArt(); $('postSvg').innerHTML=postArt();
+const TAPE='COMING SOON &nbsp;•&nbsp; COMING SOON &nbsp;•&nbsp; COMING SOON &nbsp;•&nbsp; COMING SOON &nbsp;•&nbsp; COMING SOON &nbsp;•&nbsp; ';
+$('tp1t').innerHTML=TAPE+TAPE; $('tp2t').innerHTML='UNDER CONSTRUCTION &nbsp;•&nbsp; UNDER CONSTRUCTION &nbsp;•&nbsp; UNDER CONSTRUCTION &nbsp;•&nbsp; UNDER CONSTRUCTION &nbsp;•&nbsp; ';
+let wallNight=null;
+
+let CAP=[];
+function buildCap(){CAP=[
+[SG[1]-0.05,'She runs a <span>pilates studio.</span>'],
+[SG[2]-0.05,'But her classes are <span class="r">half empty.</span>'],[SG[3]-0.05,'So she checks her own <span>website.</span>'],
+[SG[4]-0.05,'<span class="r">Coming soon.</span>'],[8.58,'It <span class="r">still</span> says coming soon.'],
+[SG[5]-0.05,'Her nephew started it.'],[SG[6]-0.05,'Then went <span>travelling.</span>'],
+[SG[7]-0.05,"So people think she's <span class=\"r\">not open yet.</span>"],[SG[8]-0.05,'And book <span class="r">Core Club</span> instead.'],
+[SG[9]-0.05,''],
+[SG[10]-0.05,"Core Club's owner <span>pops in.</span>"],[SG[11]-0.05,'With <span>flowers.</span>'],
+[SG[12]-0.05,''],
+[SG[14]-0.05,'That night, Tash <span>sorts it.</span>'],[SG[16]-0.05,'Timetable. <span>Real photos.</span>'],
+[SG[18]-0.05,'And a big <span>book a class</span> button.'],
+[SG[20]-0.05,"Saturday morning, every mat's <span>taken.</span>"],
+[SG[22]-0.05,'Back row?'],[SG[23]-0.05,'The <span class="r">Core Club</span> owner.'],[SG[24]-0.05,'Taking <span>notes.</span>'],
+[SG[25]-0.05,'Open your own <span>website.</span>'],[38.68,'Is it <span>finished?</span>']];}
+buildCap();
+
+function scene(tv){
+  if(tv<L(4))return 'S';
+  if(tv<L(6))return 'T';
+  if(tv<L(8))return 'D';
+  return 'S';
+}
+
+window.render=function(t){
+  const tv=t, br=Math.sin(t*2.2)*4;
+  const sc=scene(tv);
+  ['S','T','D'].forEach(k=>$(k).style.opacity=k===sc?1:0);
+  const hOut=SG[1]-0.05;
+  const night=tv>=L(8)&&tv<L(10), sat=tv>=L(10)&&tv<L(12), close=tv>=L(12);
+  let veil=0;
+
+  /* ===== STUDIO ===== */
+  if(sc==='S'){
+    if(wallNight!==night){$('wallSvg').innerHTML=wallArt(night)+'<g id="shG"></g>';wallNight=night;}
+    $('shG').innerHTML=night?'':shafts(sat?1:0.8);
+    $('dust').innerHTML=night?'':dustArt(t,sat?1:0.8);
+    $('sNight').style.opacity=night?1:0; $('sLamp').style.opacity=night?0.95:0;
+    // members
+    const full=sat||close;
+    const ids=['mb1','mb2','mb3','mf1','mf2','mf3'];
+    const B=[[360-105,1080+160+62-536],[700-105,1080+160+62-536],[1010-105,1080+160+62-536],[160-145,1080+360+110-740],[470-145,1080+360+110-740],[790-145,1080+360+110-740]];
+    ids.forEach((id,i)=>place(id,B[i][0],B[i][1]));
+    const stretch=Math.sin(t*2.4);
+    const poseUp=(k,i)=>({lh:[90-10*k,150+20*k],rh:[310+10*k,150+20*k],tilt:k*4,dy:br*(i%2?1:-1),mouth:'smile',eye:blinkAt(t,i*0.6),ex:0,ey:-4,blush:.3});
+    const who=sat?['m1','m4','bex','m2','m3','m5']:(close?['m1','m4',null,null,'m3','m5']:['m2',null,null,null,null,'m3']);
+    ids.forEach((id,i)=>{const w=who[i];$(id).style.opacity=w?1:0;if(!w)return;
+      let o=poseUp(stretch*(i%2?1:-1),i); o.wide=1;
+      if(w==='bex'){const wr=tv>=SG[24];o=Object.assign(o,{lh:[150,470],rh:[260+(wr?Math.sin(t*14)*10:0),430],lp:['notepad',30,-40,-8],rp:['pen',0,-30,20],mouth:tv>=SG[23]?'side':'flat',brow:-6,browY:4,ex:-10,ey:18,tilt:-4,blush:.6});}
+      drawM(id,w,o);});
+    $('clsL').style.opacity=0; $('satL').style.opacity=0; $('nmT').style.opacity=0;
+    // Tash
+    let to={dy:br,mouth:'smile',brow:2,ex:0,ey:-4,eye:blinkAt(t,0.4),lh:[150,470],rh:[250,470],blush:.3,legC:'#3c4a44'};
+    const tx=20, ty=600+130*(1-eo(p(tv,hOut-0.1,hOut+0.35))), tsc=1;
+    if(tv<hOut)Object.assign(to,{rp:['phone',0,-20,8],rh:[290,400],mouth:'bigo',brow:-14,browY:6,ex:-16,ey:22,tilt:-6+Math.sin(t*5)*2,blush:.7});
+    else if(tv<L(1))Object.assign(to,{lh:[70,150+Math.sin(t*3)*10],rh:[330,150+Math.sin(t*3)*10],mouth:'grin',brow:8,browY:-6,ex:20,ey:-6,tilt:4});
+    else if(tv<L(2))Object.assign(to,{mouth:tv>=SG[3]-0.05?'flat':'frown',brow:-6,browY:4,ex:24,ey:10,tilt:-4,rp:tv>=SG[3]-0.05?['phone',0,-20,8]:null,rh:tv>=SG[3]-0.05?[290,400]:[250,470]});
+    else if(tv<L(4))Object.assign(to,{rp:['phone',0,-20,8],rh:[290,400],mouth:'bigo',brow:-14,browY:6,ex:-16,ey:22,blush:.8});
+    if(night)Object.assign(to,{rp:['phoneglow',0,0,0],rh:[220,440],lh:[180,450],mouth:tv>=L(9)?'grin':'flat',brow:tv>=L(9)?-6:-2,ex:-16,ey:18});
+    if(sat){const look=tv>=SG[23];Object.assign(to,{lh:[70,150+stretch*12],rh:[330,150+stretch*12],mouth:look?'o':'grin',brow:look?-10:8,browY:look?4:-6,ex:look?26:10,ey:look?-8:-6,tilt:look?6:3,blush:.4});}
+    if(close){const talk=Math.sin(t*11)>-0.2;Object.assign(to,{rp:['phone',0,-20,-6],rh:[300,330],lh:[120,470],mouth:talk?'talk':'smile',brow:6,browY:-4,ex:0,ey:-2,tilt:-2});}
+    drawM('tash','tash',to);
+    // camera per beat
+    let cx=0,cy=0,cz=1;
+    if(tv<L(1)){const k=eio(p(tv,0,L(1)));cx=-40+60*k;cy=0;cz=1.10-0.06*k;}
+    else if(tv<L(2)){const k=eio(p(tv,L(1),L(2)));cx=20+160*k;cy=40*k;cz=1.04+0.04*k;}
+    else if(tv<L(4)){cx=180;cy=40;cz=1.08+0.02*p(tv,L(2),L(4));}
+    else if(night){const k=p(tv,L(8),L(10));cx=-20;cy=60;cz=1.08+0.05*k;}
+    else if(sat){const k=eio(p(tv,L(11)-0.3,L(11)+0.5)), z0=1.04+0.04*p(tv,L(10),L(11));const z=z0+(1.6-z0)*k;cz=z;cx=lerp(60,540+z*(1010-540)-540,k);cy=lerp(30,960+z*(780-960)-820,k);}
+    else if(close){const k=eio(p(tv,L(12),L(12)+0.8));const z=1+0.35*k+0.03*p(tv,L(12),END);cz=z;cx=lerp(0,540+z*(290-540)-540,k);cy=lerp(0,960+z*(910-960)-1000,k);}
+    camLayers(['sWall','sFloor','sMid','sFg'],[0.55,0.8,1,1.5],cx,cy,cz);
+    place('tash',tx,ty,tsc);
+    // labels
+    show($('nmT'),win(tv,hOut,L(1),0.12),0,0.6+0.4*eb(p(tv,hOut,hOut+0.3)));
+    show($('clsL'),win(tv,L(1)+0.15,L(1,0.95),0.12),0,0.6+0.4*eb(p(tv,L(1)+0.15,L(1)+0.45)));
+    show($('satL'),win(tv,L(10)+0.2,L(11),0.12),0,0.6+0.4*eb(p(tv,L(10)+0.2,L(10)+0.5)));
+    $('mf1').style.zIndex=3;
+    if(tv>=L(2)-0.15&&tv<L(4))veil=eo(p(tv,L(2)-0.15,L(2)+0.2))*(1-eio(p(tv,L(4)-0.2,L(4))));
+    if(night)veil=0.85*eo(p(tv,L(8),L(8)+0.4));
+  }
+
+  /* ===== STREET ===== */
+  if(sc==='T'){
+    const k=eio(p(tv,L(4),L(5)+0.4));
+    const cx=-40+880*k, cz=1.02+0.04*p(tv,L(4),L(6));
+    camLayers(['tFar','tShops','tFg'],[0.35,1,1.7],cx,0,cz);
+    $('shopSvg').innerHTML=shopArt(t);
+    const base=1060+280; // pavement top in frame coords
+    const W=[['w1','cust1',0],['w2','m2',0],['w3','cust2',0]];
+    W.forEach(([id,who,d],i)=>{const q=cl((tv-L(4)-d)/(L(6)-L(4)-0.4));const x=160+q*1500-i*230, ph=(t*3.2+i)%1;
+      const step=Math.sin(ph*Math.PI*2); const fade=1-p(q,0.9,1);
+      drawM(id,who,{step,dy:-Math.abs(step)*10,rp:['phone',0,-20,8],rh:[290,400],mouth:q<0.35?'flat':'smile',brow:q<0.35?-6:4,ex:q<0.35?-14:20,ey:q<0.35?20:-2,eye:blinkAt(t,i),legC:['#2f3b55','#3a3f45','#4b3a2f'][i]});
+      place(id,x,base+60+i*40-770);$(id).style.opacity=fade;});
+    const q1=cl((tv-L(4))/(L(6)-L(4)-0.4));
+    show($('thk'),win(tv,L(4)+0.25,SG[8]-0.15,0.12),0,0.6+0.4*eb(p(tv,L(4)+0.25,L(4)+0.55)));
+    $('thk').style.left=(120+q1*1500-40)+'px';$('thk').style.top=(base-690)+'px';
+    show($('ccL'),win(tv,L(4,0.55),L(6),0.12),0,0.6+0.4*eb(p(tv,L(4,0.55),L(4,0.55)+0.3)));
+    $('ccL').style.left='1330px';$('ccL').style.top=(base-80)+'px';
+  }
+
+  /* ===== DOOR ===== */
+  if(sc==='D'){
+    const wk=eio(p(tv,L(6),L(6)+0.45));
+    const cx=260*(1-wk)+(-30*p(tv,L(6),L(8))), cz=1.0+0.06*p(tv,L(6),L(8));
+    camLayers(['dBack','dMid'],[0.7,1],cx,0,cz);
+    $('dMid').style.filter=$('dBack').style.filter=`blur(${(1-wk)*14}px)`;
+    const enter=eo(p(tv,L(6)+0.1,SG[11]-0.1));
+    const bx=560+240*(1-enter);
+    $('balloon').innerHTML=balloonArt(t); $('balloon').style.left=(bx+110)+'px'; $('balloon').style.top='440px';
+    const talk=tv>=L(7)&&tv<L(8)-0.2&&Math.sin(t*12)>0;
+    drawM('bexD','bex',{dy:br,step:enter<1?Math.sin(t*9):0,lh:[120,450],rh:[300,320],rp:['bouquet',0,-60,-8],mouth:talk?'talk':'grin',brow:8,browY:-6,ex:-22,ey:0,eye:blinkAt(t,0.2),tilt:-4,blush:.5});
+    place('bexD',bx,560);
+    const shock=tv>=L(7);
+    drawM('tashD','tash',{dy:br,lh:[150,470],rh:shock?[260,300]:[250,470],mouth:shock?(tv>=SG[13]?'bigo':'o'):'smile',brow:shock?-14:4,browY:shock?6:-2,ex:18,ey:shock?14:0,eye:blinkAt(t,0.7),tilt:shock?-6:0,blush:shock?.8:.3,legC:'#3c4a44'});
+    place('tashD',-80,600);
+    show($('b1'),win(tv,L(7),L(8),0.1),0,0.6+0.4*eb(p(tv,L(7),L(7)+0.3)));
+    show($('b2'),win(tv,SG[13]-0.05,L(8),0.1),0,0.6+0.4*eb(p(tv,SG[13]-0.05,SG[13]+0.25)));
+    const hs=eb(p(tv,L(7,0.8),L(7,0.8)+0.3)); $('st1').style.opacity=win(tv,L(7,0.8),L(8),0.08); $('st1').style.transform=`rotate(-4deg) scale(${1.5-0.5*hs})`;
+  }
+
+  /* ===== veil + phone ===== */
+  $('veil').style.opacity=veil;
+  let phIn=0;
+  const win2=(a,b)=>eo(p(tv,a,a+0.35))*(1-eio(p(tv,b-0.3,b)));
+  if(tv>=L(2)-0.15&&tv<L(3)+0.2)phIn=win2(L(2)-0.15,L(3)+0.2);
+  if(tv>=L(8)+0.25&&tv<L(10))phIn=win2(L(8)+0.25,L(10));
+  $('ph').style.opacity=phIn>0.001?1:0;
+  const pz=tv<L(4)?1.0+0.05*p(tv,L(2),L(3)):1.0+0.04*p(tv,L(8),L(10));
+  $('ph').style.transform=`translateY(${(1-phIn)*1700}px) rotate(${(1-phIn)*8-1.5+Math.sin(t*0.8)*0.6}deg) scale(${0.92*pz})`;
+  $('glare').style.transform=`translateX(${Math.sin(t*0.5)*120}px)`;
+  $('sb').textContent=night?'23:12':'10:41'; $('sb').style.color='#1b1f22';
+  const scroll=t*90;
+  $('tp1t').style.transform=`translateX(${-(scroll%560)}px)`; $('tp2t').style.transform=`translateX(${-((scroll*0.8)%600)}px)`;
+  $('csBar').style.width=(11+Math.sin(t*3)*1.2)+'%';
+  $('cone').style.transform=`rotate(${Math.sin(t*4)*3}deg)`;
+  const pulse=1+0.04*Math.sin(t*6);
+  $('csTitle').style.transform=`scale(${tv>=L(2,0.42)&&tv<L(3)?pulse:1})`;
+  // night fix: tapes rip away, new site slides in
+  const rip=eio(p(tv,L(8,0.15),L(8,0.15)+0.45)), rip2=eio(p(tv,L(8,0.25),L(8,0.25)+0.45));
+  const nightPh=tv>=L(8);
+  $('tp1').style.transform=nightPh?`translate(${rip*900}px,${-rip*300}px) rotate(${-7+rip*40}deg)`:'rotate(-7deg)';
+  $('tp2').style.transform=nightPh?`translate(${-rip2*900}px,${rip2*300}px) rotate(${5-rip2*40}deg)`:'rotate(5deg)';
+  const nw=nightPh?eo(p(tv,L(8,0.35),L(8,0.35)+0.4)):0;
+  $('nwPg').style.opacity=nw; $('nwPg').style.transform=`translateY(${(1-nw)*60}px)`;
+  [0,1,2].forEach(i=>{const a=SG[16]-0.05+i*0.18,k=eo(p(tv,a,a+0.3));const el=$('tt'+i);el.style.opacity=p(tv,a,a+0.1);el.style.transform=`translateX(${(1-k)*80}px)`;});
+  const th=eo(p(tv,SG[17]-0.05,SG[17]+0.25)); $('thumbs').style.opacity=th; $('thumbs').style.transform=`scale(${0.8+0.2*th})`;
+  const bb=eb(p(tv,SG[19]-0.1,SG[19]+0.25)); $('bookB').style.opacity=p(tv,SG[19]-0.1,SG[19]); $('bookB').style.transform=`scale(${(0.6+0.4*bb)*(1-0.06*win(tv,L(9,0.6),L(9,0.6)+0.25,0.1))})`;
+  const tp=p(tv,L(9,0.6),L(9,0.6)+0.4); $('tap').style.opacity=tv>=L(9,0.6)?(1-tp):0; $('tap').style.left='270px'; $('tap').style.top='895px'; $('tap').style.transform=`scale(${0.6+tp*1.2})`;
+  // postcard on line 3
+  const pc=eb(p(tv,L(3)+0.05,L(3)+0.45)), pco=win(tv,L(3)+0.05,L(4),0.12);
+  $('post').style.opacity=pco; $('post').style.transform=`translate(${(1-pc)*-500}px,${(1-pc)*200}px) rotate(${-6+(1-pc)*-30+Math.sin(t*1.5)}deg) scale(${0.9+0.1*pc})`;
+
+  /* ===== hook ===== */
+  $('HT').style.opacity=tv<hOut?1-p(tv,hOut-0.2,hOut):0;
+  const h0=eo(p(t,0,0.45));
+  $('hk1').style.transform=`translateX(${(1-h0)*-30}px) scale(${1.02-0.02*h0})`;$('hk1').style.transformOrigin='0 50%';
+  $('hk2').style.transform=`translateX(${(1-eo(p(t,0.1,0.5)))*-40}px)`;
+  const hc=eb(p(t,0.2,0.55));
+  $('hkC').style.transformOrigin='30% 50%';$('hkC').style.transform=`rotate(${-4+Math.sin(t*7)*1.2}deg) scale(${1.15-0.15*hc})`;
+
+  /* ===== re-hook ===== */
+  const rk=eb(p(tv,L(5),L(5)+0.3)); $('RH').style.opacity=win(tv,L(5),L(6),0.12); $('rh').style.transform=`scale(${0.6+0.4*rk}) rotate(${-3*rk}deg)`;
+  setCap(tv,CAP,hOut,END);
+
+  /* ===== end card ===== */
+  const w=eio(p(tv,END,END+0.3)); $('E').style.clipPath=`inset(${(1-w)*100}% 0 0 0)`;
+  const e0=eb(p(tv,END+0.2,END+0.55)); show($('ep'),p(tv,END+0.2,END+0.3),0,0.7+0.3*e0);
+  const e2=eo(p(tv,END+0.45,END+0.8)); show($('ep2'),e2,(1-e2)*40);
+  draw('dE','tash',{dy:br,lh:[70,160+Math.sin(t*5)*12],rh:[330,160+Math.sin(t*5)*12],mouth:'grin',brow:8,browY:-6,ey:0,eye:blinkAt(t,0.5),tilt:3,blush:.4});
+  const be=eo(p(tv,END+0.6,END+1.0)); show($('dE'),be,(1-be)*80);
+  const lg=eb(p(tv,END+0.8,END+1.15)); show($('elogo'),p(tv,END+0.8,END+0.9),(1-lg)*30);
+  const e3=eb(p(tv,END+1.0,END+1.3)); show($('e3'),p(tv,END+1.0,END+1.1),0,0.7+0.3*e3*(1+0.03*Math.sin(Math.max(0,t-END-1.5)*6)));
+  const e4=eo(p(tv,END+1.2,END+1.5)); show($('e4'),e4,(1-e4)*20);
+};
+render(0);
+</script>
+</body></html>

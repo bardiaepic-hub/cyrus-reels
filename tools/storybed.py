@@ -86,6 +86,12 @@ for e in cfg['events']:
         add(sine(170, .45, .5) * np.sign(np.sin(np.arange(int(.45 * SR)) / SR * 2 * np.pi * 30)), t, .2 * g)
     elif k == 'door':
         add(sum(sine(f, 1.0, .35) for f in (1318.5, 1760)) / 2, t, .3 * g)
+    elif k == 'bowl':  # singing bowl strike (inharmonic partials, long ring), the 12 Dec signature cue
+        f0 = e.get('f', 392.0)
+        add(sum(a * sine(f0 * r, 3.0, d) for r, a, d in ((1, 1, 1.4), (2.71, .45, .8), (5.13, .2, .4))) / 1.6, t, .45 * g)
+    elif k == 'rip':  # tape ripping off: noisy crackle burst
+        n = int(.45 * SR); x = rng.standard_normal(n) * (rng.random(n) > .55)
+        add(np.convolve(x, np.ones(3) / 3, 'same') * env(n, .003, .18), t, .35 * g)
 mx = max(np.abs(L).max(), np.abs(R).max()); L, R = L / mx * .8, R / mx * .8
 fd = int(.6 * SR); L[-fd:] *= np.linspace(1, 0, fd); R[-fd:] *= np.linspace(1, 0, fd)
 d = (np.stack([L, R], 1) * 32767).astype(np.int16)
