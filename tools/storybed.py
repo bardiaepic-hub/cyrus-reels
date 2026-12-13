@@ -92,6 +92,13 @@ for e in cfg['events']:
     elif k == 'rip':  # tape ripping off: noisy crackle burst
         n = int(.45 * SR); x = rng.standard_normal(n) * (rng.random(n) > .55)
         add(np.convolve(x, np.ones(3) / 3, 'same') * env(n, .003, .18), t, .35 * g)
+    elif k == 'jingle':  # sleigh bells shake (bright inharmonic bell taps), the 13 Dec signature cue
+        n = e.get('n', 7)
+        for j in range(n):
+            f0 = 2600 + 380 * ((j * 5) % 7)
+            add(sum(a * sine(f0 * r, .35, d) for r, a, d in ((1, 1, .09), (1.47, .6, .06), (2.09, .35, .04))) / 2, t + j * .045 + .01 * ((j * 3) % 4), .09 * g, pan=.3 * np.sin(j))
+    elif k == 'spin':  # loading wobble: a soft repeating blip
+        for j in range(e.get('n', 6)): add(sine(620, .12, .04), t + j * e.get('gap', .32), .12 * g)
 mx = max(np.abs(L).max(), np.abs(R).max()); L, R = L / mx * .8, R / mx * .8
 fd = int(.6 * SR); L[-fd:] *= np.linspace(1, 0, fd); R[-fd:] *= np.linspace(1, 0, fd)
 d = (np.stack([L, R], 1) * 32767).astype(np.int16)

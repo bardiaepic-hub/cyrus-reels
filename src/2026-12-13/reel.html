@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1a2340}
+body{font-family:"Inter",sans-serif;color:#fff;position:relative;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+.disp{font-family:"Inter Display","Inter",sans-serif;font-weight:800;letter-spacing:-.05em}
+svg.ch{position:absolute;overflow:visible}
+.scene{position:absolute;inset:0;overflow:hidden;opacity:0}
+.ly{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 960px}
+.lab{position:absolute;padding:10px 26px 14px;border-radius:24px;background:#fff;color:#1b1f22;font-weight:800;font-size:40px;opacity:0;z-index:12;white-space:nowrap;letter-spacing:-.02em;box-shadow:0 14px 34px rgba(0,0,0,.25)}
+.bub{position:absolute;background:#fff;color:#1b1f22;border-radius:40px;font-weight:800;letter-spacing:-.02em;padding:24px 34px;font-size:58px;line-height:1.08;opacity:0;z-index:12;box-shadow:0 20px 50px rgba(0,0,0,.3);white-space:nowrap}
+.bub small{display:block;font-size:26px;color:#5B2A86;margin-bottom:6px;letter-spacing:.02em}
+.stamp{position:absolute;padding:8px 28px 16px;border:10px solid #E5484D;border-radius:22px;background:#fff;color:#E5484D;font-size:70px;line-height:1;opacity:0;z-index:16;white-space:nowrap}
+#veil{position:absolute;inset:0;z-index:14;opacity:0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:radial-gradient(ellipse at 50% 55%,rgba(8,10,24,.2),rgba(8,10,24,.6))}
+
+/* PHONE */
+#ph{left:205px;top:370px;width:670px;height:1220px;z-index:15;opacity:0;transform-origin:335px 610px}
+#phb{position:absolute;inset:0;border-radius:96px;background:#1C2124;border:5px solid #2C3336;box-shadow:0 60px 140px rgba(0,0,0,.6),inset 0 0 0 3px #3a4246}
+#scr{position:absolute;left:20px;top:20px;width:630px;height:1180px;border-radius:78px;overflow:hidden;background:#fff;color:#1b1f22}
+#notch{position:absolute;left:250px;top:30px;width:170px;height:46px;border-radius:24px;background:#0b0d0e;z-index:9}
+#glare{position:absolute;inset:0;z-index:8;background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.13) 48%,rgba(255,255,255,0) 58%);pointer-events:none}
+#snowcap{position:absolute;left:30px;top:-26px;z-index:10;opacity:0}
+#sb{position:absolute;left:58px;top:28px;font-size:28px;font-weight:800;z-index:6;font-variant-numeric:tabular-nums}
+#ubar{position:absolute;left:24px;right:24px;top:92px;height:84px;border-radius:42px;background:#F1F2F4;font-size:34px;font-weight:700;display:flex;align-items:center;padding:0 32px;white-space:nowrap;overflow:hidden;z-index:6}
+#ubar i{width:22px;height:22px;border-radius:50%;background:#2F6B3A;display:inline-block;margin-right:16px}
+#lbar{position:absolute;left:60px;top:170px;height:6px;width:0;background:#2F6B3A;border-radius:3px;z-index:7}
+.pg{position:absolute;left:0;right:0;top:196px;bottom:0}
+#slPg{background:#fff}
+.sk{position:absolute;left:36px;right:36px;border-radius:18px;background:#ECEEF1}
+#spin{position:absolute;left:215px;top:330px;width:200px;height:200px}
+#slTxt{position:absolute;left:0;right:0;top:570px;text-align:center;font-size:44px;font-weight:800;color:#8a9099}
+#watch{position:absolute;left:150px;right:150px;top:650px;height:110px;border-radius:55px;background:#1b1f22;color:#fff;display:flex;align-items:center;justify-content:center;gap:18px;font-size:58px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#watch.ok{background:#18794e}
+#nwPg{background:#fff;opacity:0}
+#nwHero{position:absolute;left:0;right:0;top:0;height:360px;overflow:hidden}
+#nwH{position:absolute;left:36px;top:378px;font-size:62px;color:#1b1f22}
+#nwOpen{position:absolute;left:38px;top:452px;font-size:30px;font-weight:800;color:#18794e}
+.tt{position:absolute;left:30px;right:30px;height:80px;border-radius:20px;background:#F1F6F2;display:flex;align-items:center;padding:0 24px;font-size:32px;font-weight:800;opacity:0}
+.tt i{width:44px;height:44px;border-radius:10px;margin-right:20px;display:block}
+.tt span{margin-left:auto;font-size:24px;color:#2F6B3A}
+#ordB{position:absolute;left:30px;right:30px;top:840px;height:120px;border-radius:60px;background:#C8372D;color:#fff;font-size:50px;font-weight:800;display:flex;align-items:center;justify-content:center;letter-spacing:-.02em;opacity:0;box-shadow:0 16px 36px rgba(200,55,45,.4)}
+#tap{position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(69,217,209,.45);border:6px solid #1AA6A0;opacity:0;z-index:7}
+
+/* notifications */
+.nt{position:absolute;left:90px;width:800px;height:120px;border-radius:34px;background:rgba(250,250,252,.96);color:#1b1f22;display:flex;align-items:center;padding:0 28px;gap:22px;font-size:36px;font-weight:800;z-index:17;opacity:0;box-shadow:0 18px 40px rgba(0,0,0,.25);letter-spacing:-.02em}
+.nt i{width:70px;height:70px;border-radius:18px;background:#2F6B3A;display:flex;align-items:center;justify-content:center}
+.nt small{display:block;font-size:24px;color:#6b7178;font-weight:700}
+
+/* captions */
+#cap{left:60px;top:220px;width:860px;font-weight:800;font-size:62px;line-height:1.06;letter-spacing:-.035em;color:#fff;z-index:20}
+#cap span{color:#45D9D1}
+#cap span.r{color:#FF6B66}
+#cap em{font-style:normal;background:rgba(11,13,14,.86);padding:4px 20px 8px;border-radius:16px;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.28}
+/* hook */
+#HT{inset:0;z-index:18}
+#hk1{left:60px;top:230px;font-size:150px;line-height:1;color:#fff;white-space:nowrap;text-shadow:0 10px 40px rgba(0,0,0,.45)}
+#hkC{left:52px;top:400px;padding:30px 44px 40px 40px;background:#fff;color:#0B0D0E;border-radius:44px;box-shadow:0 30px 70px rgba(0,0,0,.45);display:flex;align-items:center;gap:34px}
+#hkC b{font-size:132px;line-height:.9;white-space:nowrap;font-family:"Inter Display","Inter",sans-serif;font-weight:800;letter-spacing:-.05em}
+/* re-hook */
+#RH{inset:0;z-index:19;opacity:0;background:rgba(8,10,20,.68)}
+#rh{left:60px;top:700px;width:880px;text-align:center;font-size:140px;line-height:.92;color:#fff}
+/* end */
+#E{inset:0;background:#0B0D0E;clip-path:inset(100% 0 0 0);border-top:14px solid #45D9D1;z-index:30}
+#ep{left:60px;top:230px;width:900px;font-size:104px;line-height:.94;color:#45D9D1}
+#ep2{left:64px;top:470px;width:860px;font-size:96px;line-height:.98;color:#fff}
+#dE{left:350px;top:610px;overflow:hidden}
+#elogo{left:360px;top:1150px;width:360px}
+#e3{left:150px;width:780px;top:1345px;height:110px;border-radius:99px;background:#45D9D1;color:#07090A;font-weight:800;font-size:44px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center}
+#e4{left:60px;width:900px;text-align:center;top:1478px;font-weight:800;font-size:42px;color:#fff;letter-spacing:-.02em}
+#grain{position:absolute;inset:0;z-index:25;pointer-events:none;opacity:.05;background-image:repeating-radial-gradient(circle at 17% 23%,#000 0 1px,transparent 1px 3px)}
+#vig{position:absolute;inset:0;z-index:13;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 52%,rgba(5,8,20,.4))}
+</style></head><body>
+
+<!-- ===== TREE YARD (dusk, night, morning) ===== -->
+<div class="scene" id="Y">
+  <div class="abs" id="ySky" style="inset:0"></div>
+  <div class="ly" id="yFar"><svg id="yFarSvg" width="1800" height="1100" viewBox="0 0 1800 1100" style="position:absolute;left:-360px;top:250px"></svg></div>
+  <div class="ly" id="yLights"><svg id="yLightSvg" width="1700" height="600" viewBox="0 0 1700 600" style="position:absolute;left:-310px;top:180px"></svg></div>
+  <div class="ly" id="yBack"><svg id="yBackSvg" width="1900" height="1400" viewBox="0 0 1900 1400" style="position:absolute;left:-410px;top:400px"></svg></div>
+  <div class="ly" id="yMid">
+    <svg id="yGroundSvg" width="1900" height="900" viewBox="0 0 1900 900" style="position:absolute;left:-410px;top:1180px"></svg>
+    <svg class="ch" id="k1" viewBox="0 0 400 1040" width="300" height="780"></svg>
+    <svg class="ch" id="k2" viewBox="0 0 400 1040" width="300" height="780"></svg>
+    <svg class="ch" id="k3" viewBox="0 0 400 1040" width="300" height="780"></svg>
+    <svg class="ch" id="ppY" viewBox="0 0 400 1040" width="420" height="1092"></svg>
+    <svg id="yFrontSvg" width="1900" height="900" viewBox="0 0 1900 900" style="position:absolute;left:-410px;top:1000px"></svg>
+    <svg class="ch" id="col" viewBox="0 0 400 1040" width="560" height="1456"></svg>
+  </div>
+  <div class="ly" id="yFg"><svg id="yFgSvg" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0;filter:blur(10px)"></svg></div>
+  <div id="yNight" class="abs" style="inset:0;background:linear-gradient(180deg,rgba(6,10,34,.72),rgba(12,14,36,.5));opacity:0"></div>
+  <div id="yGlow" class="abs" style="left:-100px;top:700px;width:1100px;height:1200px;background:radial-gradient(ellipse at 50% 50%,rgba(255,196,120,.38),transparent 62%);opacity:0;mix-blend-mode:screen"></div>
+  <svg id="ySnow" width="1080" height="1920" style="position:absolute;left:0;top:0"></svg>
+  <div class="lab" id="nmC" style="left:90px;top:1300px;background:#C8372D;color:#fff">Col</div>
+  <div class="lab" id="soldL" style="left:560px;top:1100px;color:#C8372D">Trees sold today: 0</div>
+  <div class="lab" id="sooL" style="left:90px;top:1380px;background:#18794e;color:#fff">Every tree. Gone.</div>
+</div>
+
+<!-- ===== STREET: Col's yard vs Pine Palace ===== -->
+<div class="scene" id="T">
+  <div class="abs" style="inset:0;background:linear-gradient(180deg,#1E2A55,#4A3E6E 45%,#E39A6E 75%,#F2C08C)"></div>
+  <div class="ly" id="tFar"><svg id="tFarSvg" width="2600" height="900" viewBox="0 0 2600 900" style="position:absolute;left:-200px;top:300px"></svg></div>
+  <div class="ly" id="tShops">
+    <svg id="tShopSvg" width="2200" height="1640" viewBox="0 0 2200 1640" style="position:absolute;left:-60px;top:280px"></svg>
+    <svg class="ch" id="w1" viewBox="0 0 400 1040" width="300" height="780"></svg>
+    <svg class="ch" id="w2" viewBox="0 0 400 1040" width="300" height="780"></svg>
+    <svg class="ch" id="w3" viewBox="0 0 400 1040" width="320" height="832"></svg>
+    <svg id="loadB" width="150" height="150" viewBox="0 0 150 150" style="position:absolute;opacity:0;z-index:12"></svg>
+    <div class="lab" id="ppL" style="background:#5B2A86;color:#E9C46A">Pine Palace</div>
+  </div>
+  <div class="ly" id="tFg"><svg id="tFgSvg" width="2600" height="1920" viewBox="0 0 2600 1920" style="position:absolute;left:0;top:0;filter:blur(10px)"></svg></div>
+  <svg id="tSnow" width="1080" height="1920" style="position:absolute;left:0;top:0"></svg>
+</div>
+
+<!-- ===== THE CALL: Pine Palace, sold out ===== -->
+<div class="scene" id="C">
+  <div class="abs" style="inset:0;background:linear-gradient(180deg,#2B1E4E,#6E4A7E 50%,#E7A98A)"></div>
+  <div class="ly" id="cBack"><svg id="cBackSvg" width="1400" height="1920" viewBox="0 0 1400 1920" style="position:absolute;left:-160px;top:0"></svg></div>
+  <div class="ly" id="cMid">
+    <svg class="ch" id="ppC" viewBox="0 0 400 1040" width="560" height="1456"></svg>
+    <div class="bub" id="b1" style="left:70px;top:430px"><small>PINE PALACE</small>"We've sold out, mate."</div>
+    <div class="bub" id="b2" style="left:70px;top:430px"><small>PINE PALACE</small>"Can I buy your trees?"</div>
+    <div class="bub" id="b3" style="left:70px;top:640px">"I'll sell them for you."</div>
+  </div>
+  <svg id="cSnow" width="1080" height="1920" style="position:absolute;left:0;top:0"></svg>
+  <!-- Col's reaction inset -->
+  <div class="abs" id="ins" style="left:60px;top:1110px;width:440px;height:420px;border-radius:40px;overflow:hidden;border:8px solid #fff;box-shadow:0 30px 70px rgba(0,0,0,.45);opacity:0;z-index:13;background:linear-gradient(180deg,#24305e,#3a3466)">
+    <svg id="insSvg" width="440" height="420" viewBox="0 0 440 420" style="position:absolute;left:-8px;top:-8px"></svg>
+    <svg class="ch" id="colI" viewBox="0 0 400 560" width="330" height="462" style="left:55px;top:10px"></svg>
+  </div>
+  <div class="stamp disp" id="st1" style="left:70px;top:950px">His trees. Their till.</div>
+</div>
+
+<div id="vig"></div>
+<div id="veil"></div>
+
+<!-- notifications (morning) -->
+<div class="nt" id="n0" style="top:420px"><i><svg width="44" height="50" viewBox="-100 -160 200 340"><path d="M0 -150 L62 -40 L36 -40 L84 50 L54 50 L100 140 L-100 140 L-54 50 L-84 50 L-36 -40 L-62 -40Z" fill="#fff"/></svg></i><div>New order<small>Nordmann fir, delivery Saturday</small></div></div>
+<div class="nt" id="n1" style="top:560px"><i><svg width="44" height="50" viewBox="-100 -160 200 340"><path d="M0 -150 L62 -40 L36 -40 L84 50 L54 50 L100 140 L-100 140 L-54 50 L-84 50 L-36 -40 L-62 -40Z" fill="#fff"/></svg></i><div>New order<small>Norway spruce, collect today</small></div></div>
+<div class="nt" id="n2" style="top:700px"><i><svg width="44" height="50" viewBox="-100 -160 200 340"><path d="M0 -150 L62 -40 L36 -40 L84 50 L54 50 L100 140 L-100 140 L-54 50 L-84 50 L-36 -40 L-62 -40Z" fill="#fff"/></svg></i><div>New order<small>Big one, for the front room</small></div></div>
+
+<!-- PHONE -->
+<div class="abs" id="ph"><div id="phb"></div>
+  <div id="scr">
+    <div id="sb">17:42</div>
+    <div id="ubar"><i></i><span id="url">colstrees.co.uk</span></div>
+    <div id="lbar"></div>
+    <div class="pg" id="slPg">
+      <div class="sk" style="top:40px;height:250px"></div>
+      <svg id="spin" viewBox="0 0 200 200"></svg>
+      <div id="slTxt">Loading...</div>
+      <div id="watch"><svg width="54" height="60" viewBox="0 0 54 60"><circle cx="27" cy="34" r="22" fill="none" stroke="#fff" stroke-width="6"/><rect x="21" y="2" width="12" height="8" rx="3" fill="#fff"/><path id="wHand" d="M27 34 L27 18" stroke="#45D9D1" stroke-width="6" stroke-linecap="round"/></svg><span id="wTxt">0:00</span></div>
+      <div class="sk" style="top:800px;height:60px;right:200px"></div>
+      <div class="sk" style="top:880px;height:60px"></div>
+      <div class="sk" style="top:960px;height:60px;right:120px"></div>
+    </div>
+    <div class="pg" id="nwPg">
+      <div id="nwHero"><svg width="630" height="360" viewBox="0 0 630 360" id="heroSvg"></svg></div>
+      <div class="disp" id="nwH">Col's Trees</div>
+      <div id="nwOpen">● Open today, 8am to 8pm</div>
+      <div class="tt" id="tt0" style="top:520px"><i style="background:#2F6B3A"></i>Nordmann fir<span>In stock</span></div>
+      <div class="tt" id="tt1" style="top:614px"><i style="background:#3E8E5A"></i>Norway spruce<span>In stock</span></div>
+      <div class="tt" id="tt2" style="top:708px"><i style="background:#C8372D"></i>Delivery<span>Same week</span></div>
+      <div id="ordB">Order a tree</div>
+      <div id="tap"></div>
+    </div>
+  </div>
+  <div id="notch"></div><div id="glare"></div>
+  <svg id="snowcap" width="610" height="70" viewBox="0 0 610 70"></svg>
+</div>
+
+<div class="abs" id="HT">
+  <div class="abs disp" id="hk1">Best trees.</div>
+  <div class="abs" id="hkC"><b>Slowest<br>website.</b><svg id="hkSpin" width="150" height="150" viewBox="0 0 200 200"></svg></div>
+</div>
+<div class="abs" id="RH"><div class="abs disp" id="rh">And then it got worse.</div></div>
+<div class="abs" id="cap"></div>
+
+<div class="abs" id="E">
+  <div class="abs disp" id="ep">Know someone who sells trees?</div>
+  <div class="abs disp" id="ep2">Send them this.</div>
+  <svg class="ch" id="dE" viewBox="0 0 400 560" width="380" height="532"></svg>
+  <img class="abs" id="elogo" src="../../brand/logo-light.svg">
+  <div class="abs" id="e3">Follow for more stories</div>
+  <div class="abs" id="e4">@cyrusdigital</div>
+</div>
+<div id="grain"></div>
+
+<script src="people.js"></script>
+<script>
+// Voice timings in reel seconds (voice delayed 0.2s in the mix), from silencedetect (noise=-35dB:d=0.2) on src/2026-12-13/vo_tight.wav
+// (tts/out/2026-12-13.wav, Chatterbox lewis, pauses over 0.6s trimmed to 0.45s, others capped at 0.3s, 47.6s raw to 41.3s).
+// SG = start of every spoken phrase (27), LT = line starts (14 lines, tts/requests/2026-12-13.json), VEND = end of the last word.
+const SG=[0.4, 1.409, 3.037, 4.345, 5.778, 7.63, 8.922, 11.133, 12.75, 15.213, 16.599, 18.308, 19.815, 21.102, 22.419, 24.167, 25.472, 26.868, 29.129, 29.894, 31.186, 32.715, 33.564, 35.067, 36.644, 38.125, 39.751];
+let LT=[0,2,4,6,7,9,10,12,14,17,18,21,24,26].map(i=>SG[i]);
+let VEND=41.07;
+const L=(i,f)=>LT[i]+(f||0)*(((i+1<LT.length)?LT[i+1]:VEND)-LT[i]);
+let END=LT[13]-0.15;
+
+/* ---------- full-figure: person() torso clipped at the hips, plus legs and boots ---------- */
+function member(who,o){
+  const P=PEOPLE[who]; const st=o.step||0, wide=o.wide||0, legC=o.legC||'#2b2f36';
+  const hipY=690;
+  const fA=[150-wide*40+st*46,1000-Math.max(0,-st)*20], fB=[250+wide*40-st*46,1000-Math.max(0,st)*20];
+  let s=`<defs><clipPath id="cp_${o.cid||who}"><rect x="-200" y="-200" width="800" height="${hipY+200+20}"/></clipPath></defs>`;
+  s+=`<g transform="translate(0 ${o.dy||0})">`;
+  s+=`<path d="M150 ${hipY-10} L${fA[0]} ${fA[1]}" stroke="${legC}" stroke-width="70" stroke-linecap="round"/>`;
+  s+=`<path d="M250 ${hipY-10} L${fB[0]} ${fB[1]}" stroke="${legC}" stroke-width="70" stroke-linecap="round"/>`;
+  s+=`<path d="M${fA[0]-50} ${fA[1]+36} Q${fA[0]-50} ${fA[1]-10} ${fA[0]} ${fA[1]-6} Q${fA[0]+34} ${fA[1]} ${fA[0]+34} ${fA[1]+36}Z" fill="#3a2a20"/><path d="M${fB[0]-34} ${fB[1]+36} Q${fB[0]-34} ${fB[1]} ${fB[0]} ${fB[1]-6} Q${fB[0]+50} ${fB[1]-10} ${fB[0]+50} ${fB[1]+36}Z" fill="#3a2a20"/>`;
+  s+=`<path d="M106 ${hipY-40} Q200 ${hipY+10} 294 ${hipY-40} L302 ${hipY+20} Q200 ${hipY+50} 98 ${hipY+20}Z" fill="${legC}"/>`;
+  s+=`</g>`;
+  const po=Object.assign({},o); delete po.step; delete po.wide; delete po.legC; delete po.cid;
+  s+=`<g clip-path="url(#cp_${o.cid||who})">${person(who,po)}</g>`;
+  return s;
+}
+function drawM(id,who,o){const el=$(id);o=Object.assign({cid:id},o);const s=who+JSON.stringify(o);if(el._s!==s){el.innerHTML=member(who,o);el._s=s;}}
+function place(id,x,y,sc){const el=$(id);el.style.left=x+'px';el.style.top=y+'px';el.style.transform=sc?`scale(${sc})`:'';el.style.transformOrigin='50% 100%';}
+function camLayers(ids,ds,x,y,z){ids.forEach((id,i)=>{const d=ds[i];$(id).style.transform=`translate(${-x*d}px,${-y*d}px) scale(${1+(z-1)*d})`;});}
+
+/* ---------- art ---------- */
+function tree(x,y,h,c,net,lit,t){ // x,y = base centre; h = height
+  const w=h*0.62; let s=`<g transform="translate(${x} ${y})">`;
+  s+=`<ellipse cx="0" cy="4" rx="${w*0.55}" ry="${h*0.05}" fill="#000" opacity=".18"/>`;
+  s+=`<rect x="${-h*0.04}" y="${-h*0.1}" width="${h*0.08}" height="${h*0.12}" fill="#5a3d26"/>`;
+  for(let k=0;k<3;k++){const top=-h+k*h*0.27, bot=-h*0.08-(2-k)*h*0.22, ww=w*(0.55+k*0.22);
+    s+=`<path d="M0 ${top} L${ww/2} ${bot} Q0 ${bot+h*0.05} ${-ww/2} ${bot}Z" fill="${c}"/>`;
+    s+=`<path d="M0 ${top} L${-ww/2} ${bot} Q${-ww/4} ${bot+h*0.03} 0 ${bot+h*0.04}Z" fill="#000" opacity=".12"/>`;
+    s+=`<path d="M${-ww*0.42} ${bot-2} Q0 ${bot+h*0.04} ${ww*0.42} ${bot-2}" stroke="#fff" stroke-width="${h*0.022}" fill="none" opacity=".75" stroke-linecap="round"/>`;}
+  if(net)s+=`<path d="M${-w*0.3} ${-h*0.75} L${w*0.4} ${-h*0.2} M${w*0.3} ${-h*0.75} L${-w*0.4} ${-h*0.2} M${-w*0.45} ${-h*0.45} L${w*0.45} ${-h*0.45}" stroke="#fff" stroke-width="2" opacity=".35"/>`;
+  if(lit){const cs=['#FFD25A','#FF6B66','#45D9D1','#fff'];for(let i=0;i<7;i++){const yy=-h*0.85+i*h*0.11, xx=Math.sin(i*2.3)*w*0.08*(i+1)*0.5;const tw=0.5+0.5*Math.sin(t*5+i*1.7+x);s+=`<circle cx="${xx}" cy="${yy}" r="${h*0.018}" fill="${cs[i%4]}" opacity="${0.5+0.5*tw}"/>`;}}
+  return s+`</g>`;
+}
+const PAL={
+  dusk:{sky:'linear-gradient(180deg,#1B2350 0%,#3E3A72 35%,#C77B7A 70%,#F2B27E 100%)',roof:'#2A2C4E',win:'#FFD58A',snow:'#E9E4F2',snowS:'#c9c2df',tree:'#2F6B3A',tree2:'#24552d'},
+  night:{sky:'linear-gradient(180deg,#070B22 0%,#141A3E 60%,#2A2B55 100%)',roof:'#0f1330',win:'#FFD58A',snow:'#AEB6D6',snowS:'#8890b5',tree:'#1f4a2a',tree2:'#183b21'},
+  morn:{sky:'linear-gradient(180deg,#8FC3EA 0%,#CFE6F5 55%,#FBEFD9 100%)',roof:'#9AA7BD',win:'#FFF2C8',snow:'#FFFFFF',snowS:'#dfe6f0',tree:'#2F7A40',tree2:'#25633a'}
+};
+function farArt(P){let s='';for(let i=0;i<13;i++){const x=i*140,h=140+((i*73)%130);s+=`<path d="M${x} ${560-h} L${x+70} ${500-h-40} L${x+140} ${560-h} L${x+140} 1100 L${x} 1100Z" fill="${P.roof}"/>`;
+  for(let j=0;j<3;j++)if((i*7+j*3)%4!==0)s+=`<rect x="${x+26+j*34}" y="${600-h+((j*37)%60)}" width="22" height="30" rx="3" fill="${P.win}" opacity=".85"/>`;
+  s+=`<path d="M${x} ${560-h} L${x+70} ${500-h-40} L${x+140} ${560-h} L${x+130} ${566-h} L${x+70} ${512-h-40} L${x+10} ${566-h}Z" fill="${P.snow}" opacity=".9"/>`;}return s;}
+function lightsArt(t,k){ // a sagging string of fairy lights across the yard
+  let s=`<path d="M0 80 Q425 260 850 90 Q1275 260 1700 70" stroke="#1b1f22" stroke-width="5" fill="none" opacity=".8"/>`;
+  const cs=['#FFD25A','#FF6B66','#45D9D1','#FFFFFF','#9BD03A'];
+  for(let i=0;i<=40;i++){const u=i/40, half=u<0.5, uu=half?u*2:(u-0.5)*2, x0=half?0:850, x1=half?850:1700, y0=half?80:90, y1=half?90:70;
+    const x=x0+(x1-x0)*uu, y=(1-uu)*(1-uu)*y0+2*uu*(1-uu)*250+uu*uu*y1;
+    const tw=0.55+0.45*Math.sin(t*4+i*1.9); const c=cs[i%5];
+    s+=`<circle cx="${x}" cy="${y+12}" r="${22*k}" fill="${c}" opacity="${0.22*tw*k}"/><circle cx="${x}" cy="${y+12}" r="9" fill="${c}" opacity="${(0.45+0.55*tw)*Math.max(0.35,k)}"/>`;}
+  return s;
+}
+function backArt(P,sold,t,mode){ // hut + back rows
+  let s='';
+  // hut on the right
+  s+=`<g transform="translate(1260 440)"><rect x="0" y="0" width="520" height="420" fill="#7A4B2E"/>`;
+  for(let i=0;i<9;i++)s+=`<rect x="0" y="${i*47}" width="520" height="4" fill="#5e3820"/>`;
+  s+=`<path d="M-40 10 L260 -120 L560 10Z" fill="#4a2c1a"/><path d="M-40 10 L260 -120 L560 10 L540 26 L260 -96 L-20 26Z" fill="${P.snow}"/>`;
+  s+=`<rect x="60" y="120" width="190" height="150" fill="${P.win}" opacity="${mode==='morn'?0.6:0.95}"/><path d="M155 120 L155 270 M60 195 L250 195" stroke="#5e3820" stroke-width="8"/>`;
+  s+=`<rect x="320" y="150" width="140" height="270" fill="#5e3820"/>`;
+  s+=`<rect x="40" y="-60" width="440" height="100" rx="12" fill="#F4EFE6" transform="rotate(-2 260 -10)"/>`;
+  s+=`<text x="260" y="10" text-anchor="middle" font-family="Inter" font-weight="900" font-size="66" fill="#C8372D" letter-spacing="-2" transform="rotate(-2 260 -10)">COL'S TREES</text>`;
+  if(sold>0){s+=`<g transform="translate(260 -10) rotate(${-8+ (1-sold)*30}) scale(${0.6+0.4*sold})" opacity="${sold}"><rect x="-200" y="-56" width="400" height="104" rx="14" fill="#E5484D"/><text x="0" y="22" text-anchor="middle" font-family="Inter" font-weight="900" font-size="70" fill="#fff" letter-spacing="-2">SOLD OUT</text></g>`;}
+  s+=`</g>`;
+  // back rows of trees (perspective)
+  const rows=[[250,130,0.55],[350,180,0.75]];
+  let n=0;
+  rows.forEach(([y,h,sc],r)=>{for(let i=0;i<10;i++){const x=80+i*125+(r?60:0);const id=n++;const gone=sold>0?(id/20<mode_gone(t)):false; if(!gone)s+=tree(x,y+300,h,r?P.tree:P.tree2,true,false,t);}});
+  return s;
+}
+let GONE=0; function mode_gone(){return GONE;}
+function groundArt(P){
+  let s=`<rect x="0" y="40" width="1900" height="860" fill="${P.snow}"/><path d="M0 40 Q480 0 950 40 T1900 30 L1900 80 L0 80Z" fill="${P.snow}"/>`;
+  for(let i=0;i<20;i++)s+=`<ellipse cx="${(i*197)%1900}" cy="${120+(i*83)%700}" rx="${80+(i*31)%90}" ry="14" fill="${P.snowS}" opacity=".5"/>`;
+  // wooden fence posts and stands
+  for(let i=0;i<12;i++)s+=`<rect x="${i*170+20}" y="10" width="16" height="60" fill="#5a3d26"/>`;
+  return s;
+}
+function frontArt(P,t,lit){ // front row of trees in stands, depth for Col to stand between
+  let s='';
+  [[130,560,330],[560,600,300],[1430,560,340],[1750,600,320],[1020,520,280]].forEach(([x,y,h],i)=>{
+    const gone=GONE>0&&((i+1)/6<GONE); if(!gone)s+=tree(x,y,h,i%2?P.tree:P.tree2,i!==4,lit,t);});
+  return s;
+}
+function fgArt(){ // blurred foreground: a tree branch bottom right and a brazier glow bottom left
+  let s='';
+  [[880,1640,-30],[960,1560,-12],[1040,1700,10],[900,1820,24]].forEach(([x,y,r])=>{s+=`<path d="M${x} ${y} l140 -60 l-20 40 l120 -10 l-40 40 l90 10 l-300 60z" fill="#1d3f25" transform="rotate(${r} ${x} ${y})"/>`;});
+  s+=`<rect x="-40" y="1720" width="260" height="240" rx="30" fill="#2b2f36"/><ellipse cx="90" cy="1720" rx="150" ry="40" fill="#ff9a3c" opacity=".55"/>`;
+  return s;
+}
+function snowArt(t,k,wind){ // three depths of falling snow
+  let s='';
+  for(let i=0;i<70;i++){const d=i%3, sp=[50,90,150][d], r=[3,5,9][d];
+    const x=((i*173.3+t*(20+wind)*(d+1)+Math.sin(t*0.8+i)*30)%1180+1180)%1180-50;
+    const y=((i*311.7+t*sp)%2000)-40;
+    s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${k*[0.45,0.7,0.55][d]}" ${d===2?'filter="url(#sb)"':''}/>`;}
+  return `<defs><filter id="sb"><feGaussianBlur stdDeviation="2.5"/></filter></defs>`+s;
+}
+function spinArt(t,c){let s='';for(let i=0;i<12;i++){const a=i/12*Math.PI*2, ph=((i/12)-(t*1.1%1)+1)%1;s+=`<line x1="${100+Math.cos(a)*48}" y1="${100+Math.sin(a)*48}" x2="${100+Math.cos(a)*82}" y2="${100+Math.sin(a)*82}" stroke="${c}" stroke-width="18" stroke-linecap="round" opacity="${0.12+0.88*ph}"/>`;}return s;}
+function streetArt(t){
+  let s=`<defs><filter id="glow" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="12"/></filter>
+  <linearGradient id="ppw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7B0"/><stop offset="1" stop-color="#F7C987"/></linearGradient></defs>`;
+  // road and pavement
+  s+=`<rect x="0" y="1000" width="2200" height="700" fill="#8E93A8"/><rect x="0" y="1000" width="2200" height="40" fill="#E9E4F2"/>`;
+  for(let i=0;i<10;i++)s+=`<rect x="${i*230+40}" y="1240" width="120" height="16" fill="#fff" opacity=".8"/>`;
+  // Col's yard (left): dim, a few trees, string lights, a small sign
+  s+=`<rect x="0" y="520" width="900" height="500" fill="#2a2f4a" opacity=".5"/>`;
+  [[110,1000,300],[300,1000,340],[500,1000,300],[700,1000,320]].forEach(([x,y,h])=>{s+=tree(x,y,h,'#24552d',true,false,t);});
+  s+=`<rect x="250" y="560" width="400" height="90" rx="10" fill="#F4EFE6" opacity=".85"/><text x="450" y="622" text-anchor="middle" font-family="Inter" font-weight="900" font-size="54" fill="#C8372D" letter-spacing="-2">COL'S TREES</text>`;
+  // Pine Palace (right): big, bright, gold
+  s+=`<rect x="1080" y="140" width="1100" height="880" fill="#3B1C5A"/>`;
+  const gl=0.78+0.22*Math.sin(t*9)*Math.sin(t*2.3);
+  s+=`<text x="1630" y="330" text-anchor="middle" font-family="Inter" font-weight="900" font-size="132" fill="#FFD25A" filter="url(#glow)" opacity="${gl}" letter-spacing="-4">PINE PALACE</text>`;
+  s+=`<text x="1630" y="330" text-anchor="middle" font-family="Inter" font-weight="900" font-size="132" fill="#FFF1C2" letter-spacing="-4">PINE PALACE</text>`;
+  s+=`<path d="M1590 170 L1610 120 L1630 160 L1650 120 L1670 170Z" fill="#FFD25A"/>`;
+  s+=`<rect x="1130" y="420" width="1000" height="600" fill="url(#ppw)"/>`;
+  [[1250,1000,380],[1480,1000,420],[1720,1000,400],[1950,1000,380]].forEach(([x,y,h],i)=>{s+=tree(x,y,h,'#2F7A40',false,true,t);});
+  for(let i=0;i<5;i++){const x=1220+i*190, y=900+((i%2)*20), bb=Math.sin(t*5+i)*8;s+=`<circle cx="${x}" cy="${y-80+bb}" r="32" fill="#3a2c22" opacity=".45"/><rect x="${x-40}" y="${y-44+bb}" width="80" height="140" rx="36" fill="#3a2c22" opacity=".4"/>`;}
+  s+=`<ellipse cx="1630" cy="1060" rx="620" ry="70" fill="#FFE7B0" opacity=".35"/>`;
+  return s;
+}
+function streetFg(){return `<rect x="1050" y="0" width="60" height="1920" fill="#1b1f2e"/><circle cx="1080" cy="560" r="70" fill="#FFD58A" opacity=".55"/><rect x="2200" y="1300" width="200" height="620" rx="30" fill="#2b2f3e"/>`;}
+function callBack(){
+  let s=`<rect x="0" y="1180" width="1400" height="740" fill="#E9E4F2"/>`;
+  for(let i=0;i<14;i++)s+=`<ellipse cx="${(i*197)%1400}" cy="${1260+(i*83)%600}" rx="${70+(i*31)%80}" ry="12" fill="#c9c2df" opacity=".6"/>`;
+  // empty stands, stumps, a few dropped needles
+  [[200,1300],[460,1330],[760,1300],[1050,1340],[320,1520],[900,1540]].forEach(([x,y])=>{s+=`<ellipse cx="${x}" cy="${y}" rx="60" ry="16" fill="#5a3d26"/><rect x="${x-14}" y="${y-36}" width="28" height="36" fill="#6b4a2e"/><ellipse cx="${x}" cy="${y-36}" rx="14" ry="5" fill="#c99a6a"/>`;});
+  // shop front with SOLD OUT banner
+  s+=`<rect x="80" y="260" width="1240" height="930" fill="#3B1C5A"/><rect x="140" y="520" width="1120" height="670" fill="#F2D9A6" opacity=".65"/>`;
+  s+=`<text x="700" y="490" text-anchor="middle" font-family="Inter" font-weight="900" font-size="120" fill="#FFF1C2" letter-spacing="-4">PINE PALACE</text>`;
+  s+=`<g transform="translate(980 760) rotate(-8)"><rect x="-260" y="-80" width="520" height="150" rx="16" fill="#E5484D"/><text x="0" y="28" text-anchor="middle" font-family="Inter" font-weight="900" font-size="92" fill="#fff" letter-spacing="-3">SOLD OUT</text></g>`;
+  return s;
+}
+function heroArt(){
+  let s=`<defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FC3EA"/><stop offset="1" stop-color="#FBEFD9"/></linearGradient></defs><rect width="630" height="360" fill="url(#hs)"/><rect y="270" width="630" height="90" fill="#fff"/>`;
+  [[90,300,200],[230,310,250],[400,300,230],[540,305,190]].forEach(([x,y,h],i)=>{s+=tree(x,y,h,i%2?'#2F7A40':'#25633a',true,false,0);});
+  s+=`<rect x="18" y="18" width="130" height="40" rx="20" fill="rgba(255,255,255,.92)"/><text x="83" y="45" text-anchor="middle" font-family="Inter" font-weight="800" font-size="20" fill="#2F6B3A">Real photo</text>`;
+  return s;
+}
+function insArt(){return `<rect width="440" height="420" fill="#2a3466"/><path d="M0 330 L440 330 L440 420 L0 420Z" fill="#AEB6D6"/>`+tree(70,330,240,'#1f4a2a',true,false,0)+tree(380,330,260,'#183b21',true,false,0);}
+
+/* static */
+$('yFgSvg').innerHTML=fgArt(); $('tFarSvg').innerHTML=farArt(PAL.dusk); $('tFgSvg').innerHTML=streetFg();
+$('cBackSvg').innerHTML=callBack(); $('heroSvg').innerHTML=heroArt(); $('insSvg').innerHTML=insArt();
+$('snowcap').innerHTML=`<path d="M10 64 Q30 20 80 30 Q140 6 200 26 Q270 0 330 24 Q400 4 460 28 Q530 10 600 64Z" fill="#fff"/><path d="M10 64 Q300 50 600 64" stroke="#dfe6f0" stroke-width="6" fill="none"/>`;
+let curMode=null;
+
+let CAP=[];
+function buildCap(){CAP=[
+[SG[1]-0.05,'He sells <span>Christmas trees.</span>'],
+[SG[2]-0.05,'Two weeks to <span>Christmas.</span>'],[SG[3]-0.05,"But nobody's <span class=\"r\">buying.</span>"],
+[SG[4]-0.05,'So he opens his own <span>website.</span>'],[SG[5]-0.05,'And <span class="r">waits.</span>'],
+[SG[6]-0.05,'And <span class="r">waits.</span>'],[SG[6]+0.7,"It's <span class=\"r\">still loading.</span>"],
+[SG[7]-0.05,'Nobody waits <span>that long.</span>'],[SG[8]-0.05,'So they buy from <span class="r">Pine Palace</span> instead.'],
+[SG[9]-0.05,''],
+[SG[10]-0.05,'The <span class="r">Pine Palace</span> bloke rings him.'],[SG[11]-0.05,''],
+[SG[14]-0.05,'That night, Col <span>sorts it.</span>'],[SG[15]-0.05,'A <span>fast</span> website.'],[SG[16]-0.05,'<span>Real photos.</span>'],
+[SG[17]-0.05,'And a big <span>order a tree</span> button.'],
+[SG[18]-0.05,"Next morning, the orders <span>won't stop.</span>"],[SG[20]-0.05,"Every tree's <span>gone.</span>"],
+[SG[21]-0.05,'Last one?'],[SG[22]-0.05,'The <span class="r">Pine Palace</span> bloke.'],[SG[23]-0.05,'For his own <span>front room.</span>'],
+[SG[24]-0.05,'Open your own <span>website.</span>'],[SG[25]-0.05,'Count how long it <span>takes.</span>']];}
+buildCap();
+
+function scene(tv){
+  if(tv<L(4))return 'Y';
+  if(tv<L(6))return 'T';
+  if(tv<L(8))return 'C';
+  return 'Y';
+}
+function mmss(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+
+window.render=function(t){
+  const tv=t, br=Math.sin(t*2.2)*4;
+  const sc=scene(tv);
+  ['Y','T','C'].forEach(k=>$(k).style.opacity=k===sc?1:0);
+  const hOut=SG[1]-0.05;
+  const night=tv>=L(8)&&tv<L(10), morn=tv>=L(10), dusk=!night&&!morn;
+  let veil=0;
+
+  /* ===== YARD ===== */
+  if(sc==='Y'){
+    const mode=night?'night':(morn?'morn':'dusk'), P=PAL[mode];
+    GONE=morn?eio(p(tv,SG[19],SG[20]+0.5)):0;
+    const sold=morn?eb(p(tv,SG[20]+0.3,SG[20]+0.65)):0;
+    if(curMode!==mode){$('ySky').style.background=P.sky;$('yFarSvg').innerHTML=farArt(P);$('yGroundSvg').innerHTML=groundArt(P);curMode=mode;}
+    $('yBackSvg').innerHTML=backArt(P,sold,t,mode);
+    $('yFrontSvg').innerHTML=frontArt(P,t,!morn);
+    $('yLightSvg').innerHTML=lightsArt(t,morn?0.35:1);
+    $('ySnow').innerHTML=snowArt(t,morn?0.55:1,night?10:30);
+    $('yNight').style.opacity=night?1:0; $('yGlow').style.opacity=night?0.9:(dusk?0.45:0);
+    // Col
+    let co={dy:br,mouth:'smile',brow:2,ex:0,ey:-4,eye:blinkAt(t,0.4),lh:[150,470],rh:[250,470],blush:.4,legC:'#2E3A4E'};
+    let cx0=520, cy0=470, csc=1;
+    if(tv<hOut)Object.assign(co,{rp:['phone',0,-20,8],rh:[290,400],mouth:'frown',brow:-12,browY:6,ex:-14,ey:22,tilt:-5+Math.sin(t*4)*1.5,blush:.6});
+    else if(tv<L(1))Object.assign(co,{lh:[70,170+Math.sin(t*3)*10],rh:[330,170+Math.sin(t*3)*10],mouth:'grin',brow:8,browY:-6,ex:20,ey:-6,tilt:4});
+    else if(tv<L(2))Object.assign(co,{mouth:tv>=SG[3]-0.05?'frown':'smile',brow:-6,browY:4,ex:-22,ey:6,tilt:-4,lh:[120,560],rh:[280,560]});
+    else if(tv<L(4))Object.assign(co,{rp:['phone',0,-20,8],rh:[290,400],mouth:tv>=L(3)?'bigo':'flat',brow:-12,browY:6,ex:-16,ey:22,blush:.7});
+    if(night)Object.assign(co,{rp:['phoneglow',0,0,0],rh:[220,440],lh:[180,450],mouth:tv>=L(9)?'grin':'flat',brow:tv>=L(9)?-6:-2,ex:-16,ey:18});
+    const lastOne=tv>=L(11);
+    if(morn&&!lastOne){const talk=false;Object.assign(co,{lh:[70,170+Math.sin(t*6)*14],rh:[330,170+Math.sin(t*6+1)*14],mouth:'grin',brow:8,browY:-6,ex:10,ey:-6,tilt:3});}
+    if(lastOne&&tv<L(12))Object.assign(co,{lh:[170,520],rh:[230,520],mouth:tv>=SG[23]?'grin':'side',brow:-8,browY:2,ex:26,ey:0,tilt:5,blush:.5});
+    if(tv>=L(12)){const talk=Math.sin(t*11)>-0.2;Object.assign(co,{rp:['phone',0,-20,-6],rh:[300,330],lh:[120,470],mouth:talk?'talk':'smile',brow:6,browY:-4,ex:0,ey:-2,tilt:-2});}
+    drawM('col','col',co);
+    // customers (morning) walk off with trees
+    const ks=['k1','k2','k3'];
+    ks.forEach((id,i)=>{
+      if(!morn||tv>=L(11)){$(id).style.opacity=0;return;}
+      const a=L(10)+i*0.9, q=cl((tv-a)/3.2); const x=1100-q*1500+i*40, ph=(t*3+i)%1, step=Math.sin(ph*Math.PI*2);
+      drawM(id,id,{step,dy:-Math.abs(step)*10,lp:['tree',-10,-40,-8],lh:[110,560],rh:[250,470],mouth:'grin',brow:6,browY:-4,ex:-20,ey:-2,eye:blinkAt(t,i),legC:['#2f3b55','#3a3f45','#4b3a2f'][i]});
+      place(id,x,1180+60-780+i*30);$(id).style.opacity=(q>0&&q<1)?1:0;});
+    // Pine Palace bloke takes the last tree
+    if(lastOne&&tv<L(12)){const q=eo(p(tv,SG[21]+0.1,SG[22]+0.4));const x=1250-q*700;$('ppY').style.zIndex=5;
+      drawM('ppY','pp',{dy:br,step:q<1?Math.sin(t*9):0,lp:['tree',-10,-40,-8],lh:[110,560],rh:[300,420],mouth:tv>=SG[23]?'side':'flat',brow:-10,browY:6,ex:-24,ey:10,eye:blinkAt(t,0.3),tilt:-5,blush:.9,legC:'#2b2f36'});
+      place('ppY',x,1180+80-1092+120);$('ppY').style.opacity=1;}
+    else $('ppY').style.opacity=0;
+    // camera per beat
+    let cx=0,cy=0,cz=1;
+    if(tv<L(1)){const k=eio(p(tv,0,L(1)));cx=-30+50*k;cy=-20*k;cz=1.12-0.07*k;}
+    else if(tv<L(2)){const k=eio(p(tv,L(1),L(2)));cx=20+260*k;cy=-30+30*k;cz=1.05+0.03*k;} // pan along the unsold rows
+    else if(tv<L(4)){cx=120;cy=40;cz=1.08+0.03*p(tv,L(2),L(4));}
+    else if(night){const k=p(tv,L(8),L(10));cx=-20;cy=60;cz=1.08+0.05*k;}
+    else if(morn&&tv<L(11)){const k=eio(p(tv,L(10),L(11)));cx=lerp(40,130,k);cy=-230;cz=0.98+0.03*k;}
+    else if(tv<L(12)){const k=eio(p(tv,L(11),L(11)+0.6));cx=lerp(130,0,k);cy=lerp(-230,-60,k);cz=1.02+0.04*p(tv,L(11),L(12));}
+    else {const k=eio(p(tv,L(12),L(12)+0.8));const z=1+0.32*k+0.03*p(tv,L(12),END);cz=z;cx=lerp(0,(520+280-540)*z,k);cy=lerp(-60,(1060-960)*z-60,k);}
+    camLayers(['yFar','yLights','yBack','yMid','yFg'],[0.3,0.55,0.75,1,1.5],cx,cy,cz);
+    if(lastOne&&tv<L(12))cx0=lerp(520,90,eio(p(tv,L(11),L(11)+0.5)));
+    else if(tv>=L(12))cx0=lerp(90,520,eio(p(tv,L(12),L(12)+0.5)));
+    place('col',cx0,cy0,csc);
+    show($('nmC'),win(tv,hOut,L(1),0.12),0,0.6+0.4*eb(p(tv,hOut,hOut+0.3)));
+    show($('soldL'),win(tv,SG[3],L(2),0.12),0,0.6+0.4*eb(p(tv,SG[3],SG[3]+0.3)));
+    show($('sooL'),win(tv,SG[20]+0.3,L(11),0.12),0,0.6+0.4*eb(p(tv,SG[20]+0.3,SG[20]+0.6)));
+    if(tv>=L(2)-0.15&&tv<L(4))veil=eo(p(tv,L(2)-0.15,L(2)+0.2))*(1-eio(p(tv,L(4)-0.2,L(4))));
+    if(night)veil=0.85*eo(p(tv,L(8),L(8)+0.4));
+  }
+
+  /* ===== STREET ===== */
+  if(sc==='T'){
+    const k=eio(p(tv,SG[8]-0.1,L(5)));
+    const cx=-60+900*k, cz=1.03+0.04*p(tv,L(4),L(6));
+    camLayers(['tFar','tShops','tFg'],[0.35,1,1.7],cx,0,cz);
+    $('tShopSvg').innerHTML=streetArt(t);
+    $('tSnow').innerHTML=snowArt(t,0.9,30);
+    const base=1000+280;
+    // w3: the customer who gives up waiting
+    const gq=p(tv,SG[8]-0.1,L(5)-0.1), giveUp=tv>=SG[8]-0.4;
+    const gx=380+gq*1100, gph=(t*3.2)%1, gstep=gq>0&&gq<1?Math.sin(gph*Math.PI*2):0;
+    drawM('w3','k4',{step:gstep,dy:-Math.abs(gstep)*10,rp:['phone',0,-20,8],rh:giveUp?[300,470]:[290,400],lh:giveUp&&gq===0?[60,380]:[150,470],mouth:giveUp?(gq>0?'smile':'frown'):'flat',brow:giveUp?-8:-4,browY:4,ex:giveUp?(gq>0?22:-10):-14,ey:giveUp?0:20,eye:blinkAt(t,1.3),legC:'#2f3b55',tilt:giveUp&&gq===0?-6:0});
+    place('w3',gx,base+50-832);
+    const lb=$('loadB'); lb.innerHTML=`<circle cx="75" cy="75" r="72" fill="#fff"/>`+`<g transform="translate(-25 -25) scale(1)">${spinArt(t,'#2F6B3A')}</g>`;
+    lb.style.left=(gx+170)+'px'; lb.style.top=(base-900)+'px'; lb.style.opacity=win(tv,L(4)+0.05,SG[8]-0.3,0.15);
+    // others walk out of Pine Palace with trees
+    [['w1','k1',0],['w2','k2',1]].forEach(([id,who,i])=>{const q=cl((tv-L(4)-i*0.7)/(L(6)-L(4)));const x=1300+i*260-q*260, ph=(t*3+i)%1, step=Math.sin(ph*Math.PI*2);
+      drawM(id,who,{step,dy:-Math.abs(step)*10,lp:['tree',-10,-40,-8],lh:[110,560],rh:[250,470],mouth:'grin',brow:6,browY:-4,ex:-20,ey:-2,eye:blinkAt(t,i),legC:['#3a3f45','#4b3a2f'][i]});
+      place(id,x,base+30+i*30-780);});
+    show($('ppL'),win(tv,SG[8]+0.5,L(6),0.12),0,0.6+0.4*eb(p(tv,SG[8]+0.5,SG[8]+0.8)));
+    $('ppL').style.left='1420px';$('ppL').style.top=(base-110)+'px';
+  }
+
+  /* ===== THE CALL ===== */
+  if(sc==='C'){
+    const wk=eio(p(tv,L(6),L(6)+0.45));
+    const cx=220*(1-wk)+(-30*p(tv,L(6),L(8))), cz=1.0+0.07*p(tv,L(6),L(8));
+    camLayers(['cBack','cMid'],[0.7,1],cx,0,cz);
+    $('cMid').style.filter=$('cBack').style.filter=`blur(${(1-wk)*14}px)`;
+    $('cSnow').innerHTML=snowArt(t,0.8,20);
+    const talk=((tv>=SG[11]&&tv<SG[11]+1.05)||(tv>=SG[12]&&tv<SG[13]+0.9))&&Math.sin(t*12)>0;
+    drawM('ppC','pp',{dy:br,rp:['phoneear',0,0,0],rh:[300,260],lh:[150,470],mouth:talk?'talk':(tv>=L(7)?'grin':'flat'),brow:tv>=L(7)?8:-4,browY:tv>=L(7)?-6:2,ex:-22,ey:0,eye:blinkAt(t,0.2),tilt:-4,blush:.4,legC:'#2b2f36'});
+    place('ppC',500,560);
+    show($('b1'),win(tv,SG[11]-0.05,SG[12]-0.05,0.1),0,0.6+0.4*eb(p(tv,SG[11]-0.05,SG[11]+0.25)));
+    show($('b2'),win(tv,SG[12]-0.05,L(8),0.1),0,0.6+0.4*eb(p(tv,SG[12]-0.05,SG[12]+0.25)));
+    show($('b3'),win(tv,SG[13]-0.05,L(8),0.1),0,0.6+0.4*eb(p(tv,SG[13]-0.05,SG[13]+0.25)));
+    // Col's reaction inset slides up on the punch line
+    const ii=eo(p(tv,SG[11]-0.1,SG[11]+0.3)); $('ins').style.opacity=ii*(1-p(tv,L(8)-0.15,L(8))); $('ins').style.transform=`translateY(${(1-ii)*120}px) rotate(${-3+ (1-ii)*-6}deg)`;
+    const shock=tv>=SG[13]-0.05;
+    draw('colI','col',{dy:0,rp:['phoneear',0,0,0],rh:[300,270],lh:[150,600],mouth:shock?'bigo':'o',brow:shock?-14:-4,browY:shock?6:2,ex:16,ey:shock?14:4,eye:blinkAt(t,0.7),tilt:shock?6:0,blush:shock?.9:.5});
+    const hs=eb(p(tv,SG[13]+0.95,SG[13]+1.25)); $('st1').style.opacity=win(tv,SG[13]+0.95,L(8),0.08); $('st1').style.transform=`rotate(-4deg) scale(${1.5-0.5*hs})`;
+  }
+
+  /* ===== veil + phone ===== */
+  $('veil').style.opacity=veil;
+  let phIn=0;
+  const win2=(a,b)=>eo(p(tv,a,a+0.35))*(1-eio(p(tv,b-0.3,b)));
+  if(tv>=L(2)-0.15&&tv<L(4))phIn=win2(L(2)-0.15,L(4));
+  if(tv>=L(8)+0.25&&tv<L(10))phIn=win2(L(8)+0.25,L(10));
+  $('ph').style.opacity=phIn>0.001?1:0;
+  const pz=tv<L(4)?1.0+0.06*p(tv,L(2),L(4)):1.0+0.04*p(tv,L(8),L(10));
+  $('ph').style.transform=`translateY(${(1-phIn)*1700}px) rotate(${(1-phIn)*8-1.5+Math.sin(t*0.8)*0.6}deg) scale(${0.92*pz})`;
+  $('glare').style.transform=`translateX(${Math.sin(t*0.5)*120}px)`;
+  $('sb').textContent=night?'23:12':'17:42'; $('sb').style.color='#1b1f22';
+  const nightPh=tv>=L(8);
+  // slow page: spinner, crawling bar, stopwatch, snow settling on the phone
+  $('spin').innerHTML=spinArt(t,'#8a9099');
+  const el=nightPh?0:Math.max(0,(tv-(L(2)+0.1))*3.2); // the stopwatch runs fast so the wait reads in a few seconds
+  const fastNow=nightPh&&tv>=SG[15];
+  $('wTxt').textContent=fastNow?'Loaded.':(nightPh?'0:00':mmss(el));
+  $('watch').className=fastNow?'ok':'';
+  $('wHand').setAttribute('transform',`rotate(${el*6} 27 34)`);
+  $('lbar').style.width=nightPh?(510*eo(p(tv,SG[15]-0.15,SG[15]+0.1)))+'px':(40+60*p(tv,L(2),L(4)))+'px';
+  $('lbar').style.opacity=nightPh?1-p(tv,SG[15]+0.15,SG[15]+0.3):1;
+  $('slTxt').textContent=(tv>=SG[6]+0.7&&!nightPh)?'Still loading...':'Loading...';
+  const scap=p(tv,L(3),L(3,0.8)); $('snowcap').style.opacity=nightPh?0:scap; $('snowcap').style.transform=`scaleY(${0.3+0.7*scap})`; $('snowcap').style.transformOrigin='50% 100%';
+  $('slPg').style.opacity=nightPh?1-p(tv,SG[15]+0.05,SG[15]+0.15):1;
+  const nw=nightPh?eo(p(tv,SG[15]+0.05,SG[15]+0.3)):0;
+  $('nwPg').style.opacity=nw; $('nwPg').style.transform=`translateY(${(1-nw)*60}px)`;
+  [0,1,2].forEach(i=>{const a=SG[16]+0.05+i*0.16,k=eo(p(tv,a,a+0.3));const e=$('tt'+i);e.style.opacity=p(tv,a,a+0.1);e.style.transform=`translateX(${(1-k)*80}px)`;});
+  const bb=eb(p(tv,SG[17]+0.5,SG[17]+0.8)); $('ordB').style.opacity=p(tv,SG[17]+0.5,SG[17]+0.55); $('ordB').style.transform=`scale(${(0.6+0.4*bb)*(1-0.06*win(tv,SG[17]+1.3,SG[17]+1.55,0.1))})`;
+  const tp=p(tv,SG[17]+1.3,SG[17]+1.7); $('tap').style.opacity=tv>=SG[17]+1.3?(1-tp):0; $('tap').style.left='270px'; $('tap').style.top='855px'; $('tap').style.transform=`scale(${0.6+tp*1.2})`;
+  // morning notifications
+  [0,1,2].forEach(i=>{const a=SG[19]-0.1+i*0.35; const k=eb(p(tv,a,a+0.3)); $('n'+i).style.opacity=win(tv,a,SG[20]+0.6+i*0.1,0.12); $('n'+i).style.transform=`translateY(${(1-k)*-60}px) scale(${0.9+0.1*k})`;});
+
+  /* ===== hook ===== */
+  $('HT').style.opacity=tv<hOut?1-p(tv,hOut-0.2,hOut):0;
+  const h0=eo(p(t,0,0.45));
+  $('hk1').style.transform=`translateX(${(1-h0)*-30}px) scale(${1.03-0.03*h0})`;$('hk1').style.transformOrigin='0 50%';
+  const hc=eb(p(t,0.15,0.55));
+  $('hkC').style.transformOrigin='30% 50%';$('hkC').style.transform=`rotate(${-3+Math.sin(t*5)*0.8}deg) scale(${1.12-0.12*hc})`;
+  $('hkSpin').innerHTML=spinArt(t,'#C8372D');
+
+  /* ===== re-hook ===== */
+  const rk=eb(p(tv,L(5),L(5)+0.3)); $('RH').style.opacity=win(tv,L(5),L(6),0.12); $('rh').style.transform=`scale(${0.6+0.4*rk}) rotate(${-3*rk}deg)`;
+  setCap(tv,CAP,hOut,END);
+
+  /* ===== end card ===== */
+  const w=eio(p(tv,END,END+0.3)); $('E').style.clipPath=`inset(${(1-w)*100}% 0 0 0)`;
+  const e0=eb(p(tv,END+0.2,END+0.55)); show($('ep'),p(tv,END+0.2,END+0.3),0,0.7+0.3*e0);
+  const e2=eo(p(tv,END+0.45,END+0.8)); show($('ep2'),e2,(1-e2)*40);
+  draw('dE','col',{dy:br,lh:[70,160+Math.sin(t*5)*12],rh:[330,160+Math.sin(t*5)*12],mouth:'grin',brow:8,browY:-6,ey:0,eye:blinkAt(t,0.5),tilt:3,blush:.4});
+  const be=eo(p(tv,END+0.6,END+1.0)); show($('dE'),be,(1-be)*80);
+  const lg=eb(p(tv,END+0.8,END+1.15)); show($('elogo'),p(tv,END+0.8,END+0.9),(1-lg)*30);
+  const e3=eb(p(tv,END+1.0,END+1.3)); show($('e3'),p(tv,END+1.0,END+1.1),0,0.7+0.3*e3*(1+0.03*Math.sin(Math.max(0,t-END-1.5)*6)));
+  const e4=eo(p(tv,END+1.2,END+1.5)); show($('e4'),e4,(1-e4)*20);
+};
+render(0);
+</script>
+</body></html>
