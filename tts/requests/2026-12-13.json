@@ -1,0 +1,76 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "This is Col. He sells Christmas trees.",
+   "exaggeration": 0.55,
+   "pause": 0.3
+  },
+  {
+   "text": "Two weeks to Christmas. But nobody's buying.",
+   "exaggeration": 0.62,
+   "pause": 0.35
+  },
+  {
+   "text": "So he opens his own website. And waits.",
+   "exaggeration": 0.62,
+   "pause": 0.4
+  },
+  {
+   "text": "And waits. It's still loading.",
+   "exaggeration": 0.8,
+   "pause": 0.45
+  },
+  {
+   "text": "Nobody waits that long. So they buy from Pine Palace instead.",
+   "exaggeration": 0.65,
+   "pause": 0.45
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.82,
+   "pause": 0.45
+  },
+  {
+   "text": "The Pine Palace bloke rings him. We've sold out, mate.",
+   "exaggeration": 0.65,
+   "pause": 0.3
+  },
+  {
+   "text": "Can I buy your trees? I'll sell them for you.",
+   "exaggeration": 0.85,
+   "pause": 0.5
+  },
+  {
+   "text": "That night, Col sorts it. A fast website. Real photos.",
+   "exaggeration": 0.6,
+   "pause": 0.3
+  },
+  {
+   "text": "And a big order a tree button.",
+   "exaggeration": 0.6,
+   "pause": 0.35
+  },
+  {
+   "text": "Next morning, the orders won't stop. Every tree's gone.",
+   "exaggeration": 0.72,
+   "pause": 0.35
+  },
+  {
+   "text": "Last one? The Pine Palace bloke. For his own front room.",
+   "exaggeration": 0.8,
+   "pause": 0.45
+  },
+  {
+   "text": "Open your own website. Count how long it takes.",
+   "exaggeration": 0.65,
+   "pause": 0.35
+  },
+  {
+   "text": "Follow Cyrus Digital.",
+   "exaggeration": 0.6,
+   "pause": 0.2
+  }
+ ]
+}
