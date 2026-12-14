@@ -97,6 +97,11 @@ for e in cfg['events']:
         for j in range(n):
             f0 = 2600 + 380 * ((j * 5) % 7)
             add(sum(a * sine(f0 * r, .35, d) for r, a, d in ((1, 1, .09), (1.47, .6, .06), (2.09, .35, .04))) / 2, t + j * .045 + .01 * ((j * 3) % 4), .09 * g, pan=.3 * np.sin(j))
+    elif k == 'chimes':  # wind chimes, a soft pentatonic shimmer, the 14 Dec signature cue
+        fs = (1046.5, 1174.7, 1396.9, 1568.0, 1760.0, 2093.0)
+        for j in range(e.get('n', 6)):
+            f0 = fs[(j * 4) % 6]
+            add(sum(a * sine(f0 * r, 1.6, d) for r, a, d in ((1, 1, .7), (2.76, .3, .3))) / 1.3, t + j * .11 + .03 * ((j * 7) % 3), .11 * g, pan=.4 * np.sin(j * 1.7))
     elif k == 'spin':  # loading wobble: a soft repeating blip
         for j in range(e.get('n', 6)): add(sine(620, .12, .04), t + j * e.get('gap', .32), .12 * g)
 mx = max(np.abs(L).max(), np.abs(R).max()); L, R = L / mx * .8, R / mx * .8

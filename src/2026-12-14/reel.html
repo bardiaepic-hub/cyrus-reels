@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#2a1a16}
+body{font-family:"Inter",sans-serif;color:#fff;position:relative;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+.disp{font-family:"Inter Display","Inter",sans-serif;font-weight:800;letter-spacing:-.05em}
+svg.ch{position:absolute;overflow:visible}
+.scene{position:absolute;inset:0;overflow:hidden;opacity:0}
+.ly{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 960px}
+.lab{position:absolute;padding:10px 26px 14px;border-radius:24px;background:#fff;color:#1b1f22;font-weight:800;font-size:40px;opacity:0;z-index:12;white-space:nowrap;letter-spacing:-.02em;box-shadow:0 14px 34px rgba(0,0,0,.25)}
+.bub{position:absolute;background:#fff;color:#1b1f22;border-radius:40px;font-weight:800;letter-spacing:-.02em;padding:24px 34px;font-size:56px;line-height:1.08;opacity:0;z-index:16;box-shadow:0 20px 50px rgba(0,0,0,.3);white-space:nowrap}
+.bub small{display:block;font-size:26px;color:#B8322A;margin-bottom:6px;letter-spacing:.02em}
+.stamp{position:absolute;padding:8px 28px 16px;border:10px solid #E5484D;border-radius:22px;background:#fff;color:#E5484D;font-size:66px;line-height:1;opacity:0;z-index:17;white-space:nowrap}
+#veil{position:absolute;inset:0;z-index:14;opacity:0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:radial-gradient(ellipse at 50% 55%,rgba(20,10,8,.2),rgba(20,10,8,.62))}
+
+/* PHONE */
+#ph{left:205px;top:370px;width:670px;height:1220px;z-index:15;opacity:0;transform-origin:335px 610px}
+#phb{position:absolute;inset:0;border-radius:96px;background:#1C2124;border:5px solid #2C3336;box-shadow:0 60px 140px rgba(0,0,0,.6),inset 0 0 0 3px #3a4246}
+#scr{position:absolute;left:20px;top:20px;width:630px;height:1180px;border-radius:78px;overflow:hidden;background:#FBF7F2;color:#2b2320}
+#notch{position:absolute;left:250px;top:30px;width:170px;height:46px;border-radius:24px;background:#0b0d0e;z-index:9}
+#glare{position:absolute;inset:0;z-index:8;background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.13) 48%,rgba(255,255,255,0) 58%);pointer-events:none}
+#sb{position:absolute;left:58px;top:28px;font-size:28px;font-weight:800;z-index:6;font-variant-numeric:tabular-nums;color:#2b2320}
+#ubar{position:absolute;left:24px;right:24px;top:92px;height:84px;border-radius:42px;background:#EFE9E2;font-size:34px;font-weight:700;display:flex;align-items:center;padding:0 32px;white-space:nowrap;overflow:hidden;z-index:6}
+#ubar i{width:22px;height:22px;border-radius:50%;background:#6E9C84;display:inline-block;margin-right:16px}
+.pg{position:absolute;left:0;right:0;top:196px;bottom:0;overflow:hidden}
+#oldIn{position:absolute;left:0;right:0;top:0}
+#hero{position:absolute;left:0;right:0;top:0;height:330px;overflow:hidden}
+.ph1{position:absolute;left:36px;top:350px;font-size:62px;color:#2b2320}
+.nav{position:absolute;left:36px;right:36px;top:440px;display:flex;gap:14px}
+.nav b{flex:1;height:64px;border-radius:32px;background:#EFE9E2;font-size:26px;display:flex;align-items:center;justify-content:center;color:#5a4a42}
+.para{position:absolute;left:36px;right:36px;height:22px;border-radius:11px;background:#E8E1D9}
+#note{position:absolute;left:36px;top:1020px;font-size:22px;font-weight:600;color:#a89a90;white-space:nowrap}
+#ring{position:absolute;left:14px;top:996px;width:380px;height:76px;border:7px solid #E5484D;border-radius:40px;opacity:0;transform-origin:50% 50%}
+#mag{position:absolute;left:25px;top:700px;width:580px;height:200px;border-radius:100px;background:#fff;border:10px solid #2b2320;box-shadow:0 30px 60px rgba(0,0,0,.35);opacity:0;display:flex;align-items:center;justify-content:center;font-size:37px;font-weight:800;color:#8a7c72;white-space:nowrap;letter-spacing:-.02em}
+#noV{position:absolute;left:90px;right:90px;top:560px;height:110px;border-radius:24px;background:#2b2320;color:#fff;display:flex;align-items:center;justify-content:center;gap:18px;font-size:48px;font-weight:800;opacity:0;letter-spacing:-.02em}
+#newPg{opacity:0;background:#FBF7F2}
+#gvH{position:absolute;left:36px;top:30px;font-size:64px;color:#2b2320}
+#gvS{position:absolute;left:38px;top:112px;font-size:28px;font-weight:700;color:#6E9C84}
+.gv{position:absolute;left:30px;right:30px;height:190px;border-radius:30px;background:linear-gradient(135deg,#6E9C84,#4d7a63);color:#fff;padding:28px 32px;opacity:0;box-shadow:0 14px 30px rgba(60,90,70,.3)}
+.gv b{display:block;font-size:46px;letter-spacing:-.03em}
+.gv span{display:block;font-size:26px;font-weight:700;opacity:.85;margin-top:8px}
+.gv i{position:absolute;right:26px;top:24px;width:80px;height:80px}
+#buyB{position:absolute;left:30px;right:30px;top:650px;height:120px;border-radius:60px;background:#C8372D;color:#fff;font-size:48px;font-weight:800;display:flex;align-items:center;justify-content:center;letter-spacing:-.02em;opacity:0;box-shadow:0 16px 36px rgba(200,55,45,.4)}
+#tap{position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(69,217,209,.45);border:6px solid #1AA6A0;opacity:0;z-index:7}
+#sent{position:absolute;left:60px;right:60px;top:820px;height:130px;border-radius:34px;background:#18794e;color:#fff;display:flex;align-items:center;gap:22px;padding:0 30px;font-size:44px;font-weight:800;opacity:0;letter-spacing:-.02em}
+#sent small{display:block;font-size:24px;font-weight:700;opacity:.85}
+#flyE{position:absolute;left:250px;top:880px;width:140px;height:92px;opacity:0;z-index:9}
+
+/* notifications */
+.nt{position:absolute;left:90px;width:800px;height:124px;border-radius:34px;background:rgba(250,250,252,.96);color:#1b1f22;display:flex;align-items:center;padding:0 28px;gap:22px;font-size:36px;font-weight:800;z-index:17;opacity:0;box-shadow:0 18px 40px rgba(0,0,0,.25);letter-spacing:-.02em}
+.nt i{width:70px;height:70px;border-radius:18px;background:#6E9C84;display:flex;align-items:center;justify-content:center;flex:none}
+.nt small{display:block;font-size:24px;color:#6b7178;font-weight:700}
+.nt.hi{outline:8px solid #45D9D1}
+
+/* voucher close-up */
+#VC{left:150px;top:640px;width:780px;height:470px;border-radius:44px;background:linear-gradient(135deg,#6E8F74,#4B6B52);border:8px solid #E9C46A;box-shadow:0 50px 120px rgba(0,0,0,.55);z-index:15;opacity:0;transform-origin:50% 50%;overflow:hidden}
+#VC .vl{position:absolute;left:50px;top:46px;font-size:34px;font-weight:800;color:#E9C46A;letter-spacing:.14em}
+#VC .vt{position:absolute;left:46px;top:96px;font-size:120px;line-height:.92;color:#fff}
+#VC .vs{position:absolute;left:50px;top:340px;font-size:40px;font-weight:700;color:#F4EFE6}
+#VC .leaf{position:absolute;right:40px;top:40px;width:180px;height:180px}
+#VC .sh{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.22) 45%,rgba(255,255,255,0) 55%)}
+
+/* captions */
+#cap{left:60px;top:220px;width:860px;font-weight:800;font-size:62px;line-height:1.06;letter-spacing:-.035em;color:#fff;z-index:20}
+#cap span{color:#45D9D1}
+#cap span.r{color:#FF6B66}
+#cap em{font-style:normal;background:rgba(11,13,14,.86);padding:4px 20px 8px;border-radius:16px;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.28}
+/* hook */
+#HT{inset:0;z-index:18}
+#hk1{left:60px;top:230px;font-size:132px;line-height:1;color:#fff;white-space:nowrap;text-shadow:0 10px 40px rgba(0,0,0,.45)}
+#hkC{left:52px;top:400px;padding:30px 44px 40px 40px;background:#fff;color:#0B0D0E;border-radius:44px;box-shadow:0 30px 70px rgba(0,0,0,.45);display:flex;align-items:center;gap:30px}
+#hkC b{font-size:130px;line-height:.9;white-space:nowrap;font-family:"Inter Display","Inter",sans-serif;font-weight:800;letter-spacing:-.05em}
+#hkC b u{text-decoration:none;color:#C8372D}
+/* re-hook */
+#RH{inset:0;z-index:19;opacity:0;background:rgba(20,10,8,.68)}
+#rh{left:60px;top:700px;width:880px;text-align:center;font-size:140px;line-height:.92;color:#fff}
+/* end */
+#E{inset:0;background:#0B0D0E;clip-path:inset(100% 0 0 0);border-top:14px solid #45D9D1;z-index:30}
+#ep{left:60px;top:230px;width:900px;font-size:104px;line-height:.94;color:#45D9D1}
+#ep2{left:64px;top:470px;width:860px;font-size:96px;line-height:.98;color:#fff}
+#dE{left:350px;top:610px;overflow:hidden}
+#elogo{left:360px;top:1150px;width:360px}
+#e3{left:150px;width:780px;top:1345px;height:110px;border-radius:99px;background:#45D9D1;color:#07090A;font-weight:800;font-size:44px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center}
+#e4{left:60px;width:900px;text-align:center;top:1478px;font-weight:800;font-size:42px;color:#fff;letter-spacing:-.02em}
+#grain{position:absolute;inset:0;z-index:25;pointer-events:none;opacity:.05;background-image:repeating-radial-gradient(circle at 17% 23%,#000 0 1px,transparent 1px 3px)}
+#vig{position:absolute;inset:0;z-index:13;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 52%,rgba(20,8,4,.42))}
+</style></head><body>
+
+<!-- ===== MEL'S TREATMENT ROOM (evening, morning) ===== -->
+<div class="scene" id="M">
+  <div class="ly" id="mWall"><svg id="mWallSvg" width="1600" height="1920" viewBox="0 0 1600 1920" style="position:absolute;left:-260px;top:0"></svg></div>
+  <div class="ly" id="mBack"><svg id="mBackSvg" width="1700" height="1920" viewBox="0 0 1700 1920" style="position:absolute;left:-310px;top:0"></svg></div>
+  <div class="ly" id="mMid">
+    <svg class="ch" id="mel" viewBox="0 0 400 1040" width="560" height="1456"></svg>
+    <svg id="mCounterSvg" width="1700" height="1920" viewBox="0 0 1700 1920" style="position:absolute;left:-310px;top:0"></svg>
+    <svg class="ch" id="stM" viewBox="0 0 400 1040" width="500" height="1300"></svg>
+  </div>
+  <div class="ly" id="mFg"><svg id="mFgSvg" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0;filter:blur(11px)"></svg></div>
+  <div id="mShaft" class="abs" style="inset:0;mix-blend-mode:screen;pointer-events:none"></div>
+  <svg id="mHaze" width="1080" height="1920" style="position:absolute;left:0;top:0"></svg>
+  <div class="lab" id="nmM" style="left:90px;top:1260px;background:#6E9C84;color:#fff">Mel</div>
+  <div class="lab" id="soldL" style="left:520px;top:860px;color:#C8372D">Vouchers sold: 0</div>
+  <div class="lab" id="hubL" style="left:90px;top:1440px;background:#B8322A;color:#fff">First buyer: her husband</div>
+</div>
+
+<!-- ===== STREET: Mel's door vs Willow Spa (night) ===== -->
+<div class="scene" id="S">
+  <div class="abs" style="inset:0;background:linear-gradient(180deg,#0E1430,#25264A 50%,#4A3550)"></div>
+  <div class="ly" id="sFar"><svg id="sFarSvg" width="2600" height="900" viewBox="0 0 2600 900" style="position:absolute;left:-200px;top:200px"></svg></div>
+  <div class="ly" id="sShops">
+    <svg id="sShopSvg" width="2400" height="1640" viewBox="0 0 2400 1640" style="position:absolute;left:-60px;top:280px"></svg>
+    <svg class="ch" id="w1" viewBox="0 0 400 1040" width="300" height="780"></svg>
+    <svg class="ch" id="w2" viewBox="0 0 400 1040" width="300" height="780"></svg>
+    <svg class="ch" id="w3" viewBox="0 0 400 1040" width="320" height="832"></svg>
+    <div class="lab" id="sp0" style="background:#5E7D64;color:#fff;font-size:34px;line-height:1.05"><small style="display:block;font-size:20px;color:#E9C46A;letter-spacing:.12em">WILLOW SPA</small>Voucher sent &#10003;</div>
+    <div class="lab" id="sp1" style="background:#5E7D64;color:#fff;font-size:34px;line-height:1.05"><small style="display:block;font-size:20px;color:#E9C46A;letter-spacing:.12em">WILLOW SPA</small>Voucher sent &#10003;</div>
+    <div class="lab" id="sp2" style="background:#5E7D64;color:#fff;font-size:34px;line-height:1.05"><small style="display:block;font-size:20px;color:#E9C46A;letter-spacing:.12em">WILLOW SPA</small>Voucher sent &#10003;</div>
+    <svg id="flyS" width="2400" height="1640" viewBox="0 0 2400 1640" style="position:absolute;left:-60px;top:280px;z-index:11"></svg>
+  </div>
+  <div class="ly" id="sFg"><svg id="sFgSvg" width="2600" height="1920" viewBox="0 0 2600 1920" style="position:absolute;left:0;top:0;filter:blur(10px)"></svg></div>
+  <svg id="sSnow" width="1080" height="1920" style="position:absolute;left:0;top:0"></svg>
+</div>
+
+<!-- ===== HOME: living room (evening, then night) ===== -->
+<div class="scene" id="H">
+  <div class="ly" id="hBack"><svg id="hBackSvg" width="1600" height="1920" viewBox="0 0 1600 1920" style="position:absolute;left:-260px;top:0"></svg></div>
+  <div class="ly" id="hMid">
+    <svg class="ch" id="melH" viewBox="0 0 400 1040" width="520" height="1352"></svg>
+    <svg class="ch" id="steve" viewBox="0 0 400 1040" width="540" height="1404"></svg>
+  </div>
+  <div class="ly" id="hFg"><svg id="hFgSvg" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0;filter:blur(12px)"></svg></div>
+  <div id="hGlow" class="abs" style="inset:0;mix-blend-mode:screen;pointer-events:none"></div>
+  <div id="hNight" class="abs" style="inset:0;background:linear-gradient(180deg,rgba(8,8,26,.7),rgba(14,10,24,.55));opacity:0"></div>
+  <div class="bub" id="b1" style="left:60px;top:1150px;font-size:50px"><small>STEVE</small>"Thought you deserved<br>a treat, love."</div>
+  <div class="abs" id="ins" style="left:690px;top:1200px;width:260px;height:320px;border-radius:40px;overflow:hidden;border:8px solid #fff;box-shadow:0 30px 70px rgba(0,0,0,.45);opacity:0;z-index:16;background:linear-gradient(180deg,#5a3a2e,#3a2420)">
+    <svg class="ch" id="melI" viewBox="0 0 400 560" width="240" height="336" style="left:2px;top:14px"></svg>
+  </div>
+  <div class="stamp disp" id="st1" style="left:90px;top:390px;font-size:60px">Her trade. Their voucher.</div>
+</div>
+
+<div id="vig"></div>
+<div id="veil"></div>
+
+<!-- voucher close-up -->
+<div class="abs" id="VC"><div class="vl">WILLOW SPA</div><div class="vt disp">Spa day<br>for one.</div><div class="vs">Gift voucher. For Mel, love Steve x</div>
+  <svg class="leaf" viewBox="0 0 180 180"><path d="M90 160 C30 120 30 50 90 16 C150 50 150 120 90 160Z" fill="#E9C46A" opacity=".9"/><path d="M90 160 L90 40" stroke="#4B6B52" stroke-width="7"/><path d="M90 100 L60 76 M90 80 L118 58 M90 124 L120 102" stroke="#4B6B52" stroke-width="6"/></svg><div class="sh" id="vcSh"></div></div>
+
+<!-- morning notifications -->
+<div class="nt" id="n0" style="top:430px"><i><svg width="46" height="34" viewBox="-70 -46 140 92"><rect x="-70" y="-46" width="140" height="92" rx="10" fill="#fff"/><path d="M-70 -42 L0 8 L70 -42" fill="none" stroke="#6E9C84" stroke-width="10"/></svg></i><div id="n0t">Gift voucher sold<small id="n0s">60 min massage</small></div></div>
+<div class="nt" id="n1" style="top:572px"><i><svg width="46" height="34" viewBox="-70 -46 140 92"><rect x="-70" y="-46" width="140" height="92" rx="10" fill="#fff"/><path d="M-70 -42 L0 8 L70 -42" fill="none" stroke="#6E9C84" stroke-width="10"/></svg></i><div>Gift voucher sold<small>90 min massage</small></div></div>
+<div class="nt" id="n2" style="top:714px"><i><svg width="46" height="34" viewBox="-70 -46 140 92"><rect x="-70" y="-46" width="140" height="92" rx="10" fill="#fff"/><path d="M-70 -42 L0 8 L70 -42" fill="none" stroke="#6E9C84" stroke-width="10"/></svg></i><div>Gift voucher sold<small>60 min massage</small></div></div>
+
+<!-- PHONE -->
+<div class="abs" id="ph"><div id="phb"></div>
+  <div id="scr">
+    <div id="sb">18:20</div>
+    <div id="ubar"><i></i><span id="url">melsmassage.co.uk</span></div>
+    <div class="pg" id="oldPg">
+      <div id="oldIn">
+        <div id="hero"><svg width="630" height="330" viewBox="0 0 630 330" id="heroSvg"></svg></div>
+        <div class="ph1 disp">Mel's Massage</div>
+        <div class="nav"><b>Treatments</b><b>About me</b><b>Contact</b></div>
+        <div class="para" style="top:540px;right:80px"></div><div class="para" style="top:580px"></div><div class="para" style="top:620px;right:140px"></div>
+        <div class="para" style="top:690px;right:60px"></div><div class="para" style="top:730px"></div><div class="para" style="top:770px;right:200px"></div>
+        <div class="para" style="top:840px;right:100px"></div><div class="para" style="top:880px;right:30px"></div><div class="para" style="top:920px;right:240px"></div>
+        <div id="note">Gift vouchers? Pop in and ask.</div>
+        <div id="ring"></div>
+      </div>
+      <div id="noV"><svg width="56" height="56" viewBox="0 0 56 56"><circle cx="24" cy="24" r="16" fill="none" stroke="#fff" stroke-width="6"/><path d="M36 36 L50 50" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>"voucher": 0 results</div>
+      <div id="mag">Gift vouchers? Pop in and ask.</div>
+    </div>
+    <div class="pg" id="newPg">
+      <div class="disp" id="gvH">Gift vouchers</div>
+      <div id="gvS">Buy one now. Sent straight by email.</div>
+      <div class="gv" id="g0" style="top:180px"><b>60 min massage</b><span>Voucher, any date</span><i><svg viewBox="-70 -50 140 100" width="80" height="80"><rect x="-60" y="-40" width="120" height="80" rx="10" fill="#fff"/><path d="M-60 -36 L0 6 L60 -36" fill="none" stroke="#6E9C84" stroke-width="8"/></svg></i></div>
+      <div class="gv" id="g1" style="top:400px"><b>90 min massage</b><span>Voucher, any date</span><i><svg viewBox="-70 -50 140 100" width="80" height="80"><rect x="-60" y="-40" width="120" height="80" rx="10" fill="#fff"/><path d="M-60 -36 L0 6 L60 -36" fill="none" stroke="#6E9C84" stroke-width="8"/></svg></i></div>
+      <div id="buyB">Buy a gift voucher</div>
+      <div id="sent"><svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#fff"/><path d="M16 31 L26 41 L45 20" stroke="#18794e" stroke-width="7" fill="none" stroke-linecap="round"/></svg><div>Sent by email<small>To: whoever's lucky</small></div></div>
+      <svg id="flyE" viewBox="-70 -46 140 92"><rect x="-70" y="-46" width="140" height="92" rx="10" fill="#C8372D"/><path d="M-70 -42 L0 8 L70 -42" fill="none" stroke="#a32a22" stroke-width="6"/><path d="M-6 -46 L6 -46 L6 46 L-6 46Z" fill="#E9C46A"/></svg>
+      <div id="tap"></div>
+    </div>
+  </div>
+  <div id="notch"></div><div id="glare"></div>
+</div>
+
+<div class="abs" id="HT">
+  <div class="abs disp" id="hk1">Christmas rush.</div>
+  <div class="abs" id="hkC"><b>Zero<br>vouchers<br><u>sold.</u></b><svg id="hkGift" width="210" height="220" viewBox="-80 -95 160 170"></svg></div>
+</div>
+<div class="abs" id="RH"><div class="abs disp" id="rh">And then it got worse.</div></div>
+<div class="abs" id="cap"></div>
+
+<div class="abs" id="E">
+  <div class="abs disp" id="ep">Know a massage therapist?</div>
+  <div class="abs disp" id="ep2">Send them this.</div>
+  <svg class="ch" id="dE" viewBox="0 0 400 560" width="380" height="532"></svg>
+  <img class="abs" id="elogo" src="../../brand/logo-light.svg">
+  <div class="abs" id="e3">Follow for more stories</div>
+  <div class="abs" id="e4">@cyrusdigital</div>
+</div>
+<div id="grain"></div>
+
+<script src="people.js"></script>
+<script>
+// TIMING. SS[i] = start (reel seconds) of each spoken sentence of voice line i (tts/requests/2026-12-14.json), VEND = end of the last word.
+// From silencedetect (noise=-35dB:d=0.2) on src/2026-12-14/vo_tight.wav (tts/out/2026-12-14.wav, Chatterbox lewis, 50.4s raw,
+// pauses over 0.6s trimmed to 0.45s, others capped at 0.3s, 43.8s), plus 0.2s mix delay. Phrases checked with pocketsphinx.
+let SS=[[0.451, 1.401], [2.942, 4.463], [6.369, 7.488], [9.007, 10.853], [12.202, 13.322], [14.672, 15.828], [18.119], [19.833, 22.169], [23.755, 25.093], [26.973, 28.886], [30.902, 32.284], [33.564], [35.877, 36.63, 37.699], [38.949, 40.801], [42.157]];
+let VEND=43.679;
+let LT=SS.map(a=>a[0]);
+const S=(i,j)=>SS[i][j||0];
+const L=(i,f)=>LT[i]+(f||0)*(((i+1<LT.length)?LT[i+1]:VEND)-LT[i]);
+let END=LT[14]-0.15;
+
+/* ---------- full-figure: person() torso clipped at the hips, plus legs and shoes ---------- */
+function member(who,o){
+  const P=PEOPLE[who]; const st=o.step||0, wide=o.wide||0, legC=o.legC||'#2b2f36';
+  const hipY=690;
+  const fA=[150-wide*40+st*46,1000-Math.max(0,-st)*20], fB=[250+wide*40-st*46,1000-Math.max(0,st)*20];
+  let s=`<defs><clipPath id="cp_${o.cid||who}"><rect x="-200" y="-200" width="800" height="${hipY+200+20}"/></clipPath></defs>`;
+  s+=`<g transform="translate(0 ${o.dy||0})">`;
+  s+=`<path d="M150 ${hipY-10} L${fA[0]} ${fA[1]}" stroke="${legC}" stroke-width="70" stroke-linecap="round"/>`;
+  s+=`<path d="M250 ${hipY-10} L${fB[0]} ${fB[1]}" stroke="${legC}" stroke-width="70" stroke-linecap="round"/>`;
+  s+=`<path d="M${fA[0]-50} ${fA[1]+36} Q${fA[0]-50} ${fA[1]-10} ${fA[0]} ${fA[1]-6} Q${fA[0]+34} ${fA[1]} ${fA[0]+34} ${fA[1]+36}Z" fill="#3a2a20"/><path d="M${fB[0]-34} ${fB[1]+36} Q${fB[0]-34} ${fB[1]} ${fB[0]} ${fB[1]-6} Q${fB[0]+50} ${fB[1]-10} ${fB[0]+50} ${fB[1]+36}Z" fill="#3a2a20"/>`;
+  s+=`<path d="M106 ${hipY-40} Q200 ${hipY+10} 294 ${hipY-40} L302 ${hipY+20} Q200 ${hipY+50} 98 ${hipY+20}Z" fill="${legC}"/>`;
+  s+=`</g>`;
+  const po=Object.assign({},o); delete po.step; delete po.wide; delete po.legC; delete po.cid;
+  s+=`<g clip-path="url(#cp_${o.cid||who})">${person(who,po)}</g>`;
+  return s;
+}
+function drawM(id,who,o){const el=$(id);o=Object.assign({cid:id},o);const s=who+JSON.stringify(o);if(el._s!==s){el.innerHTML=member(who,o);el._s=s;}}
+function place(id,x,y,sc){const el=$(id);el.style.left=x+'px';el.style.top=y+'px';el.style.transform=sc?`scale(${sc})`:'';el.style.transformOrigin='50% 100%';}
+function camLayers(ids,ds,x,y,z){ids.forEach((id,i)=>{const d=ds[i];$(id).style.transform=`translate(${-x*d}px,${-y*d}px) scale(${1+(z-1)*d})`;});}
+
+/* ---------- art ---------- */
+function giftIcon(t){const b=Math.sin(t*6)*6;return `<g transform="rotate(${b})"><rect x="-62" y="-20" width="124" height="90" rx="10" fill="#C8372D"/><rect x="-70" y="-44" width="140" height="34" rx="8" fill="#a32a22"/><rect x="-10" y="-44" width="20" height="114" fill="#E9C46A"/><path d="M0 -44 C-40 -90 -66 -40 0 -44 C66 -40 40 -90 0 -44Z" fill="#E9C46A"/></g>`;}
+function candle(x,y,h,t,i){const fl=1+0.12*Math.sin(t*13+i*2)+0.06*Math.sin(t*29+i);return `<g transform="translate(${x} ${y})"><circle cy="${-h-24}" r="${70*fl}" fill="#FFB25A" opacity=".16"/><rect x="-22" y="${-h}" width="44" height="${h}" rx="8" fill="#F4EFE6"/><rect x="-22" y="${-h}" width="14" height="${h}" rx="7" fill="#fff" opacity=".5"/><path d="M0 ${-h-4} q-12 -16 0 -${38*fl} q12 22 0 ${38*fl}Z" fill="#FFC864"/><path d="M0 ${-h-6} q-5 -8 0 -18 q5 10 0 18Z" fill="#fff"/></g>`;}
+function wallArt(mode){ // treatment room back wall: clay plaster, arched alcove with shelves, window
+  const day=mode==='morn';
+  let s=`<defs><linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${day?'#E8B79C':'#7A3F30'}"/><stop offset="1" stop-color="${day?'#D99A7C':'#5a2c22'}"/></linearGradient>
+  <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${day?'#BFE0F2':'#141A3E'}"/><stop offset="1" stop-color="${day?'#FBEFD9':'#3a2f55'}"/></linearGradient></defs>`;
+  s+=`<rect width="1600" height="1920" fill="url(#wl)"/>`;
+  for(let i=0;i<40;i++)s+=`<ellipse cx="${(i*263)%1600}" cy="${(i*397)%1300}" rx="${60+(i*37)%90}" ry="${30+(i*19)%40}" fill="#fff" opacity="${day?0.05:0.03}"/>`;
+  // arched alcove with shelves (left)
+  s+=`<path d="M260 1180 L260 520 Q260 360 420 360 Q580 360 580 520 L580 1180Z" fill="${day?'#C98468':'#4a241b'}"/>`;
+  [[620,'#F4EFE6','#e3d9cc'],[820,'#9FC1AE','#86aa96'],[1020,'#F4EFE6','#e3d9cc']].forEach(([y,c,c2])=>{s+=`<rect x="270" y="${y}" width="300" height="16" fill="${day?'#a8664c':'#3a1c14'}"/>`;for(let k=0;k<4;k++)s+=`<g transform="translate(${305+k*64} ${y-42})"><ellipse rx="30" ry="40" fill="${c}"/><ellipse rx="14" ry="22" fill="${c2}"/></g>`;});
+  // window (right) with snow outside
+  s+=`<rect x="1060" y="420" width="380" height="560" rx="16" fill="url(#win)"/><path d="M1250 420 L1250 980 M1060 700 L1440 700" stroke="${day?'#e9dccf':'#2b1a16'}" stroke-width="16"/><rect x="1060" y="420" width="380" height="560" rx="16" fill="none" stroke="${day?'#f4ebe1':'#3a221c'}" stroke-width="20"/>`;
+  s+=`<rect x="1040" y="970" width="420" height="26" rx="8" fill="${day?'#f4ebe1':'#3a221c'}"/>`;
+  // pendant lamp
+  s+=`<path d="M760 0 L760 300" stroke="#2b1a16" stroke-width="6"/><path d="M680 360 Q760 260 840 360Z" fill="#E9C46A"/>`;
+  // floor
+  s+=`<rect x="0" y="1380" width="1600" height="540" fill="${day?'#B98A68':'#4a2e22'}"/>`;
+  for(let i=0;i<9;i++)s+=`<path d="M0 ${1400+i*60} L1600 ${1400+i*60}" stroke="#000" stroke-opacity=".08" stroke-width="4"/>`;
+  return s;
+}
+function treeArt(x,y,h,t,lit){ // little Christmas tree with twinkling lights
+  const w=h*0.6; let s=`<g transform="translate(${x} ${y})"><rect x="-30" y="-40" width="60" height="40" rx="6" fill="#B8322A"/>`;
+  for(let k=0;k<3;k++){const top=-h+k*h*0.26, bot=-h*0.12-(2-k)*h*0.22, ww=w*(0.55+k*0.24);s+=`<path d="M0 ${top} L${ww/2} ${bot} Q0 ${bot+h*0.05} ${-ww/2} ${bot}Z" fill="#2F6B3A"/><path d="M0 ${top} L${-ww/2} ${bot} Q${-ww/4} ${bot+h*0.03} 0 ${bot+h*0.04}Z" fill="#000" opacity=".14"/>`;}
+  const cs=['#FFD25A','#FF6B66','#45D9D1','#fff'];
+  for(let i=0;i<14;i++){const yy=-h*0.85+i*h*0.055, xx=Math.sin(i*2.3)*w*0.04*(i+1)*0.6;const tw=0.5+0.5*Math.sin(t*4.5+i*1.7);s+=`<circle cx="${xx}" cy="${yy}" r="${h*0.04*tw}" fill="${cs[i%4]}" opacity="${lit*0.25}"/><circle cx="${xx}" cy="${yy}" r="${h*0.016}" fill="${cs[i%4]}" opacity="${(0.4+0.6*tw)*Math.max(0.4,lit)}"/>`;}
+  s+=`<path d="M0 ${-h-26} l8 18 l20 2 l-15 13 l5 20 l-18 -11 l-18 11 l5 -20 l-15 -13 l20 -2z" fill="#E9C46A"/>`;
+  return s+`</g>`;
+}
+function roomBack(mode,t){ // massage table, plant, candles on the floor line (behind Mel)
+  const day=mode==='morn';
+  let s='';
+  // massage table
+  s+=`<g transform="translate(560 1250)"><rect x="-20" y="0" width="34" height="210" fill="#6b4a2e"/><rect x="560" y="0" width="34" height="210" fill="#6b4a2e"/><rect x="-60" y="-70" width="720" height="86" rx="30" fill="#F4EFE6"/><rect x="-60" y="-12" width="720" height="28" rx="12" fill="#e3d9cc"/><rect x="380" y="-116" width="200" height="56" rx="20" fill="#9FC1AE"/><rect x="420" y="-150" width="140" height="40" rx="16" fill="#F4EFE6"/>`;
+  [[80,-86],[130,-96],[180,-86]].forEach(([a,b])=>{s+=`<ellipse cx="${a}" cy="${b}" rx="28" ry="16" fill="#2b2320"/><ellipse cx="${a-6}" cy="${b-5}" rx="10" ry="4" fill="#fff" opacity=".3"/>`;});
+  s+=`</g>`;
+  // monstera plant (far right)
+  s+=`<g transform="translate(1500 1400)"><path d="M-60 0 L60 0 L46 -110 L-46 -110Z" fill="#C98468"/>`;
+  [[-120,-330,-30],[40,-400,10],[150,-300,40],[-40,-250,-10],[90,-220,25]].forEach(([a,b,r])=>{s+=`<path d="M0 -110 Q${a/2} ${b/2} ${a} ${b}" stroke="#3f6b3a" stroke-width="10" fill="none"/><g transform="translate(${a} ${b}) rotate(${r})"><path d="M0 -80 C70 -60 80 40 0 70 C-80 40 -70 -60 0 -80Z" fill="#3f7a46"/><path d="M0 -70 L0 60" stroke="#2f5e36" stroke-width="5"/></g>`;});
+  s+=`</g>`;
+  // Christmas tree beside the window
+  s+=treeArt(1180,1380,420,t,day?0.4:1);
+  return s;
+}
+function counterArt(mode,t,sold,dust){ // reception counter in front, right, with the gift voucher stand
+  const day=mode==='morn';
+  let s=`<g transform="translate(1060 1330)">`;
+  s+=`<rect x="0" y="0" width="560" height="560" fill="${day?'#E9DCCB':'#C8B39A'}"/><rect x="0" y="0" width="560" height="40" rx="8" fill="${day?'#6b4a2e':'#4a2e1e'}"/><rect x="-20" y="-16" width="600" height="30" rx="10" fill="#8a5a3a"/>`;
+  for(let i=0;i<5;i++)s+=`<rect x="${30+i*108}" y="70" width="80" height="460" rx="12" fill="#000" opacity=".05"/>`;
+  // voucher stand
+  s+=`<g transform="translate(150 -16)"><rect x="-10" y="-190" width="290" height="190" rx="14" fill="#fff" opacity=".22" stroke="#fff" stroke-opacity=".5" stroke-width="4"/>`;
+  for(let k=0;k<5;k++){const sl=(sold>k)?-260*cl(sold-k):0;s+=`<g transform="translate(${20+k*52} ${-150+sl}) rotate(${-6+k*3})" opacity="${sold>k?1-cl(sold-k):1}"><rect x="0" y="0" width="70" height="130" rx="8" fill="#C8372D"/><rect x="30" y="0" width="10" height="130" fill="#E9C46A"/></g>`;}
+  s+=`<rect x="-10" y="-240" width="290" height="58" rx="12" fill="#F4EFE6"/><text x="135" y="-200" text-anchor="middle" font-family="Inter" font-weight="800" font-size="32" fill="#B8322A" letter-spacing="-1">GIFT VOUCHERS</text>`;
+  if(dust>0){s+=`<path d="M-10 -182 Q40 -140 30 -60 M-10 -182 Q60 -170 110 -120 M-10 -182 Q20 -110 -4 -40 M30 -60 Q60 -110 110 -120 M14 -100 Q50 -120 76 -150" stroke="#fff" stroke-width="2.5" fill="none" opacity="${0.75*dust}"/>`;}
+  s+=`</g>`;
+  // card terminal and a candle on the counter
+  s+=`<g transform="translate(470 -16)"><rect x="-40" y="-110" width="80" height="110" rx="12" fill="#2b2f36"/><rect x="-28" y="-96" width="56" height="40" rx="5" fill="#8fd6c9" opacity="${day?0.7:0.4}"/></g>`;
+  s+=candle(60,-16,90,t,1);
+  s+=`</g>`;
+  return s;
+}
+function mFgArt(){ // blurred foreground: leaves bottom left, a candle glow bottom right
+  let s='';
+  [[-60,1700,-30],[40,1620,-10],[-20,1820,20],[120,1760,6]].forEach(([x,y,r])=>{s+=`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 -140 C130 -100 150 80 0 130 C-150 80 -130 -100 0 -140Z" fill="#2f5a34"/></g>`;});
+  s+=`<circle cx="1000" cy="1820" r="170" fill="#FFB25A" opacity=".35"/><rect x="950" y="1760" width="100" height="200" rx="16" fill="#F4EFE6" opacity=".9"/>`;
+  return s;
+}
+function hazeArt(t,k,day){ // drifting steam and dust in the light
+  let s='';
+  for(let i=0;i<34;i++){const d=i%3, r=[3,5,8][d];const x=((i*173.3+t*(8+d*6)+Math.sin(t*0.6+i)*40)%1180+1180)%1180-50;const y=((i*311.7-t*(14+d*10))%1900+1900)%1900;
+    s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${day?'#fff':'#FFD9A8'}" opacity="${k*[0.35,0.5,0.25][d]*(0.6+0.4*Math.sin(t*2+i))}"/>`;}
+  for(let i=0;i<4;i++){const x=300+i*200+Math.sin(t*0.4+i)*80, y=1100-((t*40+i*300)%900);s+=`<ellipse cx="${x}" cy="${y}" rx="160" ry="60" fill="#fff" opacity="${k*0.05}"/>`;}
+  return s;
+}
+function heroArt(){ // Mel's site hero: a calm treatment room photo
+  let s=`<rect width="630" height="330" fill="#C98468"/><rect y="250" width="630" height="80" fill="#8a5a3a"/><rect x="120" y="190" width="400" height="56" rx="20" fill="#F4EFE6"/><rect x="380" y="160" width="120" height="36" rx="14" fill="#9FC1AE"/>`;
+  s+=candle(70,250,70,0,0)+candle(570,250,50,0,1);
+  s+=`<path d="M300 0 L300 70" stroke="#2b1a16" stroke-width="4"/><path d="M250 110 Q300 50 350 110Z" fill="#E9C46A"/>`;
+  return s;
+}
+// ---------- street ----------
+function farArt(){let s='';for(let i=0;i<18;i++){const x=i*150,h=160+((i*73)%140);s+=`<rect x="${x}" y="${560-h}" width="150" height="${340+h}" fill="#1a1c3a"/>`;
+  for(let j=0;j<3;j++)if((i*7+j*3)%4!==0)s+=`<rect x="${x+26+j*36}" y="${600-h+((j*37)%60)}" width="22" height="30" rx="3" fill="#FFD58A" opacity=".75"/>`;
+  s+=`<rect x="${x}" y="${552-h}" width="150" height="10" fill="#cfd3ea" opacity=".8"/>`;}return s;}
+function streetArt(t,popK){
+  let s=`<defs><filter id="glow" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="12"/></filter>
+  <linearGradient id="wsw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9C2"/><stop offset="1" stop-color="#F3CF95"/></linearGradient></defs>`;
+  s+=`<rect x="0" y="1000" width="2400" height="700" fill="#5a5c74"/><rect x="0" y="1000" width="2400" height="44" fill="#d9dbea"/>`;
+  for(let i=0;i<12;i++)s+=`<rect x="${i*230+40}" y="1250" width="120" height="16" fill="#fff" opacity=".7"/>`;
+  // Mel's shop (left): warm clay, dim, sign, window note, closed door, bell
+  s+=`<rect x="20" y="300" width="900" height="720" fill="#7A3F30"/><rect x="60" y="340" width="820" height="110" rx="10" fill="#F4EFE6"/>`;
+  s+=`<text x="470" y="420" text-anchor="middle" font-family="Inter" font-weight="900" font-size="72" fill="#5a826c" letter-spacing="-2">MEL'S MASSAGE</text>`;
+  s+=`<rect x="70" y="500" width="480" height="440" fill="#3a1f18"/><rect x="70" y="500" width="480" height="440" fill="#FFB25A" opacity=".18"/>`;
+  s+=candle(160,930,60,t,3)+candle(460,930,80,t,4);
+  s+=`<g transform="translate(310 690) rotate(-3)"><rect x="-200" y="-70" width="400" height="140" rx="10" fill="#FFF6C9"/><text x="0" y="-14" text-anchor="middle" font-family="Inter" font-weight="800" font-size="36" fill="#5a4a42">Gift vouchers?</text><text x="0" y="36" text-anchor="middle" font-family="Inter" font-weight="800" font-size="36" fill="#5a4a42">Pop in and ask.</text></g>`;
+  s+=`<rect x="620" y="520" width="240" height="480" rx="8" fill="#5a826c"/><rect x="650" y="560" width="180" height="200" rx="6" fill="#2b1a16" opacity=".6"/><circle cx="830" cy="790" r="12" fill="#E9C46A"/>`;
+  s+=`<g transform="translate(740 520) rotate(${Math.sin(t*1.3)*2})"><path d="M0 0 L0 30" stroke="#E9C46A" stroke-width="4"/><path d="M-18 60 Q0 20 18 60Z" fill="#E9C46A"/></g>`;
+  s+=`<g transform="translate(740 640)"><rect x="-70" y="-30" width="140" height="60" rx="10" fill="#fff"/><text x="0" y="12" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" fill="#B8322A">OPEN</text></g>`;
+  // Willow Spa (right): sage, gold, glowing
+  s+=`<rect x="1200" y="140" width="1120" height="880" fill="#3E5A46"/>`;
+  const gl=0.78+0.22*Math.sin(t*7)*Math.sin(t*2.1);
+  s+=`<text x="1760" y="330" text-anchor="middle" font-family="Inter" font-weight="900" font-size="128" fill="#E9C46A" filter="url(#glow)" opacity="${gl}" letter-spacing="-4">WILLOW SPA</text>`;
+  s+=`<text x="1760" y="330" text-anchor="middle" font-family="Inter" font-weight="900" font-size="128" fill="#FFF1C2" letter-spacing="-4">WILLOW SPA</text>`;
+  s+=`<path d="M1760 200 C1730 180 1730 150 1760 130 C1790 150 1790 180 1760 200Z" fill="#E9C46A"/>`;
+  s+=`<rect x="1250" y="420" width="1020" height="600" fill="url(#wsw)"/>`;
+  s+=`<g transform="translate(1760 560)"><rect x="-330" y="-60" width="660" height="120" rx="18" fill="#3E5A46"/><text x="0" y="20" text-anchor="middle" font-family="Inter" font-weight="800" font-size="52" fill="#fff">Gift vouchers online</text></g>`;
+  [[1420,1000],[2100,1000]].forEach(([x,y])=>{s+=`<g transform="translate(${x} ${y})"><path d="M-60 0 L60 0 L48 -100 L-48 -100Z" fill="#C98468"/>`;[[-70,-260,-20],[50,-300,15],[0,-200,0]].forEach(([a,b,r])=>{s+=`<g transform="translate(${a} ${b}) rotate(${r})"><path d="M0 -70 C60 -50 70 40 0 60 C-70 40 -60 -50 0 -70Z" fill="#3f7a46"/></g>`;});s+=`</g>`;});
+  s+=`<ellipse cx="1760" cy="1060" rx="640" ry="70" fill="#FFE7B0" opacity=".35"/>`;
+  return s;
+}
+function streetFg(){return `<rect x="1060" y="0" width="60" height="1920" fill="#14152a"/><circle cx="1090" cy="560" r="80" fill="#FFD58A" opacity=".55"/><rect x="2300" y="1300" width="220" height="620" rx="30" fill="#1f2034"/>`;}
+function snowArt(t,k,wind){
+  let s='';
+  for(let i=0;i<60;i++){const d=i%3, sp=[50,90,150][d], r=[3,5,9][d];
+    const x=((i*173.3+t*(20+wind)*(d+1)+Math.sin(t*0.8+i)*30)%1180+1180)%1180-50;
+    const y=((i*311.7+t*sp)%2000)-40;
+    s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${k*[0.45,0.7,0.5][d]}" ${d===2?'filter="url(#sbl)"':''}/>`;}
+  return `<defs><filter id="sbl"><feGaussianBlur stdDeviation="2.5"/></filter></defs>`+s;
+}
+function envFly(x,y,rot,sc,op){return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})" opacity="${op}"><rect x="-50" y="-34" width="100" height="68" rx="8" fill="#5E7D64"/><path d="M-50 -30 L0 6 L50 -30" fill="none" stroke="#E9C46A" stroke-width="5"/></g>`;}
+// ---------- living room ----------
+function homeArt(t,night){
+  let s=`<defs><linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F4A3C"/><stop offset="1" stop-color="#23382d"/></linearGradient></defs>`;
+  s+=`<rect width="1600" height="1920" fill="url(#hw)"/>`;
+  for(let i=0;i<16;i++)s+=`<rect x="${i*100}" y="0" width="40" height="1400" fill="#fff" opacity=".035"/>`;
+  // window with snow (left)
+  s+=`<rect x="140" y="380" width="360" height="520" rx="14" fill="#141A3E"/><path d="M320 380 L320 900 M140 640 L500 640" stroke="#e9dccf" stroke-width="14"/><rect x="140" y="380" width="360" height="520" rx="14" fill="none" stroke="#e9dccf" stroke-width="18"/>`;
+  for(let i=0;i<12;i++){const y=((i*97+t*60)%520)+380, x=150+(i*61)%340;s+=`<circle cx="${x}" cy="${y}" r="5" fill="#fff" opacity=".8"/>`;}
+  // fireplace (right)
+  s+=`<g transform="translate(1000 1000)"><rect x="-260" y="-420" width="520" height="460" fill="#E9DCCB"/><rect x="-300" y="-450" width="600" height="50" rx="8" fill="#d6c6b0"/><rect x="-150" y="-260" width="300" height="300" rx="10" fill="#1b1210"/>`;
+  const f1=Math.sin(t*9)*10, f2=Math.sin(t*12+1)*12;
+  s+=`<circle cx="0" cy="-80" r="${170+f1}" fill="#FF9A3C" opacity=".22"/><path d="M-90 30 Q-60 ${-110+f1} -20 ${-60+f2} Q0 ${-190+f2} 30 ${-70+f1} Q70 ${-140-f1} 90 30Z" fill="#FF8A2B"/><path d="M-50 30 Q-20 ${-80+f2} 0 ${-40+f1} Q30 ${-110+f1} 50 30Z" fill="#FFD25A"/><rect x="-110" y="20" width="220" height="24" rx="10" fill="#5a3a24"/>`;
+  [[-200,'#C8372D'],[-60,'#2F6B3A'],[80,'#C8372D'],[200,'#2F6B3A']].forEach(([x,c],i)=>{const sw=Math.sin(t*1.5+i)*3;s+=`<g transform="translate(${x} -400) rotate(${sw})"><rect x="-26" y="0" width="52" height="100" fill="${c}"/><path d="M-26 90 L-26 130 Q-26 150 10 150 L40 150 L40 100Z" fill="${c}"/><rect x="-30" y="0" width="60" height="26" fill="#fff"/></g>`;});
+  s+=`</g>`;
+  // tree (far left, in front of window edge)
+  s+=treeArt(120,1380,620,t,1);
+  // floor + rug
+  s+=`<rect x="0" y="1360" width="1600" height="560" fill="#6b4a32"/><ellipse cx="820" cy="1640" rx="620" ry="140" fill="#B8322A" opacity=".55"/><ellipse cx="820" cy="1640" rx="520" ry="100" fill="none" stroke="#E9C46A" stroke-width="10" opacity=".5"/>`;
+  return s;
+}
+function hFgArt(){return `<rect x="-60" y="1580" width="520" height="400" rx="80" fill="#8a3a2e"/><rect x="-60" y="1560" width="520" height="80" rx="40" fill="#a3463a"/><circle cx="980" cy="1760" r="160" fill="#FFB25A" opacity=".3"/>`;}
+
+/* static art */
+$('mFgSvg').innerHTML=mFgArt(); $('sFarSvg').innerHTML=farArt(); $('sFgSvg').innerHTML=streetFg();
+$('hFgSvg').innerHTML=hFgArt(); $('heroSvg').innerHTML=heroArt();
+let curMode=null;
+
+let CAP=[];
+function buildCap(){CAP=[
+[S(0,1)-0.05,'She does <span>massages.</span>'],
+[S(1)-0.05,"December's her <span>big month.</span>"],[S(1,1)-0.05,'Christmas <span>gift vouchers.</span>'],
+[S(2)-0.05,'But this year?'],[S(2,1)-0.05,'Not one <span class="r">sold.</span>'],
+[S(3)-0.05,'So she checks her own <span>website.</span>'],[S(3,1)-0.05,'<span class="r">No vouchers.</span>'],
+[S(4)-0.05,'Just a little note.'],[S(4,1)-0.05,'<span class="r">Pop in and ask.</span>'],
+[S(5)-0.05,'Nobody <span class="r">pops in.</span>'],[S(5,1)-0.05,'They buy them from <span class="r">Willow Spa</span> instead.'],
+[S(6)-0.05,''],
+[S(7)-0.05,'Her husband hands her an <span>early present.</span>'],[S(7,1)-0.05,'A <span>spa day</span> voucher.'],
+[S(8)-0.05,'For <span class="r">Willow Spa.</span>'],[S(8,1)-0.05,''],
+[S(9)-0.05,'That night, Mel <span>sorts it.</span>'],[S(9,1)-0.05,'<span>Gift vouchers</span> on her website.'],
+[S(10)-0.05,'Buy in <span>two taps.</span>'],[S(10,1)-0.05,'Sent by <span>email.</span>'],
+[S(11)-0.05,"Next morning, they <span>won't stop selling.</span>"],
+[S(12)-0.05,'First one?'],[S(12,1)-0.05,'Her <span>husband.</span>'],[S(12,2)-0.05,'For his <span>mum.</span>'],
+[S(13)-0.05,'Can people buy you <span>as a present?</span>'],[S(13,1)-0.05,'Check your <span>website.</span>']];}
+buildCap();
+
+function scene(tv){
+  if(tv<L(5))return 'M';
+  if(tv<L(7))return 'S';
+  if(tv<L(11))return 'H';
+  return 'M';
+}
+
+window.render=function(t){
+  const tv=t, br=Math.sin(t*2.2)*4;
+  const sc=scene(tv);
+  ['M','S','H'].forEach(k=>$(k).style.opacity=k===sc?1:0);
+  if(sc!=='H')$('VC').style.opacity=0;
+  const hOut=S(0,1)-0.05;
+  const morn=tv>=L(11);
+  let veil=0;
+
+  /* ===== TREATMENT ROOM ===== */
+  if(sc==='M'){
+    const mode=morn?'morn':'eve';
+    if(curMode!==mode){$('mWallSvg').innerHTML=wallArt(mode);curMode=mode;}
+    $('mBackSvg').innerHTML=roomBack(mode,t);
+    const sold=morn?3*eio(p(tv,L(11),L(12))):0;
+    $('mCounterSvg').innerHTML=counterArt(mode,t,sold,morn?0:eo(p(tv,S(2,1),S(2,1)+0.6)));
+    $('mHaze').innerHTML=hazeArt(t,1,morn);
+    $('mShaft').style.background=morn?'linear-gradient(200deg,rgba(255,244,214,.0) 20%,rgba(255,240,200,.35) 38%,rgba(255,244,214,0) 55%)':'radial-gradient(ellipse at 52% 18%,rgba(255,200,120,.32),rgba(255,180,90,0) 55%)';
+    // Mel
+    let mo={dy:br,mouth:'smile',brow:2,ex:0,ey:-4,eye:blinkAt(t,0.4),lh:[150,470],rh:[250,470],blush:.4,legC:'#3a3f45'};
+    let mx0=200, my0=470;
+    if(tv<hOut)Object.assign(mo,{lh:[260,560],rh:[300,520],mouth:'frown',brow:-12,browY:6,ex:26,ey:16,tilt:6+Math.sin(t*3)*1.2,blush:.6});
+    else if(tv<L(1))Object.assign(mo,{lh:[70,180+Math.sin(t*3)*10],rh:[330,180+Math.sin(t*3)*10],mouth:'grin',brow:8,browY:-6,ex:16,ey:-6,tilt:4});
+    else if(tv<L(2))Object.assign(mo,{lh:[150,470],rh:[340,330+Math.sin(t*4)*10],mouth:'grin',brow:6,browY:-4,ex:26,ey:6,tilt:3});
+    else if(tv<L(3))Object.assign(mo,{lh:[200,560],rh:[220,560],mouth:tv>=S(2,1)-0.05?'frown':'flat',brow:-10,browY:6,ex:24,ey:14,tilt:6,blush:.6});
+    else if(tv<L(5))Object.assign(mo,{rp:['phone',0,-20,8],rh:[290,400],mouth:tv>=S(4,1)?'bigo':'flat',brow:-12,browY:6,ex:-16,ey:22,blush:.7});
+    if(morn&&tv<L(12))Object.assign(mo,{lh:[70,170+Math.sin(t*6)*14],rh:[330,170+Math.sin(t*6+1)*14],mouth:'grin',brow:8,browY:-6,ex:10,ey:-6,tilt:3});
+    if(tv>=L(12)&&tv<L(13))Object.assign(mo,{lh:[150,470],rh:[250,470],mouth:tv>=S(12,2)?'grin':'o',brow:tv>=S(12,2)?6:-6,browY:tv>=S(12,2)?-4:2,ex:30,ey:0,tilt:tv>=S(12,2)?8:2,blush:.7});
+    if(tv>=L(13)){const talk=Math.sin(t*11)>-0.2;Object.assign(mo,{rp:['phone',0,-20,-6],rh:[300,330],lh:[120,470],mouth:talk?'talk':'smile',brow:6,browY:-4,ex:0,ey:-2,tilt:-2});}
+    drawM('mel','mel',mo);
+    // Steve leans in at the doorway (morning, "First one? Her husband.")
+    if(tv>=L(12)-0.2&&tv<L(13)){const q=eb(p(tv,S(12,1)-0.25,S(12,1)+0.2));
+      drawM('stM','steve',{dy:br,rp:['phone',0,-20,-6],rh:[120,330],lh:[250,470],mouth:tv>=S(12,2)?'grin':'side',brow:-8,browY:4,ex:-26,ey:0,eye:blinkAt(t,0.9),tilt:-6,blush:.9,legC:'#2f3b55'});
+      place('stM',lerp(1250,560,q),600);$('stM').style.opacity=q>0.01?1:0;}
+    else $('stM').style.opacity=0;
+    // camera
+    let cx=0,cy=0,cz=1;
+    if(tv<L(1)){const k=eio(p(tv,0,L(1)));cx=-40+40*k;cy=-10*k;cz=1.14-0.08*k;}
+    else if(tv<L(2)){const k=eio(p(tv,L(1),L(1)+1.2));cx=lerp(0,330,k);cy=lerp(-10,60,k);cz=1.06+0.06*k;}         // pan to the voucher stand
+    else if(tv<L(3)){const k=p(tv,L(2),L(3));cx=lerp(330,300,k);cy=60+30*k;cz=1.12+0.08*eio(k);}                 // push in on the untouched stand
+    else if(tv<L(5)){cx=60;cy=40;cz=1.1+0.03*p(tv,L(3),L(5));}
+    else if(tv<L(12)){const k=eio(p(tv,L(11),L(11)+1.0));cx=lerp(330,260,k);cy=lerp(120,40,k);cz=1.12-0.06*k;}
+    else if(tv<L(13)){const k=eio(p(tv,L(12),L(12)+0.6));cx=lerp(260,180,k);cy=lerp(40,0,k);cz=1.06;}
+    else {const k=eio(p(tv,L(13),L(13)+0.8));const z=1+0.28*k+0.03*p(tv,L(13),END);cz=z;cx=lerp(180,(200+280-540)*z,k);cy=lerp(0,(1000-960)*z-40,k);}
+    camLayers(['mWall','mBack','mMid','mFg'],[0.45,0.75,1,1.45],cx,cy,cz);
+    if(tv>=L(12)&&tv<L(13))mx0=lerp(200,60,eio(p(tv,S(12,1)-0.25,S(12,1)+0.2)));
+    place('mel',mx0,my0);
+    show($('nmM'),win(tv,0.25,hOut+0.4,0.12)*(tv>=0.3?1:0),0,0.6+0.4*eb(p(tv,0.3,0.6)));
+    $('nmM').style.opacity=tv<hOut?0:win(tv,hOut,L(1),0.12);
+    show($('soldL'),win(tv,S(2,1)-0.05,L(3),0.12),0,0.6+0.4*eb(p(tv,S(2,1)-0.05,S(2,1)+0.25)));
+    show($('hubL'),win(tv,S(12,1),L(13),0.12),0,0.6+0.4*eb(p(tv,S(12,1),S(12,1)+0.3)));
+    if(tv>=L(3)-0.15&&tv<L(5))veil=eo(p(tv,L(3)-0.15,L(3)+0.2))*(1-eio(p(tv,L(5)-0.2,L(5))));
+  }
+
+  /* ===== STREET ===== */
+  if(sc==='S'){
+    const k=eio(p(tv,L(5)+0.4,S(5,1)+1.3));
+    const cx=-40+1180*k, cz=1.04+0.04*p(tv,L(5),L(7));
+    camLayers(['sFar','sShops','sFg'],[0.35,1,1.7],cx,-180,cz);
+    $('sShopSvg').innerHTML=streetArt(t);
+    $('sSnow').innerHTML=snowArt(t,0.9,26);
+    const base=1000+280;
+    // three people walk past Mel's door on their phones, each buys a Willow Spa voucher
+    let fly='';
+    [['w1','cust1',0,240],['w2','k2',1,560],['w3','k4',2,900]].forEach(([id,who,i,x0])=>{
+      const walk=tv-L(5); const x=x0+walk*170+i*40, ph=(t*2.6+i*0.3)%1, step=Math.sin(ph*Math.PI*2);
+      const buy=S(5,1)+0.2+i*0.5;
+      drawM(id,who,{step,dy:-Math.abs(step)*10,rp:['phone',0,-20,8],rh:[290,400],lh:[150,470],mouth:tv>=buy?'grin':'flat',brow:tv>=buy?6:-2,browY:tv>=buy?-4:2,ex:-14,ey:20,eye:blinkAt(t,i*1.1),legC:['#2f3b55','#3a3f45','#4b3a2f'][i]});
+      place(id,x,base+20+i*30-(i===2?832:780));
+      const q=p(tv,buy,buy+1.1); const ex=x+260+60*q+q*q*300, ey=base-500-q*700+(i===2?-40:0);
+      if(q>0&&q<1)fly+=envFly(ex+60,ey-280,-10+q*40,1+0.3*q,1-p(q,0.75,1));
+      const pl=$('sp'+i); pl.style.left=(x+5)+'px'; pl.style.top=(base-470+i*30)+'px';
+      show(pl,win(tv,buy,buy+1.6,0.12),(1-eb(p(tv,buy,buy+0.3)))*20,0.7+0.3*eb(p(tv,buy,buy+0.3)));
+    });
+    $('flyS').innerHTML=fly;
+  }
+
+  /* ===== HOME ===== */
+  if(sc==='H'){
+    const night=tv>=L(9);
+    $('hBackSvg').innerHTML=homeArt(t,night);
+    $('hNight').style.opacity=night?eo(p(tv,L(9),L(9)+0.4)):0;
+    $('hGlow').style.background=`radial-gradient(ellipse at 70% 58%,rgba(255,150,70,${0.32+0.05*Math.sin(t*9)}),rgba(255,150,70,0) 55%)`;
+    const opened=tv>=S(7,1)-0.1;
+    // Mel
+    let mo={dy:br,mouth:'smile',brow:4,ex:18,ey:-2,eye:blinkAt(t,0.4),lh:[150,470],rh:[250,470],blush:.5,legC:'#3a3f45'};
+    if(tv<S(7,1)-0.1)Object.assign(mo,{lh:[90,200+Math.sin(t*6)*10],rh:[310,200+Math.sin(t*6+1)*10],mouth:'grin',brow:8,browY:-6,ex:24,tilt:4});
+    else if(tv<L(8))Object.assign(mo,{lh:[230,430],rh:[300,440],rp:['giftenv',0,-20,-4],mouth:'smile',brow:6,ex:20,ey:10,tilt:3});
+    else if(tv<L(9))Object.assign(mo,{lh:[230,430],rh:[300,440],rp:['voucher',0,-30,-6],mouth:tv>=S(8,1)?'bigo':'o',brow:-14,browY:6,ex:20,ey:16,tilt:-4,blush:.9});
+    else Object.assign(mo,{rp:['phoneglow',0,0,0],rh:[220,440],lh:[180,450],mouth:tv>=S(9,1)?'grin':'flat',brow:tv>=S(9,1)?-6:-2,ex:-16,ey:18});
+    drawM('melH','mel',mo);
+    // Steve
+    let so={dy:br,mouth:'grin',brow:6,browY:-4,ex:-22,ey:-2,eye:blinkAt(t,1.2),lh:[150,470],rh:[250,470],blush:.5,legC:'#2f3b55',tilt:-3};
+    if(tv<S(7,1)-0.1)Object.assign(so,{lh:[60,400],lp:['giftenv',0,-10,-8],mouth:'grin'});
+    if(tv>=L(8)){const talk=tv>=S(8,1)&&tv<L(9)-0.3&&Math.sin(t*12)>0;Object.assign(so,{lh:[110,330],rh:[300,300],mouth:talk?'talk':'grin',brow:10,browY:-8,tilt:-5});}
+    drawM('steve','steve',so);
+    const sOut=night?eio(p(tv,L(9)-0.1,L(9)+0.5)):0;
+    place('melH',night?lerp(180,280,eio(p(tv,L(9),L(9)+0.5))):180,560);
+    place('steve',600+sOut*900,520);
+    $('steve').style.opacity=sOut>=0.99?0:1;
+    // camera
+    let cx=0,cy=0,cz=1;
+    if(tv<L(8)){const k=p(tv,L(7),L(8));cx=lerp(60,120,eio(k));cy=lerp(0,60,k);cz=1.02+0.06*k;}
+    else if(tv<L(9)){cx=140;cy=100;cz=1.12+0.04*p(tv,L(8),L(9));}
+    else {const k=p(tv,L(9),L(11));cx=lerp(60,40,k);cy=60;cz=1.08+0.05*k;}
+    camLayers(['hBack','hMid','hFg'],[0.6,1,1.5],cx,cy,cz);
+    // voucher close-up on "For Willow Spa"
+    const vin=eb(p(tv,L(8)-0.1,L(8)+0.3)), vout=eio(p(tv,L(9)-0.3,L(9)));
+    const vk=tv>=L(8)-0.1?vin*(1-vout):0;
+    $('VC').style.opacity=cl(vk*3);
+    $('VC').style.transform=`translateY(${(1-vk)*400 - 160*p(tv,S(8,1)-0.1,S(8,1)+0.3)}px) rotate(${(1-vk)*-14+ -3}deg) scale(${(0.6+0.4*vk)*(1-0.18*eio(p(tv,S(8,1)-0.1,S(8,1)+0.3)))})`;
+    $('vcSh').style.transform=`translateX(${-700+1400*p(tv,L(8),L(8)+1.0)}px)`;
+    if(tv>=L(8)-0.1&&tv<L(9))veil=0.85*eo(p(tv,L(8)-0.1,L(8)+0.2))*(1-vout);
+    const stT=S(8,1)+0.9, bOut=L(9)-0.1;
+    show($('b1'),win(tv,S(8,1)-0.05,bOut,0.1),0,0.6+0.4*eb(p(tv,S(8,1)-0.05,S(8,1)+0.25)));
+    const ii=eo(p(tv,S(8,1)-0.1,S(8,1)+0.3)); $('ins').style.opacity=ii*(1-p(tv,bOut-0.15,bOut)); $('ins').style.transform=`translateY(${(1-ii)*120}px) rotate(${3+(1-ii)*6}deg)`;
+    const shock=tv>=S(8,1)+0.4;
+    draw('melI','mel',{dy:0,lh:[150,600],rh:[250,600],mouth:shock?'bigo':'o',brow:shock?-14:-4,browY:shock?6:2,ex:-10,ey:shock?14:4,eye:blinkAt(t,0.7),tilt:shock?-6:0,blush:shock?.9:.5});
+    const hs=eb(p(tv,stT,stT+0.3)); $('st1').style.opacity=win(tv,stT,bOut,0.08); $('st1').style.transform=`rotate(-4deg) scale(${1.5-0.5*hs})`;
+    if(night)veil=Math.max(veil,0.85*eo(p(tv,L(9)+0.2,L(9)+0.6)));
+  }
+
+  /* ===== veil + phone ===== */
+  $('veil').style.opacity=veil;
+  let phIn=0;
+  const win2=(a,b)=>eo(p(tv,a,a+0.35))*(1-eio(p(tv,b-0.3,b)));
+  if(tv>=L(3)-0.15&&tv<L(5))phIn=win2(L(3)-0.15,L(5));
+  if(tv>=L(9)+0.25&&tv<L(11))phIn=win2(L(9)+0.25,L(11));
+  $('ph').style.opacity=phIn>0.001?1:0;
+  const pz=tv<L(5)?1.0+0.06*p(tv,L(3),L(5)):1.0+0.04*p(tv,L(9),L(11));
+  $('ph').style.transform=`translateY(${(1-phIn)*1700}px) rotate(${(1-phIn)*8-1.5+Math.sin(t*0.8)*0.6}deg) scale(${0.92*pz})`;
+  $('glare').style.transform=`translateX(${Math.sin(t*0.5)*120}px)`;
+  const nightPh=tv>=L(9);
+  $('sb').textContent=nightPh?'23:08':'18:20';
+  // old site: scroll down to the tiny note, search for "voucher", ring the note, magnify it
+  const scl=eio(p(tv,L(3)+0.3,S(3,1)-0.1));
+  $('oldIn').style.transform=`translateY(${-430*scl}px)`;
+  const nv=win(tv,S(3,1)-0.05,L(4)+0.1,0.12); $('noV').style.opacity=nv; $('noV').style.transform=`translateY(${(1-eb(p(tv,S(3,1)-0.05,S(3,1)+0.25)))*-40}px)`;
+  const rg=eb(p(tv,L(4)+0.05,L(4)+0.4)); $('ring').style.opacity=tv>=L(4)+0.05?1:0; $('ring').style.transform=`scale(${1.3-0.3*rg}) rotate(-2deg)`;
+  const mg=eb(p(tv,S(4,1)-0.1,S(4,1)+0.25)); $('mag').style.opacity=p(tv,S(4,1)-0.1,S(4,1)); $('mag').style.transform=`scale(${0.5+0.5*mg}) rotate(${-3+Math.sin(t*2)*1}deg)`;
+  $('oldPg').style.opacity=nightPh?0:1;
+  // new site at night
+  const nw=nightPh?eo(p(tv,L(9)+0.4,S(9,1)+0.1)):0;
+  $('newPg').style.opacity=nw; $('newPg').style.transform=`translateY(${(1-nw)*60}px)`;
+  [0,1].forEach(i=>{const a=S(9,1)+0.1+i*0.2,k=eo(p(tv,a,a+0.35));const e=$('g'+i);e.style.opacity=p(tv,a,a+0.1);e.style.transform=`translateX(${(1-k)*90}px)`;});
+  const bb=eb(p(tv,L(10)-0.1,L(10)+0.2)); $('buyB').style.opacity=p(tv,L(10)-0.1,L(10)-0.05); $('buyB').style.transform=`scale(${(0.6+0.4*bb)*(1-0.06*win(tv,L(10)+0.5,L(10)+0.75,0.1))})`;
+  const tp=p(tv,L(10)+0.5,L(10)+0.9); $('tap').style.opacity=tv>=L(10)+0.5?(1-tp):0; $('tap').style.left='270px'; $('tap').style.top='665px'; $('tap').style.transform=`scale(${0.6+tp*1.2})`;
+  const se=eb(p(tv,S(10,1)-0.1,S(10,1)+0.2)); $('sent').style.opacity=p(tv,S(10,1)-0.1,S(10,1)-0.02); $('sent').style.transform=`scale(${0.7+0.3*se})`;
+  const fe=p(tv,S(10,1)-0.05,S(10,1)+0.9); $('flyE').style.opacity=fe>0&&fe<1?1-p(fe,0.7,1):0; $('flyE').style.transform=`translate(${fe*420}px,${-fe*900+fe*fe*200}px) rotate(${fe*40}deg) scale(${1-fe*0.4})`;
+  // morning notifications
+  [0,1,2].forEach(i=>{const a=S(11)+0.3+i*0.4; const k=eb(p(tv,a,a+0.3)); const e=$('n'+i); e.style.opacity=win(tv,a,L(13),0.12); e.style.transform=`translateY(${(1-k)*-60}px) scale(${(0.9+0.1*k)*(i===0&&tv>=S(12,1)?1.04:1)})`;});
+  const hi=tv>=S(12,1); $('n0').className=hi?'nt hi':'nt'; $('n0s').textContent=tv>=S(12,2)-0.05?'From: Steve. For: Mum.':(hi?'From: Steve':'60 min massage');
+
+  /* ===== hook ===== */
+  $('HT').style.opacity=tv<hOut?1-p(tv,hOut-0.2,hOut):0;
+  const h0=eo(p(t,0,0.45));
+  $('hk1').style.transform=`translateX(${(1-h0)*-30}px) scale(${1.03-0.03*h0})`;$('hk1').style.transformOrigin='0 50%';
+  const hc=eb(p(t,0.15,0.55));
+  $('hkC').style.transformOrigin='30% 50%';$('hkC').style.transform=`rotate(${-3+Math.sin(t*5)*0.8}deg) scale(${1.12-0.12*hc})`;
+  $('hkGift').innerHTML=giftIcon(t);
+
+  /* ===== re-hook ===== */
+  const rk=eb(p(tv,L(6),L(6)+0.3)); $('RH').style.opacity=win(tv,L(6),L(7),0.12); $('rh').style.transform=`scale(${0.6+0.4*rk}) rotate(${-3*rk}deg)`;
+  setCap(tv,CAP,hOut,END);
+
+  /* ===== end card ===== */
+  const w=eio(p(tv,END,END+0.3)); $('E').style.clipPath=`inset(${(1-w)*100}% 0 0 0)`;
+  const e0=eb(p(tv,END+0.2,END+0.55)); show($('ep'),p(tv,END+0.2,END+0.3),0,0.7+0.3*e0);
+  const e2=eo(p(tv,END+0.45,END+0.8)); show($('ep2'),e2,(1-e2)*40);
+  draw('dE','mel',{dy:br,lh:[70,160+Math.sin(t*5)*12],rh:[330,160+Math.sin(t*5)*12],mouth:'grin',brow:8,browY:-6,ey:0,eye:blinkAt(t,0.5),tilt:3,blush:.4});
+  const be=eo(p(tv,END+0.6,END+1.0)); show($('dE'),be,(1-be)*80);
+  const lg=eb(p(tv,END+0.8,END+1.15)); show($('elogo'),p(tv,END+0.8,END+0.9),(1-lg)*30);
+  const e3=eb(p(tv,END+1.0,END+1.3)); show($('e3'),p(tv,END+1.0,END+1.1),0,0.7+0.3*e3*(1+0.03*Math.sin(Math.max(0,t-END-1.5)*6)));
+  const e4=eo(p(tv,END+1.2,END+1.5)); show($('e4'),e4,(1-e4)*20);
+};
+render(0);
+</script>
+</body></html>
