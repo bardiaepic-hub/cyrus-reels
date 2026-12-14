@@ -1,0 +1,81 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "This is Mel. She does massages.",
+   "exaggeration": 0.55,
+   "pause": 0.3
+  },
+  {
+   "text": "December's her big month. Christmas gift vouchers.",
+   "exaggeration": 0.6,
+   "pause": 0.3
+  },
+  {
+   "text": "But this year? Not one sold.",
+   "exaggeration": 0.75,
+   "pause": 0.4
+  },
+  {
+   "text": "So she checks her own website. No vouchers.",
+   "exaggeration": 0.65,
+   "pause": 0.35
+  },
+  {
+   "text": "Just a little note. Pop in and ask.",
+   "exaggeration": 0.7,
+   "pause": 0.4
+  },
+  {
+   "text": "Nobody pops in. They buy them from Willow Spa instead.",
+   "exaggeration": 0.65,
+   "pause": 0.45
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.82,
+   "pause": 0.45
+  },
+  {
+   "text": "Her husband hands her an early present. A spa day voucher.",
+   "exaggeration": 0.65,
+   "pause": 0.3
+  },
+  {
+   "text": "For Willow Spa. Thought you deserved a treat, love.",
+   "exaggeration": 0.85,
+   "pause": 0.5
+  },
+  {
+   "text": "That night, Mel sorts it. Gift vouchers on her website.",
+   "exaggeration": 0.6,
+   "pause": 0.3
+  },
+  {
+   "text": "Buy in two taps. Sent by email.",
+   "exaggeration": 0.6,
+   "pause": 0.35
+  },
+  {
+   "text": "Next morning, they won't stop selling.",
+   "exaggeration": 0.72,
+   "pause": 0.35
+  },
+  {
+   "text": "First one? Her husband. For his mum.",
+   "exaggeration": 0.8,
+   "pause": 0.45
+  },
+  {
+   "text": "Can people buy you as a present? Check your website.",
+   "exaggeration": 0.65,
+   "pause": 0.35
+  },
+  {
+   "text": "Follow Cyrus Digital.",
+   "exaggeration": 0.6,
+   "pause": 0.2
+  }
+ ]
+}
