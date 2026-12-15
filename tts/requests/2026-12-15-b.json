@@ -1,0 +1,42 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "try": 2,
+ "lines": [
+  {
+   "text": "Employee of the month. For the chatbot.",
+   "exaggeration": 0.7,
+   "pause": 0.6
+  },
+  {
+   "text": "Employee of the month! For the chatbot.",
+   "exaggeration": 0.85,
+   "pause": 0.6
+  },
+  {
+   "text": "Employee of the month. For the chatbot.",
+   "exaggeration": 0.55,
+   "pause": 0.6
+  },
+  {
+   "text": "Employee of the month, it says. For the chatbot.",
+   "exaggeration": 0.7,
+   "pause": 0.6
+  },
+  {
+   "text": "Now it answers at midnight. And it takes the order.",
+   "exaggeration": 0.6,
+   "pause": 0.6
+  },
+  {
+   "text": "Now it answers at midnight. And it takes the order.",
+   "exaggeration": 0.7,
+   "pause": 0.6
+  },
+  {
+   "text": "The Big Top owner pops in. With a certificate.",
+   "exaggeration": 0.7,
+   "pause": 0.6
+  }
+ ]
+}
