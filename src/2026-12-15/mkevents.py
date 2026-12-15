@@ -1,0 +1,27 @@
+# Sound cues tied to the voice timings.
+import json
+SS=json.load(open("src/2026-12-15/timings.json"))["SS"]; S=lambda i,j=0:SS[i][j]; E=[]
+def e(k,t,g=1,**o): E.append({"k":k,"t":round(t,3),"g":g,**o})
+DUR=45.8; END=S(15)-.15
+e("ratchet",.0,1); e("beep",.1,.8); e("whoosh",S(0,1)-.06,.7); e("pop",S(0,1),.8); e("toot",S(1)+.1,.7)
+e("pop",S(1,1),.8,f=400); e("ratchet",S(1,1)+.1,.5,n=5)
+e("whoosh",S(2)+.3,.8); e("type",S(2)+.9,.5,n=16,len=1.5); e("pop",S(3),.8,f=900); e("beep",S(3,1)-.05,.9); e("pop",S(3,1)+.35,.8,f=500)
+e("whoosh",S(4)-.05,.8); e("ratchet",S(4,1)-.1,.7,n=4); e("pop",S(4,1)+.55,.8,f=350)
+e("whoosh",S(5)-.06,.9); e("beep",S(5)+.1,.6); e("whoosh",S(5)+.9,.6,len=.8)
+e("kick",S(6)-.05,1); e("beep",S(6)+.62,.8,fs=[330,262,196])
+e("door",S(7)+.05,1); e("whoosh",S(7)+.1,.5); e("pop",S(7,1),.7)
+e("whoosh",S(8)-.05,.8); e("kick",S(8)+.1,.6); e("chime",S(8,1)-.05,.45); e("kick",S(8,1)+.6,.8)
+e("whoosh",S(9)-.05,.6); e("ratchet",S(9)+.4,.6)
+for i,a in enumerate((.5,.75,1.0,1.25)): e("pop",S(9,1)+a,.6,f=600+i*90)
+for i,a in enumerate((.45,.67,.89)): e("tick",S(9,2)+a,.8,f=1700+i*150)
+e("beep",S(9,2)+.56,1,fs=[784,1046.5,1318.5,1568])
+e("whoosh",S(10)-.2,.8); e("pop",S(10)+.15,.8,f=900); e("beep",S(10)+.75,.7,fs=[1046.5,1318.5,1568]); e("click",S(10,1)+.25,1); e("chime",S(10,1)+.5,.9)
+e("whoosh",S(11)-.06,.8); e("ratchet",S(11)+.2,.8,n=26); e("toot",S(11)+.1,.6)
+for i in range(6): e("kick",S(11)+.4+i*.28,.35); e("pop",S(11)+.42+i*.28,.5,f=500+i*60)
+e("whoosh",S(12)-.06,.8); e("pop",S(12,1)-.05,.9,f=700)
+e("whoosh",S(13)-.06,.6); e("beep",S(13)-.05,.7,fs=[659,523]); e("beep",S(13,1)-.05,.9,fs=[1046.5,1318.5,1568]); e("chime",S(13,1)+.6,.5)
+e("whoosh",S(14)-.06,.6); e("pop",S(14,1)-.05,.8,f=900)
+e("whoosh",END,.9); e("beep",END+.15,.8,fs=[784,1046.5,1318.5,1568]); e("pop",END+.7,.8,f=900)
+E.sort(key=lambda x:x["t"])
+json.dump({"music":True,"cuts":[[S(6)-.06,S(7)-.06]],"end":END,"events":E},open("src/2026-12-15/events.json","w"))
+print(DUR,END,len(E))

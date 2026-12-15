@@ -1,0 +1,207 @@
+{
+"SS": [
+[
+0.38,
+1.317
+],
+[
+2.611,
+4.135
+],
+[
+5.916
+],
+[
+8.501,
+9.82
+],
+[
+11.833,
+13.137
+],
+[
+15.134
+],
+[
+17.54
+],
+[
+18.934,
+20.787
+],
+[
+21.992,
+23.531
+],
+[
+24.921,
+26.755,
+28.365
+],
+[
+29.797,
+31.324
+],
+[
+32.871
+],
+[
+35.158,
+37.125
+],
+[
+38.727,
+39.3
+],
+[
+40.68,
+41.645
+],
+[
+43.041
+]
+],
+"VEND": 44.148,
+"phrases": [
+[
+"This is Stan.",
+0.38,
+1.077
+],
+[
+"He runs a toy shop.",
+1.317,
+2.281
+],
+[
+"Ten days to Christmas.",
+2.611,
+3.895
+],
+[
+"And not one customer.",
+4.135,
+5.586
+],
+[
+"So he tries the chatbot on his own website.",
+5.916,
+8.171
+],
+[
+"Got any train sets?",
+8.501,
+9.58
+],
+[
+"Try Big Top Toys, it says.",
+9.82,
+11.503
+],
+[
+"His own chatbot.",
+11.833,
+12.897
+],
+[
+"Nobody ever told it what he sells.",
+13.137,
+14.804
+],
+[
+"So it sends every customer to his rival.",
+15.134,
+17.09
+],
+[
+"And then it got worse.",
+17.54,
+18.484
+],
+[
+"The Big Top owner pops in.",
+18.934,
+20.547
+],
+[
+"With a certificate.",
+20.787,
+21.662
+],
+[
+"Employee of the month.",
+21.992,
+23.291
+],
+[
+"For the chatbot.",
+23.531,
+24.471
+],
+[
+"That night, Stan sorts it.",
+24.921,
+26.515
+],
+[
+"He teaches it his toys.",
+26.755,
+28.125
+],
+[
+"And his prices.",
+28.365,
+29.467
+],
+[
+"Now it answers at midnight.",
+29.797,
+31.084
+],
+[
+"And it takes the order.",
+31.324,
+32.541
+],
+[
+"Next morning, the orders won't stop.",
+32.871,
+34.828
+],
+[
+"Then Big Top's owner messages it.",
+35.158,
+36.885
+],
+[
+"Send me one more customer?",
+37.125,
+38.397
+],
+[
+"Sorry.",
+38.727,
+39.06
+],
+[
+"I work for Stan.",
+39.3,
+40.23
+],
+[
+"Got a chatbot?",
+40.68,
+41.405
+],
+[
+"Ask it what you sell.",
+41.645,
+42.711
+],
+[
+"Follow Cyrus Digital.",
+43.041,
+44.148
+]
+]
+}

@@ -102,6 +102,17 @@ for e in cfg['events']:
         for j in range(e.get('n', 6)):
             f0 = fs[(j * 4) % 6]
             add(sum(a * sine(f0 * r, 1.6, d) for r, a, d in ((1, 1, .7), (2.76, .3, .3))) / 1.3, t + j * .11 + .03 * ((j * 7) % 3), .11 * g, pan=.4 * np.sin(j * 1.7))
+    elif k == 'beep':  # little robot voice: quick sliding square-ish blips, the 15 Dec signature cue
+        fs = e.get('fs', [880, 1174.7, 1568]); ln = .11
+        for j, f0 in enumerate(fs):
+            n = int(ln * SR); tt2 = np.arange(n) / SR; ph = 2 * np.pi * np.cumsum(f0 * (1 + .06 * np.sin(2 * np.pi * 22 * tt2))) / SR
+            add((np.sin(ph) + .33 * np.sin(3 * ph) + .12 * np.sin(5 * ph)) * np.minimum(1, tt2 / .006) * np.minimum(1, (ln - tt2) / .03), t + j * .12, .16 * g, pan=.15)
+    elif k == 'ratchet':  # wind-up key
+        for j in range(e.get('n', 9)): add(noise(.03, .005) + .5 * sine(2100 + 90 * (j % 3), .03, .008), t + j * .055, .3 * g)
+    elif k == 'toot':  # toy train whistle
+        for j in (0, .2):
+            n = int(.16 * SR); tt2 = np.arange(n) / SR
+            add(sum(np.sin(2 * np.pi * f * tt2) for f in (740, 932, 1109)) / 3 * np.minimum(1, tt2 / .02) * np.minimum(1, (.16 - tt2) / .04), t + j, .22 * g)
     elif k == 'spin':  # loading wobble: a soft repeating blip
         for j in range(e.get('n', 6)): add(sine(620, .12, .04), t + j * e.get('gap', .32), .12 * g)
 mx = max(np.abs(L).max(), np.abs(R).max()); L, R = L / mx * .8, R / mx * .8
