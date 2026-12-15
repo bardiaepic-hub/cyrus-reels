@@ -1,0 +1,86 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "This is Stan. He runs a toy shop.",
+   "exaggeration": 0.55,
+   "pause": 0.3
+  },
+  {
+   "text": "Ten days to Christmas. And not one customer.",
+   "exaggeration": 0.7,
+   "pause": 0.4
+  },
+  {
+   "text": "So he tries the chatbot on his own website.",
+   "exaggeration": 0.6,
+   "pause": 0.35
+  },
+  {
+   "text": "Got any train sets? Try Big Top Toys, it says.",
+   "exaggeration": 0.75,
+   "pause": 0.45
+  },
+  {
+   "text": "His own chatbot. Nobody ever told it what he sells.",
+   "exaggeration": 0.7,
+   "pause": 0.35
+  },
+  {
+   "text": "So it sends every customer to his rival.",
+   "exaggeration": 0.65,
+   "pause": 0.45
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.82,
+   "pause": 0.45
+  },
+  {
+   "text": "The Big Top owner pops in. With a certificate.",
+   "exaggeration": 0.65,
+   "pause": 0.35
+  },
+  {
+   "text": "Employee of the month. For the chatbot.",
+   "exaggeration": 0.85,
+   "pause": 0.5
+  },
+  {
+   "text": "That night, Stan sorts it. He teaches it his toys. And his prices.",
+   "exaggeration": 0.6,
+   "pause": 0.3
+  },
+  {
+   "text": "Now it answers at midnight. And it takes the order.",
+   "exaggeration": 0.6,
+   "pause": 0.35
+  },
+  {
+   "text": "Next morning, the orders won't stop.",
+   "exaggeration": 0.72,
+   "pause": 0.35
+  },
+  {
+   "text": "Then Big Top's owner messages it. Send me one more customer?",
+   "exaggeration": 0.7,
+   "pause": 0.35
+  },
+  {
+   "text": "Sorry. I work for Stan.",
+   "exaggeration": 0.8,
+   "pause": 0.5
+  },
+  {
+   "text": "Got a chatbot? Ask it what you sell.",
+   "exaggeration": 0.65,
+   "pause": 0.35
+  },
+  {
+   "text": "Follow Cyrus Digital.",
+   "exaggeration": 0.6,
+   "pause": 0.2
+  }
+ ]
+}
