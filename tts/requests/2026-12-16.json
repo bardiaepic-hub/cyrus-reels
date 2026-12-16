@@ -1,0 +1,81 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "This is Nick. Every December, he's Santa.",
+   "exaggeration": 0.55,
+   "pause": 0.3
+  },
+  {
+   "text": "Office parties. School fairs. All booked in one little notebook.",
+   "exaggeration": 0.6,
+   "pause": 0.35
+  },
+  {
+   "text": "And he leaves it in his pocket. On wash day.",
+   "exaggeration": 0.68,
+   "pause": 0.45
+  },
+  {
+   "text": "Forty minutes later? Pink mush. Every name and every date, gone.",
+   "exaggeration": 0.72,
+   "pause": 0.45
+  },
+  {
+   "text": "So he misses a party. And they ring Santa Dave instead.",
+   "exaggeration": 0.65,
+   "pause": 0.4
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.82,
+   "pause": 0.45
+  },
+  {
+   "text": "Nick finds the next party. But there's already a Santa. It's Dave.",
+   "exaggeration": 0.7,
+   "pause": 0.45
+  },
+  {
+   "text": "Dave pats his knee. So, what would you like for Christmas?",
+   "exaggeration": 0.82,
+   "pause": 0.5
+  },
+  {
+   "text": "That night, Nick sorts it. A proper booking page. And every job's on his phone.",
+   "exaggeration": 0.6,
+   "pause": 0.35
+  },
+  {
+   "text": "By the weekend, he's fully booked.",
+   "exaggeration": 0.65,
+   "pause": 0.35
+  },
+  {
+   "text": "Then Dave turns up. His notebook went in the wash too.",
+   "exaggeration": 0.7,
+   "pause": 0.4
+  },
+  {
+   "text": "Nick pats his knee. What would you like for Christmas, Dave?",
+   "exaggeration": 0.82,
+   "pause": 0.4
+  },
+  {
+   "text": "A booking page, please.",
+   "exaggeration": 0.72,
+   "pause": 0.5
+  },
+  {
+   "text": "Bookings in a notebook? Check your pockets.",
+   "exaggeration": 0.65,
+   "pause": 0.35
+  },
+  {
+   "text": "Follow Cyrus Digital.",
+   "exaggeration": 0.6,
+   "pause": 0.2
+  }
+ ]
+}
