@@ -113,6 +113,16 @@ for e in cfg['events']:
         for j in (0, .2):
             n = int(.16 * SR); tt2 = np.arange(n) / SR
             add(sum(np.sin(2 * np.pi * f * tt2) for f in (740, 932, 1109)) / 3 * np.minimum(1, tt2 / .02) * np.minimum(1, (.16 - tt2) / .04), t + j, .22 * g)
+    elif k == 'slosh':  # washing machine drum: low rumble plus water swishing once per turn ("len" seconds, "rate" turns per second), the 16 Dec signature cue
+        ln = e.get('len', 1.2); n = int(ln * SR); tt2 = np.arange(n) / SR; rate = e.get('rate', 1.6)
+        x = np.convolve(rng.standard_normal(n), np.ones(28) / 28, 'same') * 3
+        sw = .25 + .75 * np.maximum(0, np.sin(2 * np.pi * rate * tt2)) ** 2
+        hum = np.sin(2 * np.pi * 62 * tt2) * .5 + np.sin(2 * np.pi * 124 * tt2) * .2
+        add((x * sw + hum) * np.minimum(1, tt2 / .08) * np.minimum(1, (ln - tt2) / .12), t, .22 * g)
+    elif k == 'washdone':  # the cheerful finished tune
+        for j, f0 in enumerate((1046.5, 1318.5, 1568.0, 1318.5, 2093.0)): add(sine(f0, .3, .12) + .25 * sine(f0 * 2, .3, .08), t + j * .12, .22 * g)
+    elif k == 'splat':  # something wet landing
+        add(noise(.22, .05, 14) * 2.2 + sine(140, .22, .05), t, .6 * g)
     elif k == 'spin':  # loading wobble: a soft repeating blip
         for j in range(e.get('n', 6)): add(sine(620, .12, .04), t + j * e.get('gap', .32), .12 * g)
 mx = max(np.abs(L).max(), np.abs(R).max()); L, R = L / mx * .8, R / mx * .8
