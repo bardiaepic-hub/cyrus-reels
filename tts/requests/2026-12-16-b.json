@@ -1,0 +1,36 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.6,
+   "pause": 0.45
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.7,
+   "pause": 0.45
+  },
+  {
+   "text": "Nick pats his knee.",
+   "exaggeration": 0.55,
+   "pause": 0.45
+  },
+  {
+   "text": "Nick pats his knee.",
+   "exaggeration": 0.7,
+   "pause": 0.45
+  },
+  {
+   "text": "And then, it got worse.",
+   "exaggeration": 0.75,
+   "pause": 0.45
+  },
+  {
+   "text": "Nick pats his own knee.",
+   "exaggeration": 0.6,
+   "pause": 0.45
+  }
+ ]
+}
