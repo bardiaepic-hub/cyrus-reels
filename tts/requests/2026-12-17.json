@@ -1,0 +1,96 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "This is Ted. He gets moles out of lawns.",
+   "exaggeration": 0.55,
+   "pause": 0.35
+  },
+  {
+   "text": "So he pays for a Google ad. Mole removal, it says.",
+   "exaggeration": 0.6,
+   "pause": 0.35
+  },
+  {
+   "text": "And his phone goes mad. First one's a photo. Of a shoulder.",
+   "exaggeration": 0.7,
+   "pause": 0.35
+  },
+  {
+   "text": "Then a chin. Then somebody's big toe.",
+   "exaggeration": 0.75,
+   "pause": 0.4
+  },
+  {
+   "text": "Wrong moles. And he pays for every click.",
+   "exaggeration": 0.7,
+   "pause": 0.45
+  },
+  {
+   "text": "And then it got weird.",
+   "exaggeration": 0.82,
+   "pause": 0.45
+  },
+  {
+   "text": "The skin clinic rings him.",
+   "exaggeration": 0.65,
+   "pause": 0.35
+  },
+  {
+   "text": "We've got your customers here, mate. One's brought his lawn.",
+   "exaggeration": 0.82,
+   "pause": 0.5
+  },
+  {
+   "text": "That night, Ted sorts the ad. Garden moles only. And a page full of lawns.",
+   "exaggeration": 0.6,
+   "pause": 0.35
+  },
+  {
+   "text": "Next morning, it's the right moles. Job after job.",
+   "exaggeration": 0.65,
+   "pause": 0.35
+  },
+  {
+   "text": "Then the doctor from the clinic turns up. Her garden's wrecked.",
+   "exaggeration": 0.75,
+   "pause": 0.5
+  },
+  {
+   "text": "Paying for Google ads? Look at what people typed.",
+   "exaggeration": 0.65,
+   "pause": 0.35
+  },
+  {
+   "text": "Follow Cyrus Digital.",
+   "exaggeration": 0.6,
+   "pause": 0.6
+  },
+  {
+   "text": "This is Ted. He gets moles out of lawns.",
+   "exaggeration": 0.6,
+   "pause": 0.35
+  },
+  {
+   "text": "Then a chin. Then somebody's big toe.",
+   "exaggeration": 0.68,
+   "pause": 0.4
+  },
+  {
+   "text": "And then it got weird.",
+   "exaggeration": 0.75,
+   "pause": 0.45
+  },
+  {
+   "text": "We've got your customers here, mate. One's brought his lawn.",
+   "exaggeration": 0.75,
+   "pause": 0.5
+  },
+  {
+   "text": "Follow Cyrus Digital.",
+   "exaggeration": 0.65,
+   "pause": 0.2
+  }
+ ]
+}
