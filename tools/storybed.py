@@ -123,6 +123,16 @@ for e in cfg['events']:
         for j, f0 in enumerate((1046.5, 1318.5, 1568.0, 1318.5, 2093.0)): add(sine(f0, .3, .12) + .25 * sine(f0 * 2, .3, .08), t + j * .12, .22 * g)
     elif k == 'splat':  # something wet landing
         add(noise(.22, .05, 14) * 2.2 + sine(140, .22, .05), t, .6 * g)
+    elif k == 'dig':  # claws scrabbling through soil: quick gritty scrapes ("n" strokes), the 17 Dec signature cue with squeak
+        for j in range(e.get('n', 5)):
+            n = int(.09 * SR); x = np.convolve(rng.standard_normal(n), np.ones(5) / 5, 'same') * (rng.random(n) > .35)
+            add(x * np.sin(np.pi * np.linspace(0, 1, n)) ** .7, t + j * .075, (.34 if j % 2 else .26) * g, pan=.25 * (-1) ** j)
+    elif k == 'squeak':  # the mole says hello: two tiny upward chirps
+        for j, (f0, f1) in enumerate(((1250, 1900), (1500, 2350))):
+            n = int(.085 * SR); tt2 = np.arange(n) / SR; f = np.linspace(f0, f1, n); ph = 2 * np.pi * np.cumsum(f) / SR
+            add((np.sin(ph) + .25 * np.sin(2 * ph)) * np.sin(np.pi * tt2 / .085) ** .8, t + j * .11, .17 * g)
+    elif k == 'coin':  # a coin dropping
+        add(sine(1975, .4, .05) + .8 * sine(2637, .4, .12), t, .13 * g)
     elif k == 'spin':  # loading wobble: a soft repeating blip
         for j in range(e.get('n', 6)): add(sine(620, .12, .04), t + j * e.get('gap', .32), .12 * g)
 mx = max(np.abs(L).max(), np.abs(R).max()); L, R = L / mx * .8, R / mx * .8

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#2A170B}
+body{font-family:"Inter",sans-serif;color:#fff;position:relative;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+.disp{font-family:"Inter Display","Inter",sans-serif;font-weight:800;letter-spacing:-.05em}
+.ly{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 960px}
+.W{position:absolute;left:-400px;top:-200px;width:1880px;height:2320px;overflow:visible}
+svg.full{position:absolute;left:0;top:0}
+.lab{position:absolute;padding:10px 28px 14px;border-radius:24px;background:#fff;color:#1b1f22;font-weight:800;font-size:48px;opacity:0;z-index:12;white-space:nowrap;letter-spacing:-.02em;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.bub{position:absolute;background:#fff;color:#1b1f22;border-radius:40px;font-weight:800;letter-spacing:-.03em;padding:24px 36px 28px;font-size:62px;line-height:1.06;opacity:0;z-index:16;box-shadow:0 20px 50px rgba(0,0,0,.35);white-space:nowrap}
+.stamp{position:absolute;padding:14px 30px 22px;border:10px solid #E5484D;border-radius:22px;background:#fff;color:#E5484D;font-size:74px;line-height:1;opacity:0;z-index:17;white-space:nowrap}
+#veil{position:absolute;inset:0;z-index:14;opacity:0;backdrop-filter:blur(16px);background:radial-gradient(ellipse at 50% 50%,rgba(8,22,28,.25),rgba(6,16,20,.72))}
+#light{position:absolute;inset:0;z-index:5;mix-blend-mode:screen}
+#shade{position:absolute;inset:0;z-index:6}
+#vig{position:absolute;inset:0;z-index:13;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 50%,rgba(4,12,16,.5))}
+#cap{left:60px;top:220px;width:860px;font-weight:800;font-size:64px;line-height:1.06;letter-spacing:-.035em;color:#fff;z-index:20;text-wrap:balance}
+#cap span{color:#45D9D1}#cap span.r{color:#FFB08A}
+#cap em{font-style:normal;background:rgba(11,13,14,.88);padding:4px 20px 8px;border-radius:16px;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.28}
+#HT{inset:0;z-index:18;background:linear-gradient(180deg,rgba(6,18,24,.86),rgba(6,18,24,.5) 27%,rgba(6,18,24,0) 40%)}
+#hk1{left:56px;top:208px;font-size:150px;line-height:.94;color:#fff;white-space:nowrap;text-shadow:0 8px 40px rgba(0,0,0,.6)}
+#hk2{left:50px;top:380px;padding:6px 36px 24px 30px;background:#FFD24A;color:#2a1a06;border-radius:34px;font-size:132px;line-height:.98;white-space:nowrap;box-shadow:0 26px 60px rgba(0,0,0,.45);transform-origin:0 50%}
+#rh{left:60px;top:236px;width:900px;font-size:150px;line-height:.92;color:#fff;z-index:19;opacity:0;text-shadow:0 10px 50px rgba(0,0,0,.7)}
+#iris{z-index:22}
+#E{inset:0;background:#0B0D0E;clip-path:inset(100% 0 0 0);border-top:14px solid #45D9D1;z-index:30}
+#ep{left:60px;top:226px;width:880px;font-size:104px;line-height:.95;color:#45D9D1}
+#ep2{left:64px;top:446px;width:860px;font-size:92px;line-height:.98;color:#fff}
+#elogo{left:360px;top:1180px;width:360px}
+#e3{left:150px;width:780px;top:1355px;height:106px;border-radius:99px;background:#45D9D1;color:#07090A;font-weight:800;font-size:44px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center}
+#e4{left:60px;width:960px;text-align:center;top:1476px;font-weight:800;font-size:44px;color:#fff;letter-spacing:-.02em}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs id="GD"></defs></svg>
+<div class="ly" id="lB"><svg class="W" id="sB" viewBox="-400 -200 1880 2320"></svg></div>
+<div class="ly" id="lG"><svg class="W" id="sG" viewBox="-400 -200 1880 2320"></svg></div>
+<div class="ly" id="lM"><svg class="W" id="sM" viewBox="-400 -200 1880 2320"></svg></div>
+<div class="ly" id="lF" style="filter:blur(9px)"><svg class="W" id="sF" viewBox="-400 -200 1880 2320"></svg></div>
+<div id="light"></div><div id="shade"></div>
+<svg class="full" id="air" width="1080" height="1920" style="z-index:7"></svg>
+<div id="vig"></div><div id="veil"></div>
+<svg class="full" id="ov" width="1080" height="1920" style="z-index:15"></svg>
+<div class="lab" id="nt" style="left:80px;top:1400px;background:#66703A;color:#fff;font-size:56px">Ted</div>
+<div class="lab" id="nc" style="left:80px;top:1410px;background:#0C7773;color:#fff;font-size:56px">The skin clinic</div>
+<div class="lab" id="nd" style="left:590px;top:1480px;background:#0C7773;color:#fff;font-size:56px">The doctor</div>
+<div class="lab" id="nm" style="left:80px;top:1400px;background:#FFD24A;color:#2a1a06;font-size:56px">Mole on shoulder</div>
+<div class="bub" id="b1" style="left:120px;top:1330px">"Can you do this one?"</div>
+<div class="stamp disp" id="st1" style="left:80px;top:1310px">Wrong moles.</div>
+<div class="stamp disp" id="st2" style="left:80px;top:1250px">His customers.<br>Her clinic.</div>
+<div class="stamp disp" id="st3" style="left:110px;top:1420px;border-color:#0C7773;color:#0C7773">Right moles.</div>
+<div class="abs" id="HT"><div class="abs disp" id="hk1">Mole removal.</div><div class="abs disp" id="hk2">Wrong moles.</div></div>
+<div class="abs disp" id="rh">And then it got weird.</div>
+<div class="abs" id="cap"></div>
+<svg class="full" id="wipe" width="1080" height="1920" style="z-index:22"></svg>
+<div class="abs" id="E">
+  <div class="abs disp" id="ep">Know someone paying for ads?</div><div class="abs disp" id="ep2">Send them this.</div>
+  <svg class="abs" id="eS" width="1080" height="520" viewBox="0 0 1080 580" style="left:0;top:570px"></svg>
+  <img class="abs" id="elogo" src="../../brand/logo-light.svg">
+  <div class="abs" id="e3">Follow for more stories</div><div class="abs" id="e4">@cyrusdigital</div>
+</div>
+<script src="people.js"></script>
+<script src="art.js"></script>
+<script>
+/*SS*/let SS=[[0.36, 1.534], [3.423, 5.135], [7.109, 8.649, 9.783], [10.833, 11.643], [13.426, 14.496], [16.476], [18.056], [19.898, 21.728], [23.538, 25.548, 27.128], [28.908, 30.983], [32.363, 34.388], [36.188, 37.828], [39.498]];
+let VEND=40.888;/*SE*/
+const S=(i,j)=>SS[i][j||0], L=i=>SS[i][0]-0.06, END=S(12)-0.15;
+const c=(i,j,s,d)=>[S(i,j)-.05+(d||0),s];
+let CAP=[c(0,1,'He gets moles <span>out of lawns.</span>'),c(1,0,'So he pays for <span>a Google ad.</span>'),c(1,1,'<span>Mole removal,</span> it says.'),c(2,0,'And his phone <span>goes mad.</span>'),c(2,1,"First one's <span>a photo.</span>"),c(2,2,'Of <span class="r">a shoulder.</span>'),
+c(3,0,'Then <span class="r">a chin.</span>'),c(3,1,"Then somebody's <span class=\"r\">big toe.</span>"),c(4,0,'<span class="r">Wrong moles.</span>'),c(4,1,'And he pays for <span class="r">every click.</span>'),c(5,0,''),c(6,0,'The <span>skin clinic</span> rings him.'),
+c(7,0,'"We\'ve got <span class="r">your customers</span> here, mate."'),c(7,1,'"One\'s brought <span class="r">his lawn.</span>"'),c(8,0,'That night, Ted <span>sorts the ad.</span>'),c(8,1,'<span>Garden moles</span> only.'),c(8,2,'And a page <span>full of lawns.</span>'),
+c(9,0,"Next morning, it's the <span>right moles.</span>"),c(9,1,'<span>Job after job.</span>'),c(10,0,'Then <span>the doctor</span> from the clinic turns up.'),c(10,1,'Her <span class="r">garden\'s wrecked.</span>'),c(11,0,'Paying for <span>Google ads?</span>'),c(11,1,'Look at what people <span>are typing.</span>')];
+const hO=S(0,1)-.06, WIPE=[hO,L(2),L(5),L(6),L(8),L(9),L(10),L(11)];
+window.render=function(t){
+  uid=0;const br=Math.sin(t*2.2)*4,bl=blinkAt(t,.4),mb=blinkAt(t,1.7);
+  ['nt','nc','nd','nm','b1','st1','st2','st3'].forEach(k=>$(k).style.opacity=0);$('rh').style.opacity=0;
+  let B='',Gd='',M='',F='',O='',A='',cm=[0,0,1],ds=[.4,1,1.5],light='none',shade='none',veil=0;
+  const pop=(id,a,b)=>{if(t>=a&&t<b)show($(id),win(t,a,b,.1),0,.6+.4*eb(p(t,a,a+.28)));};
+  const stamp=(id,a,b)=>{if(t>=a&&t<b){const h=eb(p(t,a,a+.28));$(id).style.opacity=1-p(t,b-.1,b);$(id).style.transform=`rotate(-4deg) scale(${1.5-.5*h})`;}};
+  const DAY='radial-gradient(ellipse 900px 700px at 80% 24%,rgba(255,236,190,.42),rgba(255,230,180,0) 70%)';
+  const drop=(a,k,msg,x,y,r,s,o)=>{const i=eb(p(t,a,a+.32));return t<a?'':G(x,y+(1-i)*-1300,s,card(k,msg,t,o),`rotate(${r+(1-i)*18})`);};
+  if(t<hO){ /* ============ HOOK: a stranger's shoulder, Ted and the mole both see it ============ */
+    B=GB;Gd=LAWN;light=DAY;const j=Math.sin(t*46)*2.5,up=.94+.06*Math.sin(t*9);
+    M=G(575,700,1.5,person('ted',{dy:Math.sin(t*13)*3,mouth:'bigo',brow:-14,browY:-12,ex:-17,ey:15,tilt:-6+Math.sin(t*6)*2,lh:[-30,410+Math.sin(t*12)*4],rh:[300,330+Math.cos(t*13)*6],blush:.7}));
+    M+=G(322+j,1200+Math.cos(t*41)*2,lerp(.82,.88,eo(p(t,0,.5))),card('shoulder','Can you do this one?',t),`rotate(${-7+Math.sin(t*3)*1.2})`);
+    M+=G(760,1690,1.28,hill({up,m:{mood:'shock',ex:-9,ey:-6,lamp:.5,tilt:Math.sin(t*7)*4,la:[-80,-40+Math.sin(t*14)*5,-30],ra:[80,-40+Math.cos(t*14)*5,30]}}))+spray(t+.42,760,1540,0,.8);
+    F=grassF(t);A=frost(t,.9);cm=kf(t,[[0,10,20,1.06],[hO,-6,60,1.17]]);
+  }
+  else if(t<L(1)){ /* ============ THIS IS WHAT HE DOES ============ */
+    const a=hO,u=eb(p(t,a+.25,a+.6)),lift=eio(p(t,a+.55,a+1.15));B=GB+smoke(t,700,650)+house(640,1120,.95,'#F4EAD8','#B5503C',true);Gd=LAWN;light=DAY;
+    M=G(930,1330,.5,hill())+G(60,1300,.42,hill())+G(300,1390,.62,hill());
+    M+=G(170,640,1.02,full('ted',{dy:br,mouth:'grin',brow:7,browY:-6,ex:14,ey:8,eye:bl,tilt:4,lh:[250,lerp(640,430,lift)],rh:[430,lerp(660,440,lift)]}));
+    if(lift<=0)M+=G(570,1690,1.1,hill({up:u,m:{mood:'happy',lamp:.8,ex:-8,ey:-8,la:[-84,-110+Math.sin(t*12)*14,-30]}}))+spray(t,570,1560,a+.25,.7);
+    else M+=G(570,1690,1.1,hill())+G(lerp(570,520,lift),lerp(1620,1180,lift),1.1,mole({mood:'happy',lamp:.8,ex:-8,ey:-8,tilt:Math.sin(t*6)*6,la:[-92,-120+Math.sin(t*14)*16,-40],ra:[92,-120+Math.cos(t*14)*16,40]}))+`<circle cx="${170+250*1.02}" cy="${640+lerp(640,430,lift)*1.02+br+30}" r="27" fill="#EDBE9C"/><circle cx="${170+430*1.02}" cy="${640+lerp(660,440,lift)*1.02+br+30}" r="27" fill="#EDBE9C"/>`;
+    F=grassF(t);A=frost(t,1)+breath(t,470,930);cm=kf(t,[[a,40,120,1.22],[a+.9,0,60,1.04],[L(1),10,50,1.12]]);pop('nt',a+.15,L(1));
+  }
+  else if(t<L(2)){ /* ============ THE AD ============ */
+    const a=L(1),i=eo(p(t,a,a+.4));B=GB+house(640,1120,.95,'#F4EAD8','#B5503C',true);Gd=LAWN;light=DAY;veil=.55*i;F=grassF(t);A=frost(t,.8);
+    O=G(520,1065+(1-i)*1400,.94,`<g transform="translate(150 -505)"><g transform="translate(0 ${(1-eb(p(t,a+.45,a+.75)))*260})">${mole({mood:t>S(1,1)?'smug':'happy',lamp:.5,ex:-4,ey:10,blink:mb,la:[-76,-20,0],ra:[76,-20,0],tilt:Math.sin(t*4)*3})}</g></g>`+phone(t,uiAd(t,a+.2,S(1,1)-.05))+`<g transform="translate(150 -505)">${t>a+.6?PAW(-76,-16,180,1)+PAW(76,-16,180,-1):''}</g>`,`rotate(${(1-i)*9-1.4+Math.sin(t*.9)*.8})`);
+    for(let j=0;j<7;j++){const b=S(1,1)+.45+j*.22,u=p(t,b,b+1);if(u>0&&u<1)O+=G([240,800,220,820,250,790,230][j],1330-eo(u)*420,eb(Math.min(1,u*5))*(1-p(u,.75,1)),`<rect x="-92" y="-42" width="184" height="78" rx="39" fill="#FFD24A"/>${T(0,14,42,'#2a1a06','+1 click','middle')}`,`rotate(${(j%2?1:-1)*6})`);}
+    cm=kf(t,[[a,0,40,1.06],[L(2),0,50,1.14]]);O=`<g transform="translate(540 960) scale(${lerp(.96,1.04,p(t,a,L(2)))}) translate(-540 -960)">${O}</g>`;
+  }
+  else if(t<L(5)){ /* ============ THE PHOTOS ============ */
+    B=GB+house(640,1120,.95,'#F4EAD8','#B5503C',true);Gd=LAWN;light=DAY;F=grassF(t);A=frost(t,.8);const a=L(2),q=S(2,1)-.05,cA=S(4)-.05,cB=S(4,1)-.05;
+    if(t<q){const sh=Math.sin(t*70)*5;
+      M=G(900,1330,.5,hill())+G(250,690,1.5,person('ted',{dy:br,mouth:'grin',brow:8,browY:-10,ex:-6,ey:16,tilt:Math.sin(t*5)*3,lh:[70,400+Math.sin(t*16)*12],rh:[200+sh*.6,500+sh],rp:['phone',0,-40,sh*.8]}));
+      for(let i=0;i<9;i++){const b=a+.12+i*.15,k=eb(p(t,b,b+.25)),ang=(-165+i*37.5)*Math.PI/180,R=330+(i%3)*70;if(t>b)M+=G(560+R*Math.cos(ang)*1.02*Math.min(1,k),1290+R*Math.sin(ang)*.9*Math.min(1,k),k*(.9+.1*Math.sin(t*9+i)),`<rect x="-62" y="-50" width="124" height="92" rx="30" fill="${['#E5484D','#0C7773','#FFD24A'][i%3]}"/><path d="M-20 36 l-10 34 l40 -30Z" fill="${['#E5484D','#0C7773','#FFD24A'][i%3]}"/>${[-28,0,28].map(x=>`<circle cx="${x}" cy="-4" r="9" fill="#fff"/>`).join('')}`,`rotate(${Math.sin(t*8+i)*8})`);}
+      cm=kf(t,[[a,20,60,1.0],[q,30,120,1.14]]);
+    }else if(t<cA){ // cards land one on top of the other
+      veil=.35;const d=[S(2,1)-.05,S(3)-.05,S(3,1)-.05];
+      const rx=t<S(2,2)-.05?'happy':'shock';
+      O=G(540,960,lerp(1,1.05,p(t,q,cA)),`<g transform="translate(-540 -960)">`+drop(d[0],'shoulder','Can you do this one?',500,940,-5,1.42)+drop(d[1],'chin','And this one?',540,960,5,1.42)+drop(d[2],'toe','Is this too big?',505,950,-3,1.42)+`</g>`);
+      O+=G(850,1770,1.05,hill({up:eb(p(t,q+.3,q+.6)),m:{mood:rx,lamp:.4,ex:-10,ey:-8,blink:mb,tilt:-6+Math.sin(t*5)*3,la:[-80,-60,-10],ra:[82,-70+Math.sin(t*13)*(rx==='shock'?8:0),20]}}))+spray(t,850,1650,q+.3,.6);
+      M=G(250,690,1.5,person('ted',{dy:br,mouth:'bigo',brow:-12,browY:-8}));cm=[0,40,1.1];
+    }else if(t<cB){ // wrong moles: both of them stare
+      M=G(60,690,1.5,person('ted',{dy:br,mouth:'frown',brow:-14,browY:-4,ex:14,ey:10,tilt:3,lh:[110,500],rh:[300,430+Math.sin(t*10)*10]}));
+      M+=G(790,1480,1.35,hill({up:1,m:{mood:'cross',lamp:.5,ex:-9,ey:-6,la:[-60,-66,30],ra:[60,-66,-30]}}));
+      cm=kf(t,[[cA,-30,60,1.0],[cB,0,90,1.1]]);stamp('st1',cA+.12,cB);
+    }else{ // every click drops a coin down the hole
+      const dt=.34;M=G(560,1570,1.9,hill({up:.82+.08*Math.abs(Math.sin((t-cB)/dt*Math.PI)),m:{mood:'happy',lamp:.7,ex:0,ey:-12,tilt:Math.sin(t*9)*4,la:[-74,-176,-10],ra:[74,-176,10]}}));
+      for(let i=0;i<12;i++){const b=cB-.15+i*dt*.5,u=(t-b)/.62;if(u>0&&u<1){const x=430+((i*97)%260);M+=coin(lerp(x,560,u),lerp(400,1180,u*u),Math.abs(Math.cos(t*9+i))+.12);}}
+      M+=G(-190,740,1.4,person('ted',{dy:br,mouth:'o',brow:-14,browY:-8,ex:17,ey:10+Math.sin(t*9)*4,tilt:6,lh:[130,480],rh:[330,470],rp:['phone',10,-40,10]}));
+      const tk=((t-cB)%dt)/dt;M+=G(846,560,1,`<circle r="${40+70*tk}" fill="none" stroke="#FFD24A" stroke-width="14" opacity="${1-tk}"/><path d="M-16 -30 L-16 60 L6 40 L22 76 L42 66 L26 32 L56 30Z" fill="#fff" stroke="#1b1f22" stroke-width="9" stroke-linejoin="round" transform="scale(${1.25-.2*Math.exp(-tk*6)})"/>`);
+      cm=kf(t,[[cB,0,70,1.0],[L(5),10,110,1.12]]);}
+  }
+  else if(t<L(6)){ /* ============ RE-HOOK: underground ============ */
+    const a=L(5),k=p(t,a,L(6));B=soilB;
+    M=`<ellipse cx="540" cy="1230" rx="${430+30*k}" ry="${420+30*k}" fill="url(#gTun)"/>${[...Array(26)].map((_,i)=>{const g=i/26*Math.PI*2;return `<circle cx="${540+450*Math.cos(g)}" cy="${1230+440*Math.sin(g)}" r="${24+(i*7)%30}" fill="${['#6B4226','#5E3A20','#8A5A36'][i%3]}"/>`;}).join('')}`;
+    M+=G(540,lerp(1440,1560,eo(p(t,a,a+.5))),lerp(.9,2.0,eb(p(t,a,a+.55)))+k*.12,mole({mood:'shock',lamp:1.6,tilt:Math.sin(t*22)*3,ex:Math.sin(t*7)*8,la:[-96,-86+Math.sin(t*20)*18,-30],ra:[96,-86-Math.sin(t*20)*18,30]}))+spray(t,540,1500,a+.1,1.1);
+    light=`radial-gradient(circle 720px at 50% 58%,rgba(255,232,160,.42),rgba(255,220,140,0) 75%)`;shade='linear-gradient(180deg,rgba(14,6,2,.82),rgba(14,6,2,.45) 34%,rgba(14,6,2,0) 52%)';cm=[Math.sin(t*38)*6*(1-p(t,a+.35,a+.7)),0,1.03];
+    $('rh').style.opacity=p(t,a,a+.06);$('rh').style.transform=`scale(${.7+.3*eb(p(t,a,a+.3))}) rotate(-2deg)`;$('rh').style.transformOrigin='0 50%';
+  }
+  else if(t<L(7)){ /* ============ THE SKIN CLINIC ============ */
+    const a=L(6);B=clinicB;light='linear-gradient(250deg,rgba(255,255,255,.5),rgba(255,255,255,0) 55%)';
+    M=G(220,640,1.55,person('doc',{dy:br,mouth:Math.sin(t*13)>0?'talk':'side',brow:-6,browY:-8,ex:10,ey:4,eye:bl,tilt:-4+Math.sin(t*3)*2,lh:[90,330],lp:['landline',0,0,-72],rh:[330,440+Math.sin(t*6)*18]}))+DESK;
+    M+=G(200,1318,.5,hill({up:eb(p(t,a+.5,a+.9)),m:{mood:'happy',lamp:.3,ex:8,ey:-8}}));
+    cm=kf(t,[[a,40,60,1.2],[L(7),0,50,1.04]]);A=frost(t,.35);pop('nc',a+.15,L(7));
+  }
+  else if(t<L(8)){ /* ============ HER WAITING ROOM ============ */
+    const a=L(7),b=S(7,1)-.05;B=clinicB;light='linear-gradient(250deg,rgba(255,255,255,.4),rgba(255,255,255,0) 55%)';ds=[.6,1,1.5];
+    const u=eb(p(t,b+.1,b+.45));
+    M=G(-360,760,.94,sitting('c1',{dy:br,mouth:'smile',brow:2,ex:10,eye:blinkAt(t,.2),chair:'#F2B84B',lh:[70,560],rh:[310,600]}))+G(-40,1470,1.02,SPADE,'rotate(8)');
+    M+=G(130,760,.94,sitting('c2',{dy:-br,mouth:'flat',brow:-4,ex:-10+Math.sin(t*2)*14,eye:blinkAt(t,1.2),tilt:Math.sin(t*1.7)*3,lh:[130,600],rh:[270,600]}))+G(330,1790,1.0,BARROW);
+    M+=G(690,760,.94,sitting('c3',{dy:br,mouth:t>b?'grin':'smile',brow:6,browY:-4,ex:t>b?-12:0,eye:blinkAt(t,2),chair:'#F2B84B',tilt:t>b?-5:0,lh:[-40,600],rh:[440,600]}))+G(878,1420,.98,turf({mood:'happy',lamp:.5,ex:-8,ey:-4,la:[-92,-150+Math.sin(t*15)*22,-40]},t<b?0:u))+`<circle cx="650" cy="1370" r="26" fill="#E8B896"/><circle cx="1106" cy="1370" r="26" fill="#E8B896"/>`+(t>b?spray(t,878,1260,b+.1,.6):'');
+    cm=kf(t,[[a,-420,90,1.12],[b-.15,-60,90,1.06],[b+.35,360,120,1.22],[L(8),365,130,1.3]]);
+    stamp('st2',b+.85,L(8));
+  }
+  else if(t<L(9)){ /* ============ NIGHT SHED ============ */
+    const a=L(8),b=S(8,1)-.35;B=shedB;
+    M=G(210,690,1.5,person('ted',{dy:br,mouth:t>S(8,0)+.8?'side':'flat',brow:-5,ex:4,ey:18,eye:bl,tilt:4,lh:[150,500],rh:[262,480+Math.sin(t*18)*4],rp:['phone',-40,-20,-4]}))+BENCH+G(850,1360,1,lantern(t))+G(170,1440,1.0,mole({mood:'happy',lamp:1.1,ex:10,ey:-4,blink:mb,tilt:4+Math.sin(t*3)*2,la:[-70,-60,-10],ra:[78,-70,10]}));
+    light='radial-gradient(circle 640px at 78% 70%,rgba(255,190,90,.40),rgba(255,170,70,0) 75%),radial-gradient(ellipse 360px 360px at 46% 66%,rgba(150,215,255,.30),rgba(120,200,255,0) 75%)';shade='radial-gradient(ellipse 800px 900px at 60% 62%,rgba(10,6,2,0) 30%,rgba(10,6,2,.62) 100%)';
+    cm=kf(t,[[a,20,60,1.02],[b,0,90,1.16]]);A=frost(t,.45,'#FFDFA0');
+    if(t>=b){const i=eo(p(t,b,b+.4)),q=S(8,2)-.12,fl=p(t,q,q+.35),sx=Math.abs(Math.cos(fl*Math.PI));veil=i;
+      O=G(540,985+(1-i)*1400,.98,`<g transform="scale(${Math.max(.04,sx)} 1)">${phone(t,fl<.5?uiTerms(t,b+.1):uiPage(t,q+.1,S(8,2)+.95))}</g>`,`rotate(${(1-i)*9-1.2+Math.sin(t*.8)*.8})`);}
+  }
+  else if(t<L(10)){ /* ============ THE RIGHT MOLES ============ */
+    const a=L(9),b=S(9,1)-.08;Gd=LAWN;light=DAY;F=grassF(t);A=frost(t,1);B=GB;
+    if(t<b){veil=.35;B+=house(640,1120,.95,'#F4EAD8','#B5503C',true);const d=[a+.15,a+.6,a+1.05],m=['Moles in our lawn!','Help! Garden moles.','Can you do this one?'];
+      O=G(540,960,lerp(1,1.05,p(t,a,b)),`<g transform="translate(-540 -960)">`+[0,1,2].map(i=>drop(d[i],'l'+(i+1),m[i],[510,545,515][i],[930,950,940][i],[-5,4,-2][i],1.42,{ok:1})).join('')+`</g>`);cm=[0,40,1.1];stamp('st3',S(9)+.95,b);
+      O+=G(850,1770,1.05,hill({up:eb(p(t,a+.3,a+.6)),m:{mood:'happy',lamp:.5,ex:-10,ey:-8,blink:mb,tilt:-4+Math.sin(t*9)*6,la:[-88,-130+Math.sin(t*14)*20,-30],ra:[88,-130-Math.sin(t*14)*20,30]}}))+spray(t,850,1650,a+.3,.6);}
+    else{ // side scroll past garden after garden
+      const x=(t-b)*1150,st=Math.sin(t*13);B=GB;for(let i=0;i<5;i++)B+=house(120+i*820-x*.62,1120,.9,['#F4EAD8','#CFE3EA','#F3CDB2','#DDE6C8','#F4EAD8'][i],['#B5503C','#4B6B8A','#7A4E6E','#5C7A44','#B5503C'][i],true);
+      for(let i=0;i<7;i++){const hx=520+i*430-x,dn=p(t,b+i*.36-.1,b+i*.36+.12);if(hx>-500&&hx<1600)M+=dn<1?G(hx,1420,.62*(1-dn*.999),hill()):G(hx,1380,.9*eb(p(t,b+i*.36+.1,b+i*.36+.35)),`<circle r="60" fill="#0C7773"/><path d="M-26 2 l19 20 l36 -42" stroke="#fff" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);}
+      M+=G(160,640,1.12,full('ted',{step:st,dy:-Math.abs(st)*12,mouth:'grin',brow:8,browY:-6,ex:16,ey:2,tilt:3,lh:[70,560-st*40],rh:[330,600]}))+G(560,1440-Math.abs(st)*12,1.05,CRATE([-62,0,62].map((x,i)=>G(x,-40,.56,mole({mood:'happy',lamp:.3,ex:8,tilt:Math.sin(t*9+i*2)*8,la:[-92,-120+Math.sin(t*14+i)*18,-30]}))).join('')))+`<path d="M450 1300 Q560 1220 670 1300" stroke="#8a5c34" stroke-width="16" fill="none" transform="translate(0 ${-Math.abs(st)*12})"/><circle cx="536" cy="${1268-Math.abs(st)*12}" r="27" fill="#EDBE9C"/>`;
+      cm=kf(t,[[b,-40,90,1.1],[L(10),20,90,1.04]]);}
+  }
+  else if(t<L(11)){ /* ============ THE DOCTOR'S LAWN ============ */
+    const a=L(10),b=S(10,1)-.05;light='radial-gradient(ellipse 800px 700px at 24% 38%,rgba(255,200,120,.45),rgba(255,180,90,0) 70%)';F=grassF(t);A=frost(t,.7,'#FFE7B8');
+    if(t<b){B=GBD;Gd=LAWND;const w=eo(p(t,a,a+.8)),st=t<a+.8?Math.sin(t*13):0,k=t>a+1.3;
+      M=G(-25,760,1.1,full('ted',{dy:br,mouth:k?'bigo':'smile',brow:k?-10:6,browY:-8,ex:18,ey:2,eye:bl,tilt:3,lh:[110,520],rh:[290,480]}));
+      M+=G(lerp(1100,470,w),700,1.18,full('docm',{step:st,mud:1,dy:-Math.abs(st)*8+br,mouth:k?'talk':'frown',brow:-14,browY:-4,ex:-16,ey:2,eye:1,tilt:-4,lh:k?[-10,420]:[120,540],rh:[300,540],lp:k?['phone',0,-50,-6]:null}));
+      cm=kf(t,[[a,0,80,1.0],[a+1.2,0,60,1.04],[b,0,40,1.1]]);pop('b1',a+1.35,b);if(t<a+1.3)pop('nd',a+.35,a+1.35);
+    }else{B=GBD+house(760,1120,1.1,'#E7EEF0','#4B6B8A',true);Gd=LAWND;ds=[.6,1,1.4];
+      const H=[[120,1290,.34],[430,1275,.3],[760,1290,.36],[980,1300,.34],[-60,1390,.5],[250,1400,.46],[600,1385,.48],[900,1410,.52],[60,1540,.68],[820,1570,.74],[430,1700,.9],[-40,1760,.86],[930,1790,.95]];
+      const mid=G(330,960,.62,full('docm',{mud:1,dy:br,mouth:'bigo',brow:-16,browY:-10,ex:Math.sin(t*6)*14,tilt:Math.sin(t*5)*4,lh:[70,210+Math.sin(t*14)*10],rh:[330,210+Math.cos(t*14)*10]}));
+      H.forEach(([x,y,s],i)=>{if(i===10)M+=mid;const q=b+.12+((i*5)%13)*.07,up=t<q?0:.5+.5*Math.sin((t-q)*6+i);M+=G(x,y,s*1.15,hill({up:eb(p(t,q,q+.25))*(.55+.45*up),m:{mood:i%4===2?'smug':'happy',lamp:.5,tilt:Math.sin(t*6+i)*8,la:[-88,-130+Math.sin(t*13+i)*20,-30],ra:[88,-130-Math.sin(t*13+i)*20,30]}}))+spray(t,x,y-120*s,q,.5*s+.2);});
+      cm=kf(t,[[b,0,120,1.4],[b+.55,0,60,1.03],[L(11),0,60,1.08]]);}
+  }
+  else{ /* ============ MOLE ON SHOULDER ============ */
+    const a=L(11),q=S(11,1)-.05;B=GB+smoke(t,700,650)+house(640,1120,.95,'#F4EAD8','#B5503C',true);Gd=LAWN;light=DAY;F=grassF(t);A=frost(t,1);
+    const tk=Math.sin(t*11)>-.2,up=eb(p(t,q+.1,q+.45));
+    const m=G(690,1525+br*1.7,1.1,`<g transform="translate(0 ${(1-up)*300})">${mole({mood:'happy',lamp:.6,ex:-8,ey:2,blink:mb,tilt:8+Math.sin(t*4)*4,la:[-60,20,10],ra:[92,-130+Math.sin(t*14)*22,40]})}</g>`);
+    M=(up>0&&t>q?m:'')+G(200,690,1.7,person('ted',{dy:br,mouth:tk?'talk':'grin',brow:6,browY:-6,ex:t>q+.5?10:0,eye:bl,tilt:t>q+.5?-5:2,lh:[60,360+Math.sin(t*5)*14],rh:[290,560]}));
+    if(t>q+.1)M+=G(662,1452+br*1.7+(1-up)*60,1.12*Math.min(1,up),PAW(0,0,186,1));
+    cm=kf(t,[[a,-10,70,1.0],[q,0,70,1.05],[END,40,60,1.14]]);pop('nm',q+.55,END);
+  }
+  SET('sB',B);SET('sG',Gd);$('sM').innerHTML=M;$('sF').innerHTML=F;$('air').innerHTML=A;$('ov').innerHTML=O;
+  $('light').style.background=light;$('shade').style.background=shade;$('veil').style.opacity=veil;
+  ['lB','lG','lM','lF'].forEach((id,i)=>{const d=[ds[0],ds[1],ds[1],ds[2]][i];$(id).style.transform=`translate(${-cm[0]*d}px,${-cm[1]*d}px) scale(${1+(cm[2]-1)*d})`;});
+  const ho=p(t,hO-.12,hO);$('HT').style.opacity=1-ho;
+  if(ho<1){const h0=eo(p(t,0,.4));$('hk1').style.transform=`translateX(${(1-h0)*-26}px)`;$('hk2').style.transform=`rotate(${-2+Math.sin(t*5)*.8}deg) scale(${1.07-.07*eb(p(t,.1,.5))})`;}
+  let w0='';WIPE.forEach((x,i)=>{w0+=soil(t-x,i+3);});SET('wipe',w0);
+  setCap(t,CAP,hO+.02,END);
+  const w=eio(p(t,END,END+.3));$('E').style.clipPath=`inset(${(1-w)*100}% 0 0 0)`;
+  if(w>0){show($('ep'),p(t,END+.12,END+.2),0,.8+.2*eb(p(t,END+.12,END+.45)));const e2=eo(p(t,END+.35,END+.65));show($('ep2'),e2,(1-e2)*40);
+    $('eS').innerHTML=`<clipPath id="ec"><rect x="0" y="-200" width="1080" height="774"/></clipPath><g clip-path="url(#ec)">${G(578,606+br,1.0,mole({mood:'happy',lamp:.6,ex:-6,blink:mb,tilt:8+Math.sin(t*4)*4,la:[-70,-20,10],ra:[86,-120+Math.sin(t*12)*22,40]}))}${G(110,40,1.28,person('ted',{dy:br,lh:[40,230+Math.sin(t*6)*14],rh:[300,470],mouth:'grin',brow:8,browY:-6,eye:bl,tilt:-3,ex:8}))}${G(600,50,1.22,person('docm',{mud:1,dy:-br,lh:[110,470],rh:[330,360],rp:['phone',0,-20,6],mouth:'grin',brow:6,browY:-6,tilt:-4,ex:-8}))}</g><rect x="90" y="574" width="900" height="8" rx="4" fill="#1AA6A0"/>`;
+    const be=eo(p(t,END+.35,END+.7));show($('eS'),be,(1-be)*60);
+    show($('elogo'),p(t,END+.5,END+.65),(1-eb(p(t,END+.5,END+.85)))*30);show($('e3'),p(t,END+.7,END+.8),0,.8+.2*eb(p(t,END+.7,END+1)));const e4=eo(p(t,END+.85,END+1.1));show($('e4'),e4,(1-e4)*20);}
+};
+render(0);
+</script></body></html>

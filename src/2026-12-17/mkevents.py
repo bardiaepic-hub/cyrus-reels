@@ -1,0 +1,33 @@
+# Sound cues tied to the voice timings.
+import json
+T=json.load(open("src/2026-12-17/timings.json")); SS=T["SS"]; S=lambda i,j=0:SS[i][j]; E=[]
+DUR=round(T["VEND"]+1.2,1); END=S(12)-.15; L=lambda i:S(i)-.06
+def e(k,t,g=1,**o): E.append({"k":k,"t":round(max(0,t),3),"g":g,**o})
+soil=lambda t:(e("dig",t-.2,.9,n=6),e("splat",t,.45))
+e("kick",0,.8); e("squeak",.03,1); e("dig",.0,.8,n=4); e("pop",.1,.6,f=420)
+soil(S(0,1)-.06); e("squeak",S(0,1)+.3,.9); e("whoosh",S(0,1)+.65,.5); e("pop",S(0,1)+1.1,.6,f=760)
+e("whoosh",L(1),.8); e("pop",L(1)+.5,.6,f=900); e("click",L(1)+.95,1); e("chime",L(1)+1.0,.6); e("pop",S(1,1)-.05,.6,f=640)
+for j in range(6): e("click",S(1,1)+.45+j*.22,.5)
+soil(L(2)); e("buzz",L(2)+.15,.8); e("buzz",L(2)+.75,.8)
+for j in range(9): e("pop",L(2)+.14+j*.15,.45,f=560+j*60)
+for a in (S(2,1),S(3),S(3,1)): e("whoosh",a-.05,.8); e("splat",a+.18,.45)
+e("squeak",S(2,2)-.02,.7); e("kick",S(4)+.07,.9)
+for j in range(6): e("click",S(4,1)-.05+j*.34,.6); e("coin",S(4,1)+.35+j*.34,.9)
+soil(L(5)); e("kick",S(5)-.05,1); e("dig",S(5)+.1,1,n=9); e("squeak",S(5)+.5,.9)
+soil(L(6)); e("ring",S(6)+.05,.7); e("pop",L(6)+.55,.6,f=500)
+e("whoosh",L(7),.6); e("whoosh",S(7,1)-.15,.7); e("dig",S(7,1)+.02,1,n=4); e("squeak",S(7,1)+.25,1); e("kick",S(7,1)+.8,.9)
+soil(L(8)); e("whoosh",S(8,1)-.35,.8)
+for j in range(3): e("tick",S(8,1)-.35+.25+j*.26,.9,f=700)
+e("chime",S(8,1)-.35+.25+.78,.7); e("whoosh",S(8,2)-.12,.7); e("click",S(8,2)+.95,1); e("chime",S(8,2)+1.05,.8)
+soil(L(9))
+for j in range(3): e("whoosh",L(9)+.15+j*.45,.6); e("pop",L(9)+.4+j*.45,.6,f=600+j*140)
+e("kick",S(9)+.95,.7)
+n=int((L(10)-S(9,1))/.36)+1
+for j in range(n): e("pop",S(9,1)+.02+j*.36,.6,f=700+j*90)
+soil(L(10)); e("splat",L(10)+.5,.6); e("splat",L(10)+.75,.5); e("pop",L(10)+1.35,.8,f=380); e("whoosh",S(10,1)-.1,.7)
+for j in range(7): e("dig",S(10,1)+.1+j*.13,.5,n=2); e("pop",S(10,1)+.15+j*.13,.45,f=440+((j*5)%7)*90)
+e("squeak",S(10,1)+.9,.8)
+soil(L(11)); e("dig",S(11,1)+.0,.7,n=3); e("squeak",S(11,1)+.2,1); e("pop",S(11,1)+.5,.7,f=820)
+e("whoosh",END,.9); e("squeak",END+.45,.8); e("pop",END+.7,.8,f=900)
+E.sort(key=lambda x:x["t"])
+json.dump({"music":True,"cuts":[[L(5),L(6)]],"end":END,"events":E},open("src/2026-12-17/events.json","w")); print(DUR)
