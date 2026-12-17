@@ -1,0 +1,31 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "That night, Ted sorts the ad. Garden moles only. And a page full of lawns.",
+   "exaggeration": 0.5,
+   "pause": 0.5
+  },
+  {
+   "text": "That night, Ted sorts the ad. Garden moles only. And a page full of lawns.",
+   "exaggeration": 0.7,
+   "pause": 0.5
+  },
+  {
+   "text": "Paying for Google ads? Look at what people typed.",
+   "exaggeration": 0.5,
+   "pause": 0.5
+  },
+  {
+   "text": "Paying for Google ads? Look at what people typed.",
+   "exaggeration": 0.75,
+   "pause": 0.5
+  },
+  {
+   "text": "Paying for Google ads? Look at what people are typing.",
+   "exaggeration": 0.62,
+   "pause": 0.5
+  }
+ ]
+}
