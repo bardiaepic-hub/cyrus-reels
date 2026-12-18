@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0E1A3C}
+body{font-family:"Inter",sans-serif;color:#fff;position:relative;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+.disp{font-family:"Inter Display","Inter",sans-serif;font-weight:800;letter-spacing:-.05em}
+.ly{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 960px}
+.W{position:absolute;left:-400px;top:-200px;width:1880px;height:2320px;overflow:visible}
+svg.full{position:absolute;left:0;top:0}
+.lab{position:absolute;padding:10px 28px 14px;border-radius:24px;background:#fff;color:#1b1f22;font-weight:800;font-size:48px;opacity:0;z-index:12;white-space:nowrap;letter-spacing:-.02em;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.bub{position:absolute;background:#fff;color:#1b1f22;border-radius:40px;font-weight:800;letter-spacing:-.03em;padding:24px 36px 28px;font-size:62px;line-height:1.06;opacity:0;z-index:16;box-shadow:0 20px 50px rgba(0,0,0,.35);white-space:nowrap}
+.stamp{position:absolute;padding:14px 30px 22px;border:10px solid #E5484D;border-radius:22px;background:#fff;color:#E5484D;font-size:74px;line-height:1;opacity:0;z-index:17;white-space:nowrap}
+#veil{position:absolute;inset:0;z-index:14;opacity:0;backdrop-filter:blur(16px);background:radial-gradient(ellipse at 50% 50%,rgba(10,14,34,.3),rgba(6,10,26,.74))}
+#light{position:absolute;inset:0;z-index:5;mix-blend-mode:screen}
+#shade{position:absolute;inset:0;z-index:6}
+#vig{position:absolute;inset:0;z-index:13;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 50%,rgba(4,12,16,.5))}
+#cap{left:60px;top:220px;width:860px;font-weight:800;font-size:64px;line-height:1.06;letter-spacing:-.035em;color:#fff;z-index:20;text-wrap:balance}
+#cap span{color:#45D9D1}#cap span.r{color:#FFA36B}
+#cap em{font-style:normal;background:rgba(11,13,14,.88);padding:4px 20px 8px;border-radius:16px;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.28}
+#HT{inset:0;z-index:18;background:linear-gradient(180deg,rgba(8,14,34,.9),rgba(8,14,34,.6) 28%,rgba(8,14,34,0) 42%)}
+#hk1{left:56px;top:212px;font-size:176px;line-height:.94;color:#fff;white-space:nowrap;text-shadow:0 8px 40px rgba(0,0,0,.6)}
+#hk2{left:50px;top:404px;padding:6px 36px 24px 30px;background:#FF6A1A;color:#fff;border-radius:34px;font-size:150px;line-height:.98;white-space:nowrap;box-shadow:0 26px 60px rgba(0,0,0,.45);transform-origin:0 50%}
+#rh{left:60px;top:236px;width:900px;font-size:150px;line-height:.92;color:#fff;z-index:19;opacity:0;text-shadow:0 10px 50px rgba(0,0,0,.7)}
+#iris{z-index:22}
+#E{inset:0;background:#0B0D0E;clip-path:inset(100% 0 0 0);border-top:14px solid #45D9D1;z-index:30}
+#ep{left:60px;top:226px;width:880px;font-size:112px;line-height:.95;color:#45D9D1}
+#ep2{left:64px;top:446px;width:860px;font-size:92px;line-height:.98;color:#fff}
+#elogo{left:360px;top:1180px;width:360px}
+#e3{left:150px;width:780px;top:1355px;height:106px;border-radius:99px;background:#45D9D1;color:#07090A;font-weight:800;font-size:44px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center}
+#e4{left:60px;width:960px;text-align:center;top:1476px;font-weight:800;font-size:44px;color:#fff;letter-spacing:-.02em}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs id="GD"></defs></svg>
+<div class="ly" id="lB"><svg class="W" id="sB" viewBox="-400 -200 1880 2320"></svg></div>
+<div class="ly" id="lG"><svg class="W" id="sG" viewBox="-400 -200 1880 2320"></svg></div>
+<div class="ly" id="lM"><svg class="W" id="sM" viewBox="-400 -200 1880 2320"></svg></div>
+<div class="ly" id="lF" style="filter:blur(9px)"><svg class="W" id="sF" viewBox="-400 -200 1880 2320"></svg></div>
+<div id="light"></div><div id="shade"></div>
+<svg class="full" id="air" width="1080" height="1920" style="z-index:7"></svg>
+<div id="vig"></div><div id="veil"></div>
+<svg class="full" id="ov" width="1080" height="1920" style="z-index:15"></svg>
+<div class="lab" id="nt" style="left:80px;top:1440px;background:#C93A32;color:#fff;font-size:56px">Pam</div>
+<div class="lab" id="na" style="left:80px;top:1440px;background:#FF6A1A;color:#fff;font-size:56px">The app</div>
+<div class="lab" id="nk" style="left:80px;top:1440px;background:#2F7A57;color:#fff;font-size:56px">Keith</div>
+<div class="bub" id="b1" style="left:90px;top:430px">Slice, please.</div>
+<div class="bub" id="b2" style="left:90px;top:470px">Bored of Pam's?</div>
+<div class="stamp disp" id="st2" style="left:300px;top:400px">Her best customer.<br>Their pie.</div>
+<div class="stamp disp" id="st3" style="left:80px;top:1330px;border-color:#0C7773;color:#0C7773">No slice taken.</div>
+<div class="abs" id="HT"><div class="abs disp" id="hk1">Sold out.</div><div class="abs disp" id="hk2">Still skint.</div></div>
+<div class="abs disp" id="rh">And then it got worse.</div>
+<div class="abs" id="cap"></div>
+<svg class="full" id="wipe" width="1080" height="1920" style="z-index:22"></svg>
+<div class="abs" id="E">
+  <div class="abs disp" id="ep">Know a takeaway owner?</div><div class="abs disp" id="ep2">Send them this.</div>
+  <svg class="abs" id="eS" width="1080" height="520" viewBox="0 0 1080 580" style="left:0;top:570px"></svg>
+  <img class="abs" id="elogo" src="../../brand/logo-light.svg">
+  <div class="abs" id="e3">Follow for more stories</div><div class="abs" id="e4">@cyrusdigital</div>
+</div>
+<script src="people.js"></script>
+<script src="art.js"></script>
+<script>
+/*SS*/let SS=[[0.36, 1.618], [3.356, 5.733], [7.524], [9.739, 11.538], [13.105], [14.735, 17.341, 18.463], [20.074, 22.348], [23.721], [26.158, 27.818, 28.993], [30.639, 32.518], [34.8, 36.225], [37.77, 38.849], [40.612, 41.769], [43.078]];
+let VEND=44.396;/*SE*/
+const S=(i,j)=>SS[i][j||0], L=i=>SS[i][0]-0.06, END=S(13)-0.15;
+const c=(i,j,s,d)=>[S(i,j)-.05+(d||0),s];
+let CAP=[c(0,1,'Her pies <span>fly out the door.</span>'),c(1,0,'But every order comes through <span class="r">a delivery app.</span>'),c(1,1,'And the app <span class="r">wants a slice.</span>'),c(2,0,'Then a slice of <span class="r">the next one.</span>'),
+c(3,0,'So she <span>sells out</span> every night.'),c(3,1,"And she's <span class=\"r\">still skint.</span>"),c(4,0,''),c(5,0,'The app messages <span>Keith,</span> her best customer.'),c(5,1,'"Bored of <span class="r">Pam\'s?"</span>'),c(5,2,'"Try <span class="r">Crust &amp; Co."</span>'),
+c(6,0,"Next day, he's right <span>outside her shop.</span>"),c(6,1,'Eating <span class="r">their pie.</span>'),c(7,0,'"It was <span class="r">half price,</span> Pam."'),c(8,0,'That night, Pam <span>sorts it.</span>'),c(8,1,'Her <span>own website.</span>'),c(8,2,'People order <span>straight from her.</span>'),
+c(9,0,'Now she keeps <span>the whole pie.</span>'),c(9,1,"And Keith's <span>first in the queue.</span>"),c(10,0,'Then <span class="r">the app</span> turns up.'),c(10,1,'"Can I have <span class="r">a slice?"</span>'),c(11,0,'"Course you can, <span>love."</span>'),c(11,1,'"That\'s <span>£4.50."</span>'),c(12,0,'Selling through <span>an app?</span>'),c(12,1,'Check what <span>it takes.</span>')];
+const hO=S(0,1)-.06, P2=S(1,1)-.05, WIPE=[hO,L(2),L(5),L(6),L(8),L(9),L(10),L(12)];
+const LAMPS=(t)=>lampF(t,130,470,.8)+lampF(t,960,430,.9);
+window.render=function(t){
+  uid=5000;const br=Math.sin(t*2.2)*4,bl=blinkAt(t,.4),mb=blinkAt(t,1.7);
+  ['nt','na','nk','b1','b2','st2','st3'].forEach(k=>$(k).style.opacity=0);$('rh').style.opacity=0;
+  let B='',Gd='',M='',F='',O='',A='',cm=[0,0,1],ds=[.5,1,1.5],light='none',shade='none',veil=0;
+  const pop=(id,a,b)=>{if(t>=a&&t<b)show($(id),win(t,a,b,.1),0,.6+.4*eb(p(t,a,a+.28)));};
+  const stamp=(id,a,b)=>{if(t>=a&&t<b){const h=eb(p(t,a,a+.28));$(id).style.opacity=1-p(t,b-.1,b);$(id).style.transform=`rotate(-4deg) scale(${1.5-.5*h})`;}};
+  const WARM='radial-gradient(ellipse 760px 620px at 52% 42%,rgba(255,214,130,.34),rgba(255,200,110,0) 72%)';
+  const NGT='radial-gradient(ellipse 620px 760px at 55% 58%,rgba(255,196,100,.36),rgba(255,180,80,0) 72%)';
+  if(t<hO){ /* ============ HOOK: the app helps itself ============ */
+    const u=eio(p(t,.0,.62)),ch=t>.62,cw=ch?.35+.35*Math.abs(Math.sin((t-.62)*13)):lerp(.6,1,u);
+    B=SI;light=WARM;F=LAMPS(t);A=dust(t,.7)+steam(t,330,1340,.62,.5);
+    M=G(80,640,1.5,person('pam',{dy:br+Math.sin(t*11)*2,mouth:'bigo',brow:-14,browY:-12,ex:15,ey:ch?4:10,tilt:4+Math.sin(t*6)*2,lh:[104,330+Math.sin(t*12)*5],rh:[298,336+Math.cos(t*12)*5]}))+counter(1500);
+    M+=G(380,1440,1,pie3({R:270,gone:62,at:-8}));
+    const sx=lerp(560,790,u),sy=lerp(1400,1235,u)-Math.sin(u*Math.PI)*60;
+    M+=G(800,1500,1.2,app({mood:'grin',open:cw,ex:-12,ey:ch?0:12,tilt:-5+Math.sin(t*9)*2,la:[(sx-800)/1.2-30,(sy+70-1500)/1.2],ra:[150,-110+Math.sin(t*9)*10],rt:FORK,badge:ch?'2':'1',legs:true,step:0}));
+    if(u<1)M+=G(sx,sy,lerp(1,.82,u),slice(250),`rotate(${lerp(6,-12,u)})`);
+    M+=crumbs(t,790,1260,.62,.9)+crumbs(t+.15,560,1400,0,.6);
+    cm=kf(t,[[0,0,50,1.06],[hO,30,70,1.15]]);
+  }
+  else if(t<L(1)){ /* ============ PIES FLY OUT OF THE DOOR ============ */
+    const a=hO;B=STN;Gd=PVN+G(560,1410,1.06,shopFront({open:1}));light=NGT;F='';A=rain(t,.5);
+    M=G(90,620,.80,full('pam',{dy:br,mouth:'grin',brow:8,browY:-6,ex:14,ey:-4,eye:bl,tilt:3,lh:[40,200+Math.sin(t*13)*22],rh:[330,560]}));
+    let pies='';for(let i=0;i<9;i++){const b=a-.5+i*.24,u=(t-b)/1.5;if(u>0&&u<1){const e=u*u,x=lerp(832,[980,480,1180,760,1240,560,1200,420,900][i],e)+Math.sin(u*7+i)*40*u,y=lerp(1150,[420,380,760,520,1250,1500,1350,1560,640][i],eo(u)*.55+e*.45);pies+=G(x,y,lerp(.14,1.25,e),flyPie(t,i,170),`rotate(${Math.sin(t*6+i)*9})`);}}
+    M+=pies;Gd+=bulbs(t,470);
+    cm=kf(t,[[a,90,120,1.2],[a+.8,0,60,1.04],[L(1),10,40,1.1]]);pop('nt',a+.15,L(1));
+  }
+  else if(t<L(2)){ /* ============ THE APP: prints the orders, then wants a slice ============ */
+    const a=L(1),b=P2;B=SI;light=WARM;A=dust(t,.6);
+    if(t<b){F=LAMPS(t);const j=Math.abs(Math.sin(t*16));
+      M=G(-40,690,1.22,person('pam',{dy:br,mouth:'smile',brow:4,browY:-6,ex:16,ey:6,eye:bl,tilt:3,lh:[120,480],rh:[360,400+Math.sin(t*9)*16]}))+counter(1500);
+      M+=G(720,1500,1.75,app({mood:'grin',open:.45+.4*j,ex:Math.sin(t*3)*8,ey:4,tilt:Math.sin(t*5)*2,la:[-205,-250+Math.sin(t*9)*16],ra:[205,-250-Math.sin(t*9)*16],badge:String(Math.min(9,1+Math.floor((t-a)/.28)))}));
+      for(let i=0;i<9;i++){const q=a+.12+i*.27,u=p(t,q,q+.6);if(t>q&&q<b-.1){const x=lerp(720,[330,170,420,240,120,380,200,300,260][i],eo(u)),y=lerp(1215,1440-i*28,u)-Math.sin(u*Math.PI)*260;M+=G(x,y,lerp(.3,1,eo(u)),`<path d="M-120 -70 l20 -14 20 14 20 -14 20 14 20 -14 20 14 20 -14 20 14 20 -14 20 14 20 -14 20 14 V80 H-120Z" fill="#fff" stroke="#D9CFBB" stroke-width="4"/>${T(0,-14,40,'#D9420A','New order','middle')}${T(0,42,44,'#1b1f22',['1 x pie','2 x pies','4 x pies'][i%3],'middle')}`,`rotate(${[-9,7,-4,10,-6,4,-8,6,-3][i]*u})`);}}
+      cm=kf(t,[[a,60,60,1.12],[b,-10,40,1.02]]);pop('na',a+.15,b);
+    }else{const u=eio(p(t,b+.45,b+1.0)),ch=t>b+1.0;F=LAMPS(t);
+      M=counter(1500)+G(590,1500,1.75,app({mood:'grin',open:ch?.35+.35*Math.abs(Math.sin((t-b)*13)):lerp(.25,1,u),ex:ch?0:-10,ey:ch?0:14,bib:true,tilt:ch?Math.sin(t*9)*3:-3,la:[lerp(-200,-150,u),lerp(-130,-170,u)],ra:[200,-250+Math.sin(t*8)*14],rt:FORK,badge:'1'}));
+      M+=G(330,1590,1,pie3({R:270,gone:t>b+.5?58:0,at:-20}));const sx=lerp(500,600,u),sy=lerp(1540,1180,u);
+      if(t>b+.45&&u<1)M+=G(sx,sy,lerp(1.1,.95,u),slice(250),`rotate(${lerp(6,-14,u)})`);M+=crumbs(t,600,1200,b+1.0,1)+steam(t,300,1480,1,.5);
+      cm=kf(t,[[b,0,90,1.0],[L(2),20,90,1.1]]);}
+  }
+  else if(t<L(3)){ /* ============ THE NEXT ONE, AND THE NEXT ============ */
+    const a=L(2),d=.36,n=Math.floor((t-a-.12)/d),f=((t-a-.12)/d)-n,x=(n+eio(cl(f*1.6)))*430;B=SI;light=WARM;F=LAMPS(t);A=dust(t,.6);
+    M=G(-60,700,1.16,person('pam',{dy:br,mouth:'bigo',brow:-12,browY:-10,ex:Math.sin(t*9)*14,ey:10,tilt:-3,lh:[90,420+Math.sin(t*14)*14],rh:[310,420+Math.cos(t*14)*14]}))+counter(1500);
+    const grab=f>.62?Math.sin((f-.62)/.38*Math.PI):0;
+    M+=G(620,1500,1.45,app({mood:'grin',open:n<0?.3:.3+.7*(f<.5?Math.abs(Math.sin(f*13)):.9),fat:Math.max(0,n)*.32,ex:-6,ey:14,la:[lerp(-230,-60,grab),lerp(-60,0,grab)],ra:[240+Math.max(0,n)*22,-240],lt:'',rt:FORK,badge:String(Math.max(1,n+2)),tilt:Math.sin(t*10)*3}));
+    for(let i=-1;i<8;i++){const px=560+i*430-x+0;if(px<-600||px>1700)continue;const gone=i<n||(i===n&&f>.62);M+=G(px,1640,1,pie3({R:195,gone:gone?58:0,at:-100+190-30}));}
+    if(f>.62&&n>=0)M+=G(560,lerp(1640,1330,(f-.62)/.38),.9,slice(210),`rotate(${f*40-40})`);
+    if(n>=0)M+=crumbs(t,580,1290,a+.12+n*d,.7);
+    M+=`<rect x="-400" y="1760" width="1880" height="40" rx="12" fill="#17191B"/>${N(20,i=>`<circle cx="${-390+((i*100-x*1)%2000+2000)%2000}" cy="1780" r="11" fill="#8c979c"/>`)}`;
+    cm=kf(t,[[a,0,70,1.0],[L(3),10,90,1.09]]);
+  }
+  else if(t<L(4)){ /* ============ SOLD OUT, STILL SKINT ============ */
+    const a=L(3),b=S(3,1)-.05;
+    if(t<b){const sw=Math.exp(-(t-a)*1.6)*Math.sin((t-a)*11)*16;B=STN;light=NGT;A=rain(t,.6);
+      Gd=PVN+G(560,1560,1.25,shopFront({open:0,pies:0,sign:G(257,-420,1,`<g transform="rotate(${sw} 0 -70)"><path d="M-60 -10 L0 -84 L60 -10" stroke="#17191B" stroke-width="6" fill="none"/><rect x="-112" y="-14" width="224" height="128" rx="14" fill="#C93A32" stroke="#fff" stroke-width="8"/>${T(0,38,52,'#fff','SOLD','middle',900)}${T(0,92,52,'#fff','OUT','middle',900)}</g>`)}))+bulbs(t,440);
+      M=G(260,700,.9,full('pam',{dy:br,mouth:'smile',brow:4,ex:14,ey:2,eye:bl,tilt:2,lh:[120,560],rh:[420,430]}));
+      cm=kf(t,[[a,0,30,1.0],[b,210,0,1.26]]);ds=[.5,1,1.5];
+    }else{ // the pie chart
+      B=GING;light='radial-gradient(ellipse 900px 800px at 30% 24%,rgba(255,244,210,.4),rgba(255,236,190,0) 70%)';shade='radial-gradient(ellipse 800px 900px at 50% 52%,rgba(10,20,50,0) 40%,rgba(10,20,50,.5) 100%)';
+      const o=[.12,.36,.6].map(q=>Math.pow(p(t,b+q,b+q+.5),2)*1500),R=440;
+      M=`<circle cx="552" cy="1000" r="486" fill="#000" opacity=".25"/><circle cx="540" cy="975" r="482" fill="#DDE4E8"/><circle cx="540" cy="975" r="454" fill="#9EABB3"/><circle cx="540" cy="975" r="440" fill="#B8C3C9"/>`+G(540,975,1,wedge(R,200,320,'Bills','#1E4684',o[0])+wedge(R,-40,62,'Rent','#0C7773',o[1])+wedge(R,78,200,'The app','#FF6A1A',o[2])+wedge(R,62,78,'','',0))+crumbs(t,540,975,b+.36,1)+crumbs(t,540,975,b+.6,1);
+      if(t>b+.95){const k=eb(p(t,b+.95,b+1.2));M+=`<path d="M760 1150 Q700 1170 650 1230" stroke="#C93A32" stroke-width="16" fill="none" stroke-linecap="round" opacity="${Math.min(1,k)}"/><path d="M690 1222 L644 1236 L650 1188" stroke="#C93A32" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="${Math.min(1,k)}"/>`+G(760,1080,k,`<rect x="-150" y="-60" width="300" height="116" rx="34" fill="#C93A32"/>${T(0,20,66,'#fff',"Pam's bit",'middle')}`,'rotate(-4)');}
+      cm=kf(t,[[b,0,10,1.0],[b+.95,10,10,1.03],[L(4),40,90,1.2]]);}
+  }
+  else if(t<L(5)){ /* ============ RE-HOOK: inside the app's mouth ============ */
+    const a=L(4),k=p(t,a,L(5)),cz=eio(p(t,a+.1,L(5)-.05)),sh=Math.sin(t*38)*5*(1-p(t,a+.4,a+.8));
+    O=`<g transform="translate(${540+sh} 960) scale(${1.02+k*.06}) translate(-540 -960)">`+maw(t,cz,`<ellipse cx="540" cy="1530" rx="300" ry="40" fill="#000" opacity=".3"/>`+G(540,1545,.62,shopFront({open:1}),`rotate(${Math.sin(t*17)*2.5})`)+G(260,1185,.36,full('pam',{dy:Math.sin(t*20)*5,mouth:'bigo',brow:-16,browY:-12,ey:-14,lh:[40,170+Math.sin(t*19)*20],rh:[360,170-Math.sin(t*19)*20]})))+`</g>`;
+    $('rh').style.opacity=p(t,a,a+.06);$('rh').style.transform=`scale(${.7+.3*eb(p(t,a,a+.3))}) rotate(-2deg)`;$('rh').style.transformOrigin='0 50%';
+  }
+  else if(t<L(6)){ /* ============ THE APP WHISPERS TO KEITH ============ */
+    const a=L(5),b=S(5,1)-.05,d=S(5,2)-.05;B=livingB;light='radial-gradient(circle 620px at 82% 48%,rgba(255,206,120,.40),rgba(255,190,90,0) 74%)';shade='radial-gradient(ellipse 900px 1000px at 50% 56%,rgba(20,10,40,0) 40%,rgba(20,10,40,.55) 100%)';
+    Gd=G(960,1640,1,floorlamp);const w=eio(p(t,a+.7,b-.05)),near=t>=b;
+    M=G(330,720,1.0,sitting('keith',{dy:br,mouth:near?'side':'smile',brow:near?-8:4,browY:near?-8:0,ex:near?-14:-2,ey:near?0:16,eye:bl,tilt:near?-5:2,lh:[110,600],rh:[262,560],rp:['phoneglow',-6,-40,-6]},ARMCH)+ARMS);
+    const up=eb(p(t,a+.9,a+1.2));
+    if(t>a+.9)M+=G(lerp(40,150,up),lerp(2100,1340,Math.min(1,up)),.95,app({mood:'smug',open:near?.15+.4*Math.abs(Math.sin(t*12)):.15,ex:15,ey:-4,tilt:9,la:[-150,-90],ra:[196,-330+Math.sin(t*8)*6],badge:'9+',legs:false}))+`<rect x="200" y="1340" width="130" height="400" rx="56" fill="#286064"/>`;
+    F='';A=dust(t,.5,'#FFE2A8');cm=kf(t,[[a,0,60,1.0],[b-.1,-40,60,1.06],[b+.2,-150,-60,1.42],[d,-160,-70,1.48]]);pop('nk',a+.12,b-.12);
+    if(t>=d){const i=eb(p(t,d,d+.34));veil=.8*p(t,d,d+.2);O=G(540,lerp(2400,1010,i),1.22,FLYER(t),`rotate(${(1-i)*20-4+Math.sin(t*2)*1})`)+G(880,1960,1.05,app({mood:'grin',open:.7,ex:-12,ey:-10,tilt:-8,la:[-190,-330+Math.sin(t*13)*12],ra:[190,-330-Math.sin(t*13)*12],badge:'9+',legs:false}));}
+  }
+  else if(t<L(8)){ /* ============ OUTSIDE HER SHOP, EATING THEIR PIE ============ */
+    const a=L(6),b=S(6,1)-.05,d=L(7),e2=L(8);B=STD;Gd=PVD;light='radial-gradient(ellipse 800px 700px at 84% 22%,rgba(255,236,190,.5),rgba(255,226,170,0) 70%)';A=dust(t,.35,'#fff');
+    const keith=(o,bite)=>G(0,0,1,BENCHB)+sitting('keith',o)+BENCHF+G(lerp(200,200,bite),lerp(700,600,bite),.95,BOXC(G(0,-40,.62,pie3({R:200,gone:130,at:20}))));
+    if(t<b){const inn=`<clipPath id="sw"><rect x="-372" y="-600" width="470" height="384"/></clipPath><g clip-path="url(#sw)">${G(-378,-520,.62,person('pam',{dy:br,mouth:t>a+.9?'bigo':'flat',brow:t>a+.9?-12:-2,browY:-8,ex:10,ey:10,lh:[60,t>a+.9?260:440],rh:[340,t>a+.9?260:440]}))}</g>`;
+      Gd+=G(430,1410,1.1,shopFront({open:0,night:false,inner:inn}))+bulbs(t,360,true);
+      M=G(560,960,.78,keith({dy:br,mouth:'grin',brow:4,ex:0,ey:14,eye:bl,tilt:2,lh:[120,690],rh:[290,690]},0));cm=kf(t,[[a,-120,60,1.18],[b,80,90,1.08]]);
+    }else if(t<d){const bt=.5+.5*Math.sin((t-b)*9);
+      Gd+=G(120,1640,2.15,shopFront({open:0,night:false}));
+      M=G(-110,610,1.15,person('pam',{dy:br,mouth:'frown',brow:-16,browY:-2,ex:17,ey:8,tilt:6,lh:[60,560],rh:[300,560]}));
+      M+=G(400,620,1.42,person('keith',{gravy:1,dy:br+bt*4,mouth:bt>.5?'bigo':'grin',brow:6,browY:-6,ex:0,ey:12,tilt:Math.sin(t*9)*3,lh:[110,520],rh:[270,lerp(520,330,bt)]}))+G(400+200*1.42,1480,1.3,BOXC(G(0,-40,.62,pie3({R:200,gone:130,at:20}))))+G(400+262*1.42,620+lerp(500,318,bt)*1.42,.62,slice(190),'rotate(-14)');
+      M+=crumbs(t,690,1060,b+.5,.5);cm=kf(t,[[b,0,60,1.04],[d,20,50,1.14]]);stamp('st2',b+.3,d);
+    }else{const g=t>d+.2;Gd+=G(540,1600,1.4,shopFront({open:0,night:false}));
+      M=G(-30,660,1.3,person('pam',{dy:br,mouth:'frown',brow:-18,browY:0,ex:17,ey:4,eye:bl,tilt:3,lh:[30,620],rh:[372,620]}));
+      M+=G(510,700,1.3,person('keith',{gravy:1,dy:br,mouth:Math.sin(t*14)>0&&t<e2-.5?'talk':'side',brow:-12,browY:-12,ex:-16,ey:2,tilt:-5+Math.sin(t*3)*2,blush:.8,lh:[70,540],rh:[330,540+Math.sin(t*7)*12]}))+G(510+205*1.3,700+560*1.3,1.15,BOXC(G(0,-40,.62,pie3({R:200,gone:150,at:10}))),`rotate(${Math.sin(t*5)*3})`);
+      cm=kf(t,[[d,-20,40,1.0],[e2,0,50,1.12]]);}
+  }
+  else if(t<L(9)){ /* ============ NIGHT FIX ============ */
+    const a=L(8),b=S(8,1)-.2,d=S(8,2)-.05;
+    if(t<d){B=SIN;light='radial-gradient(circle 560px at 50% 66%,rgba(150,205,255,.34),rgba(120,190,255,0) 74%),radial-gradient(circle 520px at 86% 26%,rgba(255,206,120,.32),rgba(255,190,90,0) 74%)';F=lampF(t,930,440,.9);A=dust(t,.4,'#BFE0FF');
+      M=G(200,680,1.5,person('pam',{dy:br,mouth:'side',brow:-8,ex:2,ey:16,eye:bl,tilt:2,lh:[120,500+Math.sin(t*17)*8],rh:[280,500+Math.cos(t*17)*8]}))+counter(1520)+G(500,1510,1.15,`<path d="M-210 -10 L-176 -250 H176 L210 -10Z" fill="#2b3238"/><path d="M-250 -12 H250 V16 H-250Z" fill="#8c979c"/><circle cy="-130" r="24" fill="#45D9D1"/>`)+G(150,1500,.6,pie3({R:200,gone:300,at:40}));
+      cm=kf(t,[[a,0,60,1.0],[b,0,80,1.1]]);
+      if(t>=b){const i=eo(p(t,b,b+.36));veil=i;O=G(540,1000+(1-i)*1400,1.0,phone(t,uiSite(t,b+.16,d-.32)),`rotate(${(1-i)*9-1.2+Math.sin(t*.9)*.8})`);}
+    }else{ // whole pies go straight from her shop to their doors
+      B=townB;light='radial-gradient(ellipse 520px 420px at 50% 74%,rgba(255,196,100,.42),rgba(255,180,80,0) 72%)';A=rain(t,.25);
+      const H=[[130,1010,.8,'#7A4E9E'],[420,900,.7,'#2E6FB8'],[700,960,.75,'#C93A32'],[950,1050,.85,'#1AA6A0'],[40,1290,1.0,'#B5673C'],[1010,1330,1.05,'#5C7A44']];
+      M=H.map((h,i)=>hut(h[0],h[1],h[2],h[3],t>d+.35+i*.13+.45)).join('')+G(530,1660,.62,shopFront({open:1}));
+      H.forEach((h,i)=>{const q=d-.05+i*.13,u=p(t,q,q+.85);const x1=h[0],y1=h[1]-60;M+=`<path d="M690 1480 Q${(690+x1)/2} ${Math.min(y1,1300)-260} ${x1} ${y1}" stroke="#FFE7A6" stroke-width="7" stroke-dasharray="4 22" stroke-linecap="round" fill="none" opacity="${.7*p(t,q,q+.3)}"/>`;if(u>0&&u<1){const v=eio(u),cx=(690+x1)/2,cy=Math.min(y1,1300)-260,x=(1-v)*(1-v)*690+2*v*(1-v)*cx+v*v*x1,y=(1-v)*(1-v)*1480+2*v*(1-v)*cy+v*v*y1;M+=G(x,y,lerp(.75,.5,v),flyPie(t,i,130));}else if(u>=1)M+=G(x1,y1-120*h[2],eb(p(t,q+.85,q+1.1))*.8,`<circle r="48" fill="#0C7773"/><path d="M-21 2 l15 16 l29 -34" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);});
+      const jp=Math.abs(Math.sin(t*9));M+=G(190,1660-jp*90,.62,app({mood:'shock',ex:10,ey:-12,la:[-170,-400+jp*20],ra:[170,-420],rt:FORK,badge:'0',step:Math.sin(t*9)}));
+      cm=kf(t,[[d,0,170,1.12],[L(9),0,60,1.02]]);}
+  }
+  else if(t<L(10)){ /* ============ THE WHOLE PIE, AND KEITH ============ */
+    const a=L(9),b=S(9,1)-.05;
+    if(t<b){const u=eb(p(t,a+.3,a+.62)),dn=t>a+.5;B=SI;light=WARM;F=LAMPS(t);A=dust(t,.8)+steam(t,330,1370,.7,.5)+steam(t,760,1370,.7,.5);
+      M=G(230,630,1.55,person('pam',{dy:br,mouth:'grin',brow:8,browY:-8,ex:0,ey:dn?0:14,eye:bl,tilt:Math.sin(t*4)*3,lh:[10,590],rh:[390,590]}))+counter(1580);
+      if(u<1&&!dn)M+=G(540,1500,1,pie3({R:310,gone:60,at:60}))+G(540+lerp(260,0,u),1560+lerp(160,0,u),1,`<g transform="translate(0 -60)">${pie3({R:310,only:58,at:61})}</g>`);else M+=G(540,1500,1+.06*Math.exp(-(t-a-.5)*7)*Math.sin((t-a)*30),pie3({R:310}))+`<circle cx="540" cy="1480" r="${330+260*p(t,a+.5,a+.85)}" fill="none" stroke="#FFF3C8" stroke-width="20" opacity="${(1-p(t,a+.5,a+.85))*.9}"/>`;
+      M+=G(246,1545,1,`<circle r="40" fill="#F3C9A9"/>`)+G(834,1545,1,`<circle r="40" fill="#F3C9A9"/>`);
+      cm=kf(t,[[a,0,60,1.0],[b,0,80,1.1]]);stamp('st3',a+.72,b);
+    }else{B=STN;Gd=PVN+G(330,1410,1.06,shopFront({open:1}))+bulbs(t,430);light=NGT;A=rain(t,.35);const hop=i=>Math.abs(Math.sin(t*7+i))*-10;
+      M=G(890,690,.78,full('q3',{dy:hop(3),mouth:'smile',ex:-12,lh:[130,560],rh:[280,560]}))+G(730,690,.78,full('q2',{dy:hop(2),mouth:'grin',ex:-12,lh:[130,560],rh:[280,560]}))+G(545,680,.8,full('q1',{dy:hop(1),mouth:'smile',ex:-14,eye:blinkAt(t,2),lh:[130,560],rh:[280,560]}));
+      M+=G(300,650,.92,full('keith',{dy:br,mouth:'grin',brow:-8,browY:-8,ex:-14,ey:2,blush:.8,tilt:-4,lh:[20,330+Math.sin(t*13)*18],rh:[300,560]}));
+      M+=G(-70,700,.86,full('pam',{dy:br,mouth:'side',brow:-10,browY:-4,ex:15,ey:0,eye:bl,tilt:4,lh:[90,600],rh:[350,470]}))+G(262,1110,.62,pie3({R:200}));
+      cm=kf(t,[[b,-60,70,1.14],[L(10),0,60,1.05]]);}
+  }
+  else if(t<L(12)){ /* ============ THE APP WANTS A SLICE. IT CAN PAY ============ */
+    const a=L(10),b=S(10,1)-.05,d=L(11),e2=S(11,1)-.06;B=SI;light=WARM;F=LAMPS(t);A=dust(t,.6);
+    if(t<b){const u=eb(p(t,a+.5,a+.85));
+      M=G(40,650,1.45,person('pam',{dy:br,mouth:t>a+.7?'o':'smile',brow:t>a+.7?6:2,browY:t>a+.7?-12:0,ex:16,ey:14,eye:bl,tilt:5,lh:[110,520],rh:[290,540]}))+G(760,lerp(2050,1770,u),1.3,app({mood:'sad',ex:-12,ey:-10,legs:false,badge:'0',tilt:Math.sin(t*3)*2,la:[-160,-120],ra:[160,-120]}))+counter(1500)+G(300,1440,1,pie3({R:215}))+steam(t,300,1360,.8,.5);
+      if(t>a+.4)M+=[640,880].map(x=>`<rect x="${x-34}" y="1462" width="68" height="58" rx="28" fill="#fff" stroke="#D5DCE2" stroke-width="4"/>`).join('');
+      cm=kf(t,[[a,0,60,1.02],[b,40,70,1.1]]);
+    }else if(t<d){M=counter(1500)+G(540,1640,2.15,app({mood:'beg',ex:0,ey:-4+Math.sin(t*3)*2,blink:blinkAt(t,.9),legs:false,badge:'0',tilt:Math.sin(t*2.4)*3,la:[-46,-92+Math.sin(t*16)*3],ra:[46,-92+Math.sin(t*16)*3]}));
+      cm=kf(t,[[b,0,60,1.0],[d,0,50,1.12]]);
+    }else{const r=t>=e2,u=eb(p(t,e2,e2+.28)),pay=t>e2+.95;
+      M=G(-90,650,1.45,person('pam',{dy:br,mouth:r?'grin':(Math.sin(t*14)>0?'talk':'grin'),brow:r?10:4,browY:-8,ex:16,ey:6,eye:bl,tilt:4,lh:[90,520],rh:r?[lerp(330,420,u),lerp(520,440,u)]:[lerp(290,400,eo(p(t,d,d+.4))),540]}))+counter(1500);
+      M+=G(850,1500,1.3,app({mood:r?(pay?'sad':'shock'):'grin',open:.9,ex:-12,ey:r?-2:12,legs:true,badge:'0',tilt:r&&!pay?Math.sin(t*40)*2:2,la:[r?-150:-185,r?-120:-60],ra:[170,r?-300:-200+Math.sin(t*14)*20]}));
+      M+=G(540,1478,1,`<ellipse cy="24" rx="150" ry="40" fill="#fff" stroke="#CBD3D8" stroke-width="6"/>`+G(0,-62,.85,slice(230)))+steam(t,560,1380,.6,.6);
+      if(r)M+=G(lerp(300,520,u),lerp(1300,1120,u),1.14*Math.min(1.1,u),CARD(t,pay),`rotate(${lerp(-40,-6,u)})`)+`<circle cx="${-90+lerp(330,420,u)*1.45}" cy="${650+lerp(520,440,u)*1.45+60}" r="38" fill="#F3C9A9"/>`;
+      cm=r?kf(t,[[e2,20,50,1.04],[L(12),50,40,1.14]]):kf(t,[[d,0,60,1.0],[e2,10,60,1.06]]);}
+  }
+  else{ /* ============ CHECK WHAT IT TAKES ============ */
+    const a=L(12),q=S(12,1)-.05,tk=Math.sin(t*11)>-.2;B=SI;light=WARM;F=LAMPS(t);A=dust(t,.7)+steam(t,330,1340,.62,.5);
+    const ch=.2+.5*Math.abs(Math.sin(t*9));
+    M=G(60,620,1.6,person('pam',{dy:br,mouth:tk?'talk':'grin',brow:6,browY:-6,ex:t>q+.4&&t<q+.9?16:0,ey:0,eye:bl,tilt:t>q?3:-1,lh:[70,420+Math.sin(t*5)*14],rh:[300,580]}))+counter(1520)+G(390,1450,1,pie3({R:270}));
+    M+=G(850,1520,.95,app({mood:'grin',open:ch,ex:-6,ey:6,badge:'0',tilt:Math.sin(t*6)*3,la:[-130,-150],ra:[150,-140]}))+G(735,1370,.7,slice(180),'rotate(-10)')+crumbs(t,840,1330,q+.2,.4);
+    cm=kf(t,[[a,0,60,1.0],[END,20,60,1.12]]);
+  }
+  SET('sB',B);SET('sG',Gd);$('sM').innerHTML=M;$('sF').innerHTML=F;$('air').innerHTML=A;$('ov').innerHTML=O;
+  $('light').style.background=light;$('shade').style.background=shade;$('veil').style.opacity=veil;
+  ['lB','lG','lM','lF'].forEach((id,i)=>{const d=[ds[0],ds[1],ds[1],ds[2]][i];$(id).style.transform=`translate(${-cm[0]*d}px,${-cm[1]*d}px) scale(${1+(cm[2]-1)*d})`;});
+  const ho=p(t,hO-.12,hO);$('HT').style.opacity=1-ho;
+  if(ho<1){const h0=eo(p(t,0,.4));$('hk1').style.transform=`translateX(${(1-h0)*-26}px)`;$('hk2').style.transform=`rotate(${-2+Math.sin(t*5)*.8}deg) scale(${1.07-.07*eb(p(t,.1,.5))})`;}
+  let w0='';WIPE.forEach(x=>{w0+=lid(t-x);});SET('wipe',w0);
+  setCap(t,CAP,hO+.02,END);
+  const w=eio(p(t,END,END+.3));$('E').style.clipPath=`inset(${(1-w)*100}% 0 0 0)`;
+  if(w>0){show($('ep'),p(t,END+.12,END+.2),0,.8+.2*eb(p(t,END+.12,END+.45)));const e2=eo(p(t,END+.35,END+.65));show($('ep2'),e2,(1-e2)*40);
+    $('eS').innerHTML=`<clipPath id="ec"><rect x="0" y="-200" width="1080" height="774"/></clipPath><g clip-path="url(#ec)">${G(80,50,1.22,person('pam',{dy:br,lh:[30,250+Math.sin(t*6)*14],rh:[300,470],mouth:'grin',brow:8,browY:-6,eye:bl,tilt:-3,ex:8}))}${G(590,70,1.2,person('keith',{dy:-br,lh:[120,470],rh:[340,470],mouth:'grin',brow:6,browY:-6,tilt:4,ex:-6,blush:.6}))}${G(574,574+br,.62,app({mood:'grin',open:.3+.4*Math.abs(Math.sin(t*7)),badge:'0',tilt:Math.sin(t*4)*4,la:[-170,-150],ra:[180,-330+Math.sin(t*12)*30],lt:FORK}))}</g><rect x="90" y="574" width="900" height="8" rx="4" fill="#1AA6A0"/>`;
+    const be=eo(p(t,END+.35,END+.7));show($('eS'),be,(1-be)*60);
+    show($('elogo'),p(t,END+.5,END+.65),(1-eb(p(t,END+.5,END+.85)))*30);show($('e3'),p(t,END+.7,END+.8),0,.8+.2*eb(p(t,END+.7,END+1)));const e4=eo(p(t,END+.85,END+1.1));show($('e4'),e4,(1-e4)*20);}
+};
+render(0);
+</script></body></html>

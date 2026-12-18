@@ -131,6 +131,14 @@ for e in cfg['events']:
         for j, (f0, f1) in enumerate(((1250, 1900), (1500, 2350))):
             n = int(.085 * SR); tt2 = np.arange(n) / SR; f = np.linspace(f0, f1, n); ph = 2 * np.pi * np.cumsum(f) / SR
             add((np.sin(ph) + .25 * np.sin(2 * ph)) * np.sin(np.pi * tt2 / .085) ** .8, t + j * .11, .17 * g)
+    elif k == 'crunch':  # a big bite through pastry: cracks, then a soft chew ("n" chews), the 18 Dec signature cue
+        n = int(.2 * SR); y = rng.standard_normal(n) * (rng.random(n) > .8) * 2.2
+        add(np.convolve(y, np.ones(3) / 3, 'same') * env(n, .002, .07) + sine(170, .2, .04) * .7, t, .62 * g)
+        for j in range(e.get('n', 2)): add(noise(.11, .03, 9) * 2.0, t + .2 + j * .17, .3 * g)
+    elif k == 'shing':  # a knife through the crust
+        add((sine(3150, .5, .12) + .6 * sine(4720, .5, .09) + .35 * sine(6240, .5, .06)) + .5 * noise(.5, .03), t, .12 * g)
+    elif k == 'flap':  # little pie wings
+        for j in range(e.get('n', 4)): add(noise(.07, .025, 18) * 2.4, t + j * .12, .28 * g, pan=.3 * (-1) ** j)
     elif k == 'coin':  # a coin dropping
         add(sine(1975, .4, .05) + .8 * sine(2637, .4, .12), t, .13 * g)
     elif k == 'spin':  # loading wobble: a soft repeating blip
