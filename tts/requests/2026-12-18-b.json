@@ -1,0 +1,31 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "This is Pam. Her pies fly out the door.",
+   "exaggeration": 0.5,
+   "pause": 0.5
+  },
+  {
+   "text": "This is Pam. Her pies fly out the door.",
+   "exaggeration": 0.68,
+   "pause": 0.5
+  },
+  {
+   "text": "Then the app turns up. Can I have a slice?",
+   "exaggeration": 0.6,
+   "pause": 0.5
+  },
+  {
+   "text": "Then the app shows up. Can I have a slice?",
+   "exaggeration": 0.68,
+   "pause": 0.5
+  },
+  {
+   "text": "The app messages Keith, her best customer. Bored of Pam's?",
+   "exaggeration": 0.6,
+   "pause": 0.5
+  }
+ ]
+}
