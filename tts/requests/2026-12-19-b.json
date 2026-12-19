@@ -1,0 +1,31 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "Spell check won't catch that one. Read your own website.",
+   "exaggeration": 0.5,
+   "pause": 0.5
+  },
+  {
+   "text": "Spell check won't spot that one. Read your own website.",
+   "exaggeration": 0.6,
+   "pause": 0.5
+  },
+  {
+   "text": "She turns up to explain. They give her the mike.",
+   "exaggeration": 0.62,
+   "pause": 0.5
+  },
+  {
+   "text": "She turns up to explain. They hand her the mike.",
+   "exaggeration": 0.52,
+   "pause": 0.5
+  },
+  {
+   "text": "She turns up to explain. They give her a microphone.",
+   "exaggeration": 0.6,
+   "pause": 0.3
+  }
+ ]
+}
