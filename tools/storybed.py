@@ -46,7 +46,7 @@ cuts = cfg.get('cuts', []); END = cfg.get('end', DUR)
 MUSIC = cfg.get('music', True)
 def mus_on(t):
     if not MUSIC or t >= END: return False
-    return not any(a <= t < b for a, b in cuts)
+    return not any(a <= t < b for a, b in cuts) and not any(a <= t < b for a, b in cfg.get('mutes', []))
 def put(s, t, g):
     i0 = int(t * SR); j = min(N, i0 + len(s)); music[i0:j] += s[:j - i0] * g
 t = 0.0
@@ -64,6 +64,17 @@ tt = np.arange(N) / SR
 for a, b in (cuts if MUSIC else []):
     m = (tt >= a) & (tt < b)
     music[m] += (np.sin(2 * np.pi * 55 * tt[m]) + .5 * np.sin(2 * np.pi * 82.4 * tt[m])) * np.minimum(1, (tt[m] - a) / .3) * np.minimum(1, (b - tt[m]) / .3) * .25
+# rap beat windows: kick, clap, hats and a round bass from t0 to t1 with the given beat length (19 Dec). The pizzicato is off inside "mutes".
+def clap():
+    n = int(.2 * SR); return (rng.standard_normal(n) - np.convolve(rng.standard_normal(n), np.ones(6) / 6, 'same')) * env(n, .001, .05)
+for w in cfg.get('beats', []):
+    t0, t1, bl = w['t0'], w['t1'], w.get('beat', .6); i = 0
+    while t0 + i * bl / 2 < t1 - .02:
+        t = t0 + i * bl / 2; h = i % 8; put(noise(.04, .01), t, .16)
+        if h in (0, 3, 4): put(kick(.35), t, 1.0)
+        if h in (2, 6): put(clap(), t, .42)
+        if h in (0, 3, 5): put(sine({0: 55.0, 3: 55.0, 5: 65.4}[h], .32, .22), t, .8)
+        i += 1
 # resolve chord at the end card
 if MUSIC and END < DUR:
     put(sum(sine(f, 2.4, .8) for f in (523.3, 659.3, 784, 1046.5)) / 4, END, .9)
@@ -141,6 +152,12 @@ for e in cfg['events']:
         for j in range(e.get('n', 4)): add(noise(.07, .025, 18) * 2.4, t + j * .12, .28 * g, pan=.3 * (-1) ** j)
     elif k == 'coin':  # a coin dropping
         add(sine(1975, .4, .05) + .8 * sine(2637, .4, .12), t, .13 * g)
+    elif k == 'mic':  # the mic is live: a soft thump, then a short whistle of feedback, the 19 Dec signature cue
+        add(sine(95, .18, .05), t, .7 * g); n = int(.38 * SR); tt2 = np.arange(n) / SR
+        add(np.sin(2 * np.pi * np.cumsum(1480 + 260 * tt2 / .38) / SR) * np.sin(np.pi * tt2 / .38) ** 1.4, t + .12, .13 * g)
+    elif k == 'crowd':  # a short cheer
+        n = int(e.get('len', 1.0) * SR); x = np.convolve(rng.standard_normal(n), np.ones(9) / 9, 'same') - np.convolve(rng.standard_normal(n), np.ones(40) / 40, 'same') * .6
+        add(x * np.sin(np.pi * np.linspace(0, 1, n)) ** .6 * (.8 + .2 * np.sin(np.arange(n) / SR * 40)), t, .2 * g)
     elif k == 'spin':  # loading wobble: a soft repeating blip
         for j in range(e.get('n', 6)): add(sine(620, .12, .04), t + j * e.get('gap', .32), .12 * g)
 mx = max(np.abs(L).max(), np.abs(R).max()); L, R = L / mx * .8, R / mx * .8
