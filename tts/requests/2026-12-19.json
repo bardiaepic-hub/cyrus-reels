@@ -1,0 +1,121 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "This is Joy. She wraps Christmas presents.",
+   "exaggeration": 0.55,
+   "pause": 0.35
+  },
+  {
+   "text": "Six days to go. And not one customer.",
+   "exaggeration": 0.62,
+   "pause": 0.4
+  },
+  {
+   "text": "Then the phone rings. Are you free for our office party? Bring a microphone.",
+   "exaggeration": 0.65,
+   "pause": 0.45
+  },
+  {
+   "text": "A microphone? So she checks her own website.",
+   "exaggeration": 0.7,
+   "pause": 0.4
+  },
+  {
+   "text": "The W's fallen off. Now she sells gift rapping.",
+   "exaggeration": 0.72,
+   "pause": 0.45
+  },
+  {
+   "text": "So everyone with presents goes to Ribbon and Co instead.",
+   "exaggeration": 0.62,
+   "pause": 0.45
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.82,
+   "pause": 0.45
+  },
+  {
+   "text": "She turns up to explain. They hand her the mike.",
+   "exaggeration": 0.65,
+   "pause": 0.4
+  },
+  {
+   "text": "And in the front row? The owner of Ribbon and Co. Filming.",
+   "exaggeration": 0.75,
+   "pause": 0.45
+  },
+  {
+   "text": "So Joy raps. I fold it, I tape it, I finish with a bow.",
+   "exaggeration": 0.7,
+   "pause": 0.35
+  },
+  {
+   "text": "You need a present wrapping? Now you know where to go.",
+   "exaggeration": 0.8,
+   "pause": 0.5
+  },
+  {
+   "text": "That night, the W goes back on. With a big book now button.",
+   "exaggeration": 0.6,
+   "pause": 0.4
+  },
+  {
+   "text": "Next morning, the queue's out the door.",
+   "exaggeration": 0.62,
+   "pause": 0.35
+  },
+  {
+   "text": "Ribbon and Co's in it too. She wants an autograph.",
+   "exaggeration": 0.75,
+   "pause": 0.5
+  },
+  {
+   "text": "Spell check won't catch that one. Read your own website.",
+   "exaggeration": 0.62,
+   "pause": 0.35
+  },
+  {
+   "text": "Follow Cyrus Digital.",
+   "exaggeration": 0.6,
+   "pause": 0.6
+  },
+  {
+   "text": "This is Joy. She wraps Christmas presents.",
+   "exaggeration": 0.65,
+   "pause": 0.4
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.7,
+   "pause": 0.45
+  },
+  {
+   "text": "The double-u's fallen off. Now she sells gift rapping.",
+   "exaggeration": 0.62,
+   "pause": 0.45
+  },
+  {
+   "text": "I fold it, I tape it, I finish with a bow. You need a present wrapping? Now you know where to go.",
+   "exaggeration": 0.62,
+   "pause": 0.5
+  },
+  {
+   "text": "And in the front row? The owner of Ribbon and Co. Filming it all.",
+   "exaggeration": 0.62,
+   "pause": 0.45
+  },
+  {
+   "text": "That night, the double-u goes back on. With a big book now button.",
+   "exaggeration": 0.65,
+   "pause": 0.45
+  },
+  {
+   "text": "Read your own website. Follow Cyrus Digital.",
+   "exaggeration": 0.65,
+   "pause": 0.3
+  }
+ ]
+}
