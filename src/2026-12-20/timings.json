@@ -1,0 +1,213 @@
+{
+"SS": [
+[
+0.3,
+1.507
+],
+[
+2.84,
+4.726
+],
+[
+6.041,
+8.531
+],
+[
+10.079,
+11.047
+],
+[
+12.072,
+13.328
+],
+[
+15.253
+],
+[
+17.927
+],
+[
+20.585
+],
+[
+22.475,
+23.744
+],
+[
+25.015,
+26.21
+],
+[
+27.866,
+29.491
+],
+[
+31.589
+],
+[
+33.857,
+35.709,
+36.544
+],
+[
+37.964,
+39.906,
+40.944
+],
+[
+42.053,
+43.725
+],
+[
+45.253
+]
+],
+"VEND": 46.594,
+"phrases": [
+[
+"This is Barney.",
+0.3,
+1.207
+],
+[
+"He sweeps chimneys.",
+1.507,
+2.47
+],
+[
+"It's December, his busiest month.",
+2.84,
+4.55
+],
+[
+"And nobody's booked.",
+4.726,
+5.671
+],
+[
+"So he sends himself an email, to test it.",
+6.041,
+8.32
+],
+[
+"And he gets a reply.",
+8.531,
+9.727
+],
+[
+"I'm on holiday!",
+10.079,
+10.818
+],
+[
+"Back in June.",
+11.047,
+11.703
+],
+[
+"He came home in June.",
+12.072,
+13.099
+],
+[
+"His email never did.",
+13.328,
+14.769
+],
+[
+"So every customer gets told he's at the beach.",
+15.253,
+17.575
+],
+[
+"And they all book Top Hat Sweeps instead.",
+17.927,
+20.189
+],
+[
+"And then it got worse.",
+20.585,
+22.035
+],
+[
+"A postcard turns up.",
+22.475,
+23.48
+],
+[
+"It's from Top Hat.",
+23.744,
+24.575
+],
+[
+"Lovely here, Barney.",
+25.015,
+26.016
+],
+[
+"Your customers paid for it.",
+26.21,
+27.338
+],
+[
+"That night, he switches it off.",
+27.866,
+29.262
+],
+[
+"And he puts up a proper booking page.",
+29.491,
+31.167
+],
+[
+"Next morning, the phone won't stop.",
+31.589,
+33.487
+],
+[
+"And guess whose customers they are?",
+33.857,
+35.462
+],
+[
+"Top Hat's.",
+35.709,
+36.28
+],
+[
+"He's still on the beach.",
+36.544,
+37.524
+],
+[
+"So Barney sends a postcard back.",
+37.964,
+39.606
+],
+[
+"Freezing here.",
+39.906,
+40.68
+],
+[
+"Fully booked.",
+40.944,
+41.525
+],
+[
+"Have you been on holiday this year?",
+42.053,
+43.461
+],
+[
+"Check your auto reply.",
+43.725,
+44.936
+],
+[
+"Follow Cyrus Digital.",
+45.253,
+46.594
+]
+]
+}

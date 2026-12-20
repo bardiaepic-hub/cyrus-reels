@@ -158,6 +158,22 @@ for e in cfg['events']:
     elif k == 'crowd':  # a short cheer
         n = int(e.get('len', 1.0) * SR); x = np.convolve(rng.standard_normal(n), np.ones(9) / 9, 'same') - np.convolve(rng.standard_normal(n), np.ones(40) / 40, 'same') * .6
         add(x * np.sin(np.pi * np.linspace(0, 1, n)) ** .6 * (.8 + .2 * np.sin(np.arange(n) / SR * 40)), t, .2 * g)
+    elif k == 'steel':  # a little steel pan lick, the beach is back, the 20 Dec signature cue ("fs" notes, "gap" seconds apart)
+        for j, f0 in enumerate(e.get('fs', [784.0, 1046.5, 1318.5, 1046.5, 1568.0])):
+            n = int(.6 * SR); tt2 = np.arange(n) / SR; wob = 1 + .004 * np.sin(2 * np.pi * 6 * tt2)
+            add(sum(a * np.sin(2 * np.pi * f0 * r * wob * tt2) * np.exp(-tt2 / d) for r, a, d in ((1, 1, .22), (2.0, .55, .16), (3.01, .22, .09), (4.1, .1, .05))) * np.minimum(1, tt2 / .004), t + j * e.get('gap', .12), .2 * g, pan=.25 * (-1) ** j)
+    elif k == 'brush':  # chimney brush scraping up the flue ("n" strokes), goes with the steel pan
+        for j in range(e.get('n', 2)):
+            n = int(.2 * SR); x = np.convolve(rng.standard_normal(n), np.ones(4) / 4, 'same') * (.6 + .4 * np.sign(np.sin(np.arange(n) / SR * 2 * np.pi * 70)))
+            add(x * np.sin(np.pi * np.linspace(0, 1, n)) ** .8, t + j * e.get('gap', .28), .3 * g, pan=.2 * (-1) ** j)
+    elif k == 'wind':  # cold rooftop wind, "len" seconds
+        n = int(e.get('len', 1.5) * SR); x = rng.standard_normal(n); kk = 60; x = np.convolve(x, np.ones(kk) / kk, 'same') * 5
+        tt2 = np.arange(n) / SR; add(x * (.6 + .4 * np.sin(2 * np.pi * .9 * tt2)) * np.sin(np.pi * np.linspace(0, 1, n)) ** .6, t, .16 * g)
+    elif k == 'wave':  # a wave rolling up the beach
+        n = int(e.get('len', 1.6) * SR); x = np.convolve(rng.standard_normal(n), np.ones(7) / 7, 'same'); u = np.linspace(0, 1, n)
+        add(x * u ** 1.2 * (1 - u) ** .7 * 2.2, t, .16 * g)
+    elif k == 'boing':  # beach ball off somebody's head
+        n = int(.3 * SR); tt2 = np.arange(n) / SR; add(np.sin(2 * np.pi * np.cumsum(210 + 190 * np.exp(-tt2 * 16)) / SR) * np.exp(-tt2 / .08), t, .7 * g)
     elif k == 'spin':  # loading wobble: a soft repeating blip
         for j in range(e.get('n', 6)): add(sine(620, .12, .04), t + j * e.get('gap', .32), .12 * g)
 mx = max(np.abs(L).max(), np.abs(R).max()); L, R = L / mx * .8, R / mx * .8
