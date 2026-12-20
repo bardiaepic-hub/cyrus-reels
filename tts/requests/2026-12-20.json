@@ -1,0 +1,121 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "This is Barney. He sweeps chimneys.",
+   "exaggeration": 0.55,
+   "pause": 0.4
+  },
+  {
+   "text": "It's December, his busiest month. And nobody's booked.",
+   "exaggeration": 0.6,
+   "pause": 0.45
+  },
+  {
+   "text": "So he sends himself an email, to test it. And he gets a reply.",
+   "exaggeration": 0.62,
+   "pause": 0.45
+  },
+  {
+   "text": "I'm on holiday! Back in June.",
+   "exaggeration": 0.8,
+   "pause": 0.5
+  },
+  {
+   "text": "He came home in June. His email never did.",
+   "exaggeration": 0.68,
+   "pause": 0.5
+  },
+  {
+   "text": "So every customer gets told he's at the beach.",
+   "exaggeration": 0.62,
+   "pause": 0.35
+  },
+  {
+   "text": "And they all book Top Hat Sweeps instead.",
+   "exaggeration": 0.65,
+   "pause": 0.45
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.8,
+   "pause": 0.45
+  },
+  {
+   "text": "A postcard turns up. It's from Top Hat.",
+   "exaggeration": 0.65,
+   "pause": 0.4
+  },
+  {
+   "text": "Lovely here, Barney. Your customers paid for it.",
+   "exaggeration": 0.78,
+   "pause": 0.55
+  },
+  {
+   "text": "That night, he switches it off. And he puts up a proper booking page.",
+   "exaggeration": 0.58,
+   "pause": 0.45
+  },
+  {
+   "text": "Next morning, the phone won't stop.",
+   "exaggeration": 0.65,
+   "pause": 0.4
+  },
+  {
+   "text": "And guess whose customers they are? Top Hat's. He's still on the beach.",
+   "exaggeration": 0.75,
+   "pause": 0.5
+  },
+  {
+   "text": "So Barney sends a postcard back. Freezing here. Fully booked.",
+   "exaggeration": 0.72,
+   "pause": 0.5
+  },
+  {
+   "text": "Been on holiday this year? Check your auto reply.",
+   "exaggeration": 0.62,
+   "pause": 0.4
+  },
+  {
+   "text": "Follow Cyrus Digital.",
+   "exaggeration": 0.6,
+   "pause": 0.6
+  },
+  {
+   "text": "This is Barney. He sweeps chimneys.",
+   "exaggeration": 0.65,
+   "pause": 0.4
+  },
+  {
+   "text": "I'm on holiday! Back in June.",
+   "exaggeration": 0.65,
+   "pause": 0.5
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.7,
+   "pause": 0.45
+  },
+  {
+   "text": "Lovely here, Barney. Your customers paid for it.",
+   "exaggeration": 0.65,
+   "pause": 0.5
+  },
+  {
+   "text": "And guess whose customers they are? Top Hat's. He's still on the beach.",
+   "exaggeration": 0.62,
+   "pause": 0.5
+  },
+  {
+   "text": "So Barney sends a postcard back. Freezing here. Fully booked.",
+   "exaggeration": 0.62,
+   "pause": 0.5
+  },
+  {
+   "text": "Check your auto reply. Follow Cyrus Digital.",
+   "exaggeration": 0.65,
+   "pause": 0.3
+  }
+ ]
+}
