@@ -1,0 +1,31 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "Have you been on holiday this year? Check your auto reply.",
+   "exaggeration": 0.6,
+   "pause": 0.5
+  },
+  {
+   "text": "Have you been on holiday this year? Check your auto reply.",
+   "exaggeration": 0.5,
+   "pause": 0.5
+  },
+  {
+   "text": "Have you been away this year? Check your auto reply.",
+   "exaggeration": 0.6,
+   "pause": 0.5
+  },
+  {
+   "text": "And they all book Top Hat Sweeps instead.",
+   "exaggeration": 0.58,
+   "pause": 0.5
+  },
+  {
+   "text": "Lovely here, Barney. Your customers paid for it.",
+   "exaggeration": 0.7,
+   "pause": 0.4
+  }
+ ]
+}
