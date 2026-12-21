@@ -1,0 +1,36 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "Of course she can. She'll get back to him.",
+   "exaggeration": 0.65,
+   "pause": 0.5
+  },
+  {
+   "text": "Yes, of course she can.",
+   "exaggeration": 0.6,
+   "pause": 0.5
+  },
+  {
+   "text": "This is Nell. She makes gingerbread houses.",
+   "exaggeration": 0.55,
+   "pause": 0.5
+  },
+  {
+   "text": "Someone's serving them, Nell.",
+   "exaggeration": 0.6,
+   "pause": 0.5
+  },
+  {
+   "text": "Someone is serving them. It's her rival, from Sugar Lane.",
+   "exaggeration": 0.6,
+   "pause": 0.5
+  },
+  {
+   "text": "Then one more request pops up. It's Sugar Lane.",
+   "exaggeration": 0.6,
+   "pause": 0.3
+  }
+ ]
+}
