@@ -1,0 +1,9 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {"text": "His own nephew stole every customer. Completely legal.", "exaggeration": 0.75, "pause": 0.45},
+  {"text": "This is Hassan. Best kebab shop on the street, twelve years running.", "exaggeration": 0.62, "pause": 0.4},
+  {"text": "His nephew Karim worked for him. Then opened his own. Right across the road.", "exaggeration": 0.7, "pause": 0.4}
+ ]
+}
