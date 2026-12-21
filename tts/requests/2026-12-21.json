@@ -1,0 +1,116 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "This is Nell. She makes gingerbread houses.",
+   "exaggeration": 0.6,
+   "pause": 0.4
+  },
+  {
+   "text": "It's four days to Christmas. And not one order.",
+   "exaggeration": 0.62,
+   "pause": 0.45
+  },
+  {
+   "text": "Then she finds a folder on her phone. Message requests.",
+   "exaggeration": 0.65,
+   "pause": 0.45
+  },
+  {
+   "text": "She's never opened it. And they're all in there.",
+   "exaggeration": 0.7,
+   "pause": 0.5
+  },
+  {
+   "text": "Forty customers, waiting for a reply. This bloke's been here since Easter.",
+   "exaggeration": 0.68,
+   "pause": 0.5
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.8,
+   "pause": 0.45
+  },
+  {
+   "text": "Someone's serving them. It's her rival, from Sugar Lane.",
+   "exaggeration": 0.68,
+   "pause": 0.45
+  },
+  {
+   "text": "Lovely queue, Nell. Mind if I take it?",
+   "exaggeration": 0.78,
+   "pause": 0.55
+  },
+  {
+   "text": "That night, she answers every single one. Then she puts up a proper order page.",
+   "exaggeration": 0.58,
+   "pause": 0.45
+  },
+  {
+   "text": "Next morning, the oven doesn't stop.",
+   "exaggeration": 0.65,
+   "pause": 0.45
+  },
+  {
+   "text": "Then one more request pops up. It's Sugar Lane.",
+   "exaggeration": 0.65,
+   "pause": 0.45
+  },
+  {
+   "text": "We've sold out. Can you make me fifty?",
+   "exaggeration": 0.78,
+   "pause": 0.5
+  },
+  {
+   "text": "Course she can. She'll get back to him. After Easter.",
+   "exaggeration": 0.75,
+   "pause": 0.6
+  },
+  {
+   "text": "Sell on social media? Check your message requests.",
+   "exaggeration": 0.62,
+   "pause": 0.4
+  },
+  {
+   "text": "Follow Cyrus Digital.",
+   "exaggeration": 0.6,
+   "pause": 0.6
+  },
+  {
+   "text": "This is Nell. She makes gingerbread houses.",
+   "exaggeration": 0.68,
+   "pause": 0.4
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.7,
+   "pause": 0.45
+  },
+  {
+   "text": "Forty customers, all waiting for a reply. This bloke's been here since Easter.",
+   "exaggeration": 0.6,
+   "pause": 0.5
+  },
+  {
+   "text": "Lovely queue, Nell. Mind if I take it?",
+   "exaggeration": 0.65,
+   "pause": 0.5
+  },
+  {
+   "text": "We've sold out. Can you make me fifty?",
+   "exaggeration": 0.65,
+   "pause": 0.5
+  },
+  {
+   "text": "She'll get back to him. After Easter.",
+   "exaggeration": 0.65,
+   "pause": 0.5
+  },
+  {
+   "text": "Check your message requests. Follow Cyrus Digital.",
+   "exaggeration": 0.65,
+   "pause": 0.3
+  }
+ ]
+}
