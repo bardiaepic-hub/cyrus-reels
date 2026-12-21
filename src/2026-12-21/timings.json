@@ -1,0 +1,205 @@
+{
+"SS": [
+[
+0.3,
+1.307
+],
+[
+3.089,
+4.867
+],
+[
+6.705,
+8.476
+],
+[
+9.806,
+11.239
+],
+[
+12.644,
+15.138
+],
+[
+17.033
+],
+[
+18.676,
+20.322
+],
+[
+22.535,
+23.809
+],
+[
+25.293,
+27.712
+],
+[
+30.064
+],
+[
+32.449,
+34.202
+],
+[
+35.57,
+36.509
+],
+[
+37.899,
+38.902,
+40.213
+],
+[
+41.844,
+43.275
+],
+[
+45.228
+]
+],
+"VEND": 46.335,
+"phrases": [
+[
+"This is Nell.",
+0.3,
+1.008
+],
+[
+"She makes gingerbread houses.",
+1.307,
+2.693
+],
+[
+"It's four days to Christmas.",
+3.089,
+4.603
+],
+[
+"And not one order.",
+4.867,
+6.309
+],
+[
+"Then she finds a folder on her phone.",
+6.705,
+8.283
+],
+[
+"Message requests.",
+8.476,
+9.366
+],
+[
+"She's never opened it.",
+9.806,
+10.869
+],
+[
+"And they're all in there.",
+11.239,
+12.116
+],
+[
+"Forty customers, waiting for a reply.",
+12.644,
+14.768
+],
+[
+"This bloke's been here since Easter.",
+15.138,
+16.505
+],
+[
+"And then it got worse.",
+17.033,
+18.192
+],
+[
+"Someone's serving them.",
+18.676,
+20.041
+],
+[
+"It's her rival, from Sugar Lane.",
+20.322,
+22.095
+],
+[
+"Lovely queue, Nell.",
+22.535,
+23.527
+],
+[
+"Mind if I take it?",
+23.809,
+24.633
+],
+[
+"That night, she answers every single one.",
+25.293,
+27.413
+],
+[
+"Then she puts up a proper order page.",
+27.712,
+29.58
+],
+[
+"Next morning, the oven doesn't stop.",
+30.064,
+32.027
+],
+[
+"Then one more request pops up.",
+32.449,
+33.903
+],
+[
+"It's Sugar Lane.",
+34.202,
+35.147
+],
+[
+"We've sold out.",
+35.57,
+36.262
+],
+[
+"Can you make me fifty?",
+36.509,
+37.415
+],
+[
+"Of course she can.",
+37.899,
+38.594
+],
+[
+"She'll get back to him.",
+38.902,
+39.773
+],
+[
+"After Easter.",
+40.213,
+41.096
+],
+[
+"Sell on social media?",
+41.844,
+42.993
+],
+[
+"Check your message requests.",
+43.275,
+44.832
+],
+[
+"Follow Cyrus Digital.",
+45.228,
+46.335
+]
+]
+}
