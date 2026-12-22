@@ -1,0 +1,31 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "He fits burglar alarms.",
+   "exaggeration": 0.6,
+   "pause": 0.5
+  },
+  {
+   "text": "This is Vic. He fits burglar alarms.",
+   "exaggeration": 0.65,
+   "pause": 0.5
+  },
+  {
+   "text": "He fits burglar alarms.",
+   "exaggeration": 0.5,
+   "pause": 0.5
+  },
+  {
+   "text": "So she books Iron Gate.",
+   "exaggeration": 0.6,
+   "pause": 0.5
+  },
+  {
+   "text": "He fits burglar alarms.",
+   "exaggeration": 0.7,
+   "pause": 0.4
+  }
+ ]
+}
