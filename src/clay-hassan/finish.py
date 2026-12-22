@@ -1,7 +1,7 @@
 # captions + end card + light grade over clay.mp4, muxed with mix.wav. usage: finish.py out.mp4 [--frames t,t dir]
 import json,sys,subprocess,numpy as np,os,asyncio
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
-W,H,FPS,DUR=1080,1920,24,45.75
+W,H,FPS,DUR=1080,1920,24,47.9
 FT='font.ttf'; WH='#FFFFFF'; T='#45D9D1'; R='#FF7A6E'; G='#FFC93C'
 TL=json.load(open('timing.json'))['lines']; t0={o[0]:o[1] for o in TL}; t1={o[0]:o[2] for o in TL}
 def L(k): return t0[k]
@@ -34,15 +34,17 @@ def text_im(lines,size):
     return im
 def make_end():
     from playwright.sync_api import sync_playwright
-    h=f'''<style>@font-face{{font-family:X;src:url(file://{os.path.abspath(FT)})}}body{{margin:0;width:1080px;height:1920px;position:relative;font-family:X;color:#fff;text-align:center;letter-spacing:-.03em}}div,img{{position:absolute;left:0;width:1080px}}</style>
-<div style="top:185px;font-size:96px;line-height:1.02;color:{T}">Know a<br>shop owner?</div><div id=b style="top:388px;font-size:88px">Send them this.</div>
-<img src="file://{os.path.abspath('../../brand/logo-light.svg')}" style="left:350px;width:380px;top:1400px"><div style="top:1545px;font-size:40px;letter-spacing:-.01em">@cyrusdigital</div>'''
-    open('end.html','w').write(h)
+    css=f"@font-face{{font-family:X;src:url(file://{os.path.abspath(FT)})}}body{{margin:0;width:1080px;height:1920px;position:relative;font-family:X;color:#fff;text-align:center;letter-spacing:-.03em}}div,img{{position:absolute;left:0;width:1080px}}span{{color:{G}}}"
+    foot=f'''<img src="file://{os.path.abspath('../../brand/logo-light.svg')}" style="left:350px;width:380px;top:1385px"><div style="top:1520px;font-size:44px;letter-spacing:-.02em;color:{T}">Websites &nbsp;&middot;&nbsp; Google Ads &nbsp;&middot;&nbsp; Review cards</div><div style="top:1585px;font-size:38px;letter-spacing:-.01em">@cyrusdigital</div>'''
+    cc='<div style="top:180px;font-size:128px;line-height:1">Comment <span>CARD</span></div>'
+    v=['<div style="top:190px;font-size:112px;line-height:1.02">Want one for<br><span>your place?</span></div>',cc,cc+'<div style="top:335px;font-size:72px;line-height:1.05">and I\'ll DM you<br>how to get started.</div>']
     with sync_playwright() as p:
-        b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']); g=b.new_page(viewport=dict(width=W,height=H)); g.goto('file://'+os.path.abspath('end.html')); g.wait_for_timeout(500)
-        g.screenshot(path='end2.png',omit_background=True); g.evaluate("document.getElementById('b').style.visibility='hidden'"); g.screenshot(path='end1.png',omit_background=True); b.close()
+        b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']); g=b.new_page(viewport=dict(width=W,height=H))
+        for i,x in enumerate(v):
+            open('end.html','w').write(f'<meta charset=utf-8><style>{css}</style>{x}{foot}'); g.goto('file://'+os.path.abspath('end.html')); g.wait_for_timeout(400); g.screenshot(path=f'end{i+1}.png',omit_background=True)
+        b.close()
     os.remove('end.html')
-make_end(); E1,E2=[Image.open(f'end{i}.png').convert('RGBA') for i in (1,2)]
+make_end(); EN=[Image.open(f'end{i}.png').convert('RGBA') for i in (1,2,3)]
 ims=[text_im(c[1],c[2]) if c[1] else None for c in C]; TOP=235
 def over(fr,im,x,y):
     a=np.asarray(im); y0=max(0,y); a=a[y0-y:]; h=min(a.shape[0],H-y0); a=a[:h]; w=a.shape[1]; al=a[...,3:4].astype(np.uint16); reg=fr[y0:y0+h,x:x+w]; reg[:]=((reg.astype(np.uint16)*(255-al)+a[...,:3].astype(np.uint16)*al)//255).astype(np.uint8)
@@ -52,7 +54,7 @@ def comp(fr,t):
     k=[i for i,c in enumerate(C) if t>=c[0]-.02][-1]
     # a caption never hangs over into the next scene
     if t<42.6 and any(c<=t+.001 and c>C[k][0]+.2 and not any(o[1]<=c-.05 and o[2]>c for o in TL) for c in CUT): return fr
-    if t>=42.64: over(fr,E2 if t>=t0["Send them this."] else E1,0,0); return fr
+    if t>=42.64: over(fr,EN[(t>=t0["Comment card,"]-.02)+(t>=t0["and I'll DM you how to get started."]-.02)],0,0); return fr
     if ims[k] is None: return fr
     im=ims[k]; u=(t-C[k][0])/.13
     if u<1 and k not in (0,):
@@ -61,7 +63,7 @@ def comp(fr,t):
     return fr
 GR="eq=contrast=1.05:saturation=1.16:brightness=0.018,unsharp=5:5:0.35"
 if __name__=='__main__':
-    out=sys.argv[1]; src='clay.mp4'
+    out=sys.argv[1]; src='clay_ext.mp4'
     if len(sys.argv)>2:
         for x in sys.argv[3].split(','):
             r=subprocess.run(['ffmpeg','-v','error','-ss',x,'-i',src,'-frames:v','1','-vf',GR+f',scale={W}:{H}','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout

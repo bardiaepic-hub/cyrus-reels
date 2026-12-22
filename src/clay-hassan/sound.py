@@ -1,7 +1,7 @@
 # original score (oud-style plucks + hand drums) and effects, synthesised. writes music.wav and fx.wav
 import numpy as np, wave
 from scipy.signal import lfilter, butter, sosfilt
-SR=44100; DUR=45.75; N=int(SR*DUR); rng=np.random.default_rng(5)
+SR=44100; DUR=47.9; N=int(SR*DUR); rng=np.random.default_rng(5)
 def bus(): return np.zeros((2,N))
 M=bus(); X=bus()
 def add(b,s,t,g=1,p=0):
@@ -70,10 +70,10 @@ for i,n in enumerate((62,66,69,74,78)): add(M,pluck(m(n),1.3,.6,.998),t+i*.06,.5
 t=42.65
 for i in range(2):
     for q,n in ((0,62),(.5,66),(1,69),(1.5,74),(2,73),(2.5,69),(3,71),(3.5,69)): 
-        if t+i*L+q*B<44.7: add(M,pluck(m(n)),t+i*L+q*B,.5,-.2); add(M,pluck(m(n-12)),t+i*L+q*B,.3,.2)
+        if t+i*L+q*B<46.9: add(M,pluck(m(n)),t+i*L+q*B,.5,-.2); add(M,pluck(m(n-12)),t+i*L+q*B,.3,.2)
     for q in (0,1,2,3):
-        if t+i*L+q*B<44.7: add(M,dum(),t+i*L+q*B,.55); add(M,tek(),t+i*L+(q+.5)*B,.35); add(M,bass(m([38,38,43,45][q])),t+i*L+q*B,.5)
-for n in (38,50,62,66,69,74): add(M,pluck(m(n),1.0,.6,.999),44.79,.45)
+        if t+i*L+q*B<46.9: add(M,dum(),t+i*L+q*B,.55); add(M,tek(),t+i*L+(q+.5)*B,.35); add(M,bass(m([38,38,43,45][q])),t+i*L+q*B,.5)
+for n in (38,50,62,66,69,74): add(M,pluck(m(n),1.0,.6,.999),46.94,.45)
 # ---------------- effects
 def ding(f=1760,d=.7): t=T(d); return (np.sin(2*np.pi*f*t)+.5*np.sin(2*np.pi*f*2.76*t)*np.exp(-t*9)+.25*np.sin(2*np.pi*f*5.4*t)*np.exp(-t*18))*np.exp(-t*6)
 def popp(f=420): t=T(.1); return np.sin(2*np.pi*np.cumsum(f*(1+2.2*t/.1))/SR)*np.exp(-t*30)*np.minimum(1,t/.003)
@@ -106,7 +106,7 @@ add(X,whoo(.3),38.0,.35)
 for i in range(4): t3=T(.25); hb=np.sin(2*np.pi*52*t3)*np.exp(-t3*16); add(X,hb,38.2+i*.62,.8); add(X,hb,38.36+i*.62,.5)
 add(X,slide(260,130,.16),39.2,.22,.4); add(X,popp(170),39.36,.3,.4)
 add(X,whoo(.35),41.7,.4); add(X,ding(2093,.9),41.85,.2); add(X,ding(2637,.9),41.92,.16)
-add(X,whoo(.3),42.55,.4); add(X,popp(420),42.95,.25); add(X,popp(520),43.9,.25)
+add(X,whoo(.3),42.55,.4); add(X,popp(420),42.95,.25); add(X,popp(520),44.05,.3); add(X,ding(1568,.7),44.1,.18); add(X,popp(600),45.03,.22)
 def rev(b):
     n=int(.5*SR); ir=rng.standard_normal((2,n))*np.exp(-np.arange(n)/SR*9); from scipy.signal import fftconvolve
     return b+.0045*np.stack([fftconvolve(b[c],ir[c])[:N] for c in (0,1)])*1.6

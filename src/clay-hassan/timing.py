@@ -10,11 +10,11 @@ S=[("His own nephew",0,1.26,.13),("stole every customer.",1.40,2.31,.24),("Compl
 ("Leave us a review,",30.79,31.6,.14),("takes five seconds.",31.75,32.97,.28),("Four hundred reviews.",33.26,34.92,.22),("In a month.",35.18,35.93,.34),
 ("Hassan's got thirty one.",36.34,37.88,.22),("In twelve years.",38.13,39.37,.42),("So the next morning,",39.82,40.71,.16),("Hassan walks across the road.",40.91,42.37,.28),
 ("Looks his nephew dead in the eye.",42.71,44.37,.34),("And asks him...",44.69,45.4,.34),("where he got that card.",45.67,47.05,.55),
-("Know a shop owner?",47.63,48.44,.22),("Send them this.",48.75,49.6,0)]
+("Want one for your place?",2.82,3.86,.24,1),("Comment card,",4.14,5.12,.10,1),("and I'll DM you how to get started.",5.20,7.0,0,1)]
 TE=1.08; t=.12; out=[]; f=[]
-for i,(x,a,b,g) in enumerate(S):
-    d=(b-a)/TE; out.append([x,round(t,3),round(t+d,3)]); f.append(f"[0]atrim={a}:{b},asetpts=N/SR/TB,atempo={TE},afade=t=in:d=0.012,areverse,afade=t=in:d=0.02,areverse,adelay={int(t*1000)}:all=1[s{i}]"); t+=d+g
+for i,(x,a,b,g,*q) in enumerate(S):
+    d=(b-a)/TE; out.append([x,round(t,3),round(t+d,3)]); f.append(f"[{1 if q else 0}]atrim={a}:{b},asetpts=N/SR/TB,atempo={TE},afade=t=in:d=0.012,areverse,afade=t=in:d=0.02,areverse,adelay={int(t*1000)}:all=1[s{i}]"); t+=d+g
 json.dump({"lines":out,"end":round(t,2)},open('timing.json','w'),indent=0)
 fc=";".join(f)+";"+"".join(f"[s{i}]" for i in range(len(S)))+f"amix=inputs={len(S)}:normalize=0:duration=longest,loudnorm=I=-15:TP=-1.5,aresample=44100[a]"
-subprocess.run(["ffmpeg","-y","-v","error","-i",sys.argv[1],"-filter_complex",fc,"-map","[a]","-ac","1","vo.wav"],check=True)
+subprocess.run(["ffmpeg","-y","-v","error","-i",sys.argv[1],"-i",sys.argv[2],"-filter_complex",fc,"-map","[a]","-ac","1","vo.wav"],check=True)
 for o in out: print(o)
