@@ -1,0 +1,29 @@
+name: Join clay frames
+
+# Push join/<name>.json = {"run":"<render run id>","out":"src/clay-hassan/clay.mp4","crf":21} to rebuild the video from a finished render.
+on:
+  push:
+    branches: [main]
+    paths: ["join/*.json"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: |
+          f=$(ls join/*.json | head -1); echo "run=$(jq -r .run $f)" >> $GITHUB_OUTPUT
+      - uses: actions/download-artifact@v4
+        with: { path: fr, pattern: "fr-*", merge-multiple: true, run-id: "${{ steps.c.outputs.run }}", github-token: "${{ github.token }}" }
+      - run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          f=$(ls join/*.json | head -1); O=$(jq -r .out $f); Q=$(jq -r .crf $f)
+          ls fr | wc -l
+          ffmpeg -y -v error -framerate 12 -i fr/%04d.jpg -c:v libx264 -preset medium -crf $Q -pix_fmt yuv420p $O
+          S=$(stat -c%s $O); if [ $S -gt 90000000 ]; then ffmpeg -y -v error -framerate 12 -i fr/%04d.jpg -c:v libx264 -preset medium -crf $((Q+5)) -pix_fmt yuv420p $O; fi
+          ls -la $O; rm -rf fr; git rm -q $f
+          git config user.name "cyrus-reels-bot"; git config user.email "actions@users.noreply.github.com"
+          git add $O; git commit -qm "Clay video joined"; git pull -q --rebase origin main; git push
