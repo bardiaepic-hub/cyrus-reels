@@ -35,9 +35,9 @@ def text_im(lines,size):
 def make_end():
     from playwright.sync_api import sync_playwright
     css=f"@font-face{{font-family:X;src:url(file://{os.path.abspath(FT)})}}body{{margin:0;width:1080px;height:1920px;position:relative;font-family:X;color:#fff;text-align:center;letter-spacing:-.03em}}div,img{{position:absolute;left:0;width:1080px}}span{{color:{G}}}"
-    foot=f'''<img src="file://{os.path.abspath('../../brand/logo-light.svg')}" style="left:350px;width:380px;top:1385px"><div style="top:1520px;font-size:44px;letter-spacing:-.02em;color:{T}">Websites &nbsp;&middot;&nbsp; Google Ads &nbsp;&middot;&nbsp; Review cards</div><div style="top:1585px;font-size:38px;letter-spacing:-.01em">@cyrusdigital</div>'''
+    foot=f'''<img src="file://{os.path.abspath('../../brand/logo-light.svg')}" style="left:350px;width:380px;top:1365px"><div style="top:1532px;font-size:44px;letter-spacing:-.02em;color:{T}">Websites &nbsp;&middot;&nbsp; Google Ads &nbsp;&middot;&nbsp; Review cards</div><div style="top:1596px;font-size:38px;letter-spacing:-.01em">@cyrusdigital</div>'''
     cc='<div style="top:180px;font-size:128px;line-height:1">Comment <span>CARD</span></div>'
-    v=['<div style="top:190px;font-size:112px;line-height:1.02">Want one for<br><span>your place?</span></div>',cc,cc+'<div style="top:335px;font-size:72px;line-height:1.05">and I\'ll DM you<br>how to get started.</div>']
+    v=['<div style="top:190px;font-size:112px;line-height:1.02">Want one for<br><span>your place?</span></div>',cc,cc+'<div style="top:322px;font-size:72px;line-height:1.05">and I\'ll DM you<br>how to get started.</div>']
     with sync_playwright() as p:
         b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']); g=b.new_page(viewport=dict(width=W,height=H))
         for i,x in enumerate(v):

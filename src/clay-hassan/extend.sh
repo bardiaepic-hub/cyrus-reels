@@ -1,0 +1,2 @@
+# holds the last shot longer: plays its frames back in reverse, then rests on an open-eyed frame
+ffmpeg -y -v error -i clay.mp4 -filter_complex "[0]split=2[a][b];[a]trim=end_frame=549,setpts=N/12/TB[x];[b]trim=start_frame=527:end_frame=548,setpts=N/12/TB,reverse,setpts=N/12/TB,tpad=stop=8:stop_mode=clone[y];[x][y]concat=n=2,fps=12[v]" -map "[v]" -an -r 12 -c:v libx264 -preset veryfast -crf 12 clay_ext.mp4
