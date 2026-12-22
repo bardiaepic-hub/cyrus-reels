@@ -1,0 +1,106 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "This is Vic. He fits burglar alarms.",
+   "exaggeration": 0.6,
+   "pause": 0.4
+  },
+  {
+   "text": "Three days to Christmas, and the phone's dead quiet.",
+   "exaggeration": 0.62,
+   "pause": 0.45
+  },
+  {
+   "text": "So he checks his own website. Not secure.",
+   "exaggeration": 0.72,
+   "pause": 0.5
+  },
+  {
+   "text": "People see that, think it's a scam, and ring Iron Gate Alarms instead.",
+   "exaggeration": 0.65,
+   "pause": 0.5
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.8,
+   "pause": 0.45
+  },
+  {
+   "text": "His own mum gets the warning. She thinks someone's pretending to be him.",
+   "exaggeration": 0.68,
+   "pause": 0.45
+  },
+  {
+   "text": "So she books Iron Gate. They're fitting her alarm right now.",
+   "exaggeration": 0.65,
+   "pause": 0.45
+  },
+  {
+   "text": "Morning, Vic. Your mum's very safe now.",
+   "exaggeration": 0.78,
+   "pause": 0.55
+  },
+  {
+   "text": "That night, he sorts it. Padlock on, warning gone, and a big book now button.",
+   "exaggeration": 0.58,
+   "pause": 0.45
+  },
+  {
+   "text": "Next morning, the bookings start rolling in.",
+   "exaggeration": 0.65,
+   "pause": 0.45
+  },
+  {
+   "text": "Then at three in the morning, his mum's new alarm goes off. And won't stop.",
+   "exaggeration": 0.75,
+   "pause": 0.45
+  },
+  {
+   "text": "Guess who she rings. Not Iron Gate.",
+   "exaggeration": 0.8,
+   "pause": 0.6
+  },
+  {
+   "text": "Does your website say not secure? Go and check.",
+   "exaggeration": 0.62,
+   "pause": 0.4
+  },
+  {
+   "text": "Follow Cyrus Digital.",
+   "exaggeration": 0.6,
+   "pause": 0.6
+  },
+  {
+   "text": "So he checks his own website. Not secure.",
+   "exaggeration": 0.62,
+   "pause": 0.5
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.7,
+   "pause": 0.45
+  },
+  {
+   "text": "Morning, Vic. Your mum's very safe now.",
+   "exaggeration": 0.65,
+   "pause": 0.5
+  },
+  {
+   "text": "Guess who she rings. Not Iron Gate.",
+   "exaggeration": 0.65,
+   "pause": 0.5
+  },
+  {
+   "text": "Does your website say not secure? Go and check.",
+   "exaggeration": 0.7,
+   "pause": 0.4
+  },
+  {
+   "text": "Follow Cyrus Digital.",
+   "exaggeration": 0.65,
+   "pause": 0.3
+  }
+ ]
+}
