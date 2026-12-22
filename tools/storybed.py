@@ -192,6 +192,17 @@ for e in cfg['events']:
             add(sine(90, .12, .04), t + j * e.get('gap', .3) + .1, .3 * g)
     elif k == 'spin':  # loading wobble: a soft repeating blip
         for j in range(e.get('n', 6)): add(sine(620, .12, .04), t + j * e.get('gap', .32), .12 * g)
+    elif k == 'alarm':  # burglar alarm bell box: a fast metal bell ring over a two tone wail, "len" seconds, the 22 Dec signature cue
+        n = int(e.get('len', 1.0) * SR); u = np.arange(n) / SR; fade = np.minimum(1, u / .03) * np.minimum(1, (u[-1] - u + 1e-3) / .08)
+        f = np.where((u * 2.6) % 1 < .5, 960, 760); wail = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * .22 + np.sin(2 * np.pi * np.cumsum(f) / SR) * .5
+        hits = (np.sin(2 * np.pi * 22 * u) > 0).astype(float); bell = sum(np.sin(2 * np.pi * q * u) * a for q, a in ((2350, .5), (3120, .3), (4410, .2))) * hits
+        add((wail * .55 + bell * .5) * fade, t, .3 * g, e.get('pan', 0))
+    elif k == 'drill':  # cordless drill: a whining motor that spins up, "len" seconds
+        n = int(e.get('len', .6) * SR); u = np.linspace(0, 1, n); f = 180 + 260 * np.minimum(1, u * 5)
+        x = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * .4 + np.convolve(rng.standard_normal(n), np.ones(4) / 4, 'same') * .3
+        add(x * np.minimum(1, u * 30) * np.minimum(1, (1 - u) * 20), t, .18 * g)
+    elif k == 'lock':  # a big padlock snapping shut: metal clack plus a ring
+        add(noise(.04, .006) * 1.4, t, .7 * g); add(sine(2600, .4, .08) * .6 + sine(1730, .4, .12) * .5, t + .01, .45 * g); add(kick(.2), t, .35 * g)
 mx = max(np.abs(L).max(), np.abs(R).max()); L, R = L / mx * .8, R / mx * .8
 fd = int(.6 * SR); L[-fd:] *= np.linspace(1, 0, fd); R[-fd:] *= np.linspace(1, 0, fd)
 d = (np.stack([L, R], 1) * 32767).astype(np.int16)
