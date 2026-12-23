@@ -1,0 +1,106 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "His own nephew stole every customer. Completely legal.",
+   "exaggeration": 0.75,
+   "pause": 0.35
+  },
+  {
+   "text": "This is Hassan. Best kebabs on the street, twelve years running.",
+   "exaggeration": 0.62,
+   "pause": 0.35
+  },
+  {
+   "text": "His nephew Karim worked for him.",
+   "exaggeration": 0.65,
+   "pause": 0.3
+  },
+  {
+   "text": "Then he opened his own place. Right across the road.",
+   "exaggeration": 0.72,
+   "pause": 0.35
+  },
+  {
+   "text": "Week one? Dead.",
+   "exaggeration": 0.7,
+   "pause": 0.35
+  },
+  {
+   "text": "Week three? Queue out the door.",
+   "exaggeration": 0.75,
+   "pause": 0.35
+  },
+  {
+   "text": "And Hassan's? Empty.",
+   "exaggeration": 0.6,
+   "pause": 0.5
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.8,
+   "pause": 0.4
+  },
+  {
+   "text": "He sends his son over. Undercover.",
+   "exaggeration": 0.65,
+   "pause": 0.4
+  },
+  {
+   "text": "Food's average, Dad.",
+   "exaggeration": 0.7,
+   "pause": 0.35
+  },
+  {
+   "text": "But at the till, Karim gets out this little card.",
+   "exaggeration": 0.68,
+   "pause": 0.3
+  },
+  {
+   "text": "Taps it on every phone.",
+   "exaggeration": 0.68,
+   "pause": 0.3
+  },
+  {
+   "text": "Leave us a review, takes five seconds.",
+   "exaggeration": 0.7,
+   "pause": 0.35
+  },
+  {
+   "text": "Four hundred reviews. In a month.",
+   "exaggeration": 0.82,
+   "pause": 0.4
+  },
+  {
+   "text": "Hassan's got thirty one. In twelve years.",
+   "exaggeration": 0.65,
+   "pause": 0.45
+  },
+  {
+   "text": "So the next morning, Hassan walks across the road.",
+   "exaggeration": 0.65,
+   "pause": 0.3
+  },
+  {
+   "text": "Looks his nephew dead in the eye.",
+   "exaggeration": 0.72,
+   "pause": 0.35
+  },
+  {
+   "text": "And asks him, where he got that card.",
+   "exaggeration": 0.75,
+   "pause": 0.5
+  },
+  {
+   "text": "Want one for your place?",
+   "exaggeration": 0.68,
+   "pause": 0.3
+  },
+  {
+   "text": "Comment card, and I'll DM you how to get started.",
+   "exaggeration": 0.66,
+   "pause": 0.2
+  }
+ ]
+}

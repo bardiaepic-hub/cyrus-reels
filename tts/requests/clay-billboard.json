@@ -1,0 +1,86 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.4,
+ "lines": [
+  {
+   "text": "Barry just spent his entire budget on a giant picture of his own face.",
+   "exaggeration": 0.78,
+   "pause": 0.4
+  },
+  {
+   "text": "This is Big Barry. He's a plumber. And that's his billboard. Biggest one in town.",
+   "exaggeration": 0.65,
+   "pause": 0.35
+  },
+  {
+   "text": "He even sold his van to pay for it.",
+   "exaggeration": 0.7,
+   "pause": 0.4
+  },
+  {
+   "text": "This is Tina. Also a plumber. No billboard. Just a little Google ad.",
+   "exaggeration": 0.62,
+   "pause": 0.35
+  },
+  {
+   "text": "Barry thinks that's hilarious.",
+   "exaggeration": 0.7,
+   "pause": 0.45
+  },
+  {
+   "text": "Then, right under Barry's massive face, a pipe bursts.",
+   "exaggeration": 0.82,
+   "pause": 0.35
+  },
+  {
+   "text": "The whole street's getting soaked. And nobody looks up.",
+   "exaggeration": 0.75,
+   "pause": 0.3
+  },
+  {
+   "text": "They all get their phones out. Emergency plumber, near me.",
+   "exaggeration": 0.68,
+   "pause": 0.3
+  },
+  {
+   "text": "And up pops Tina.",
+   "exaggeration": 0.78,
+   "pause": 0.4
+  },
+  {
+   "text": "She turns up. She fixes it. And her phone does not stop ringing.",
+   "exaggeration": 0.7,
+   "pause": 0.35
+  },
+  {
+   "text": "Barry's phone? Not one call.",
+   "exaggeration": 0.62,
+   "pause": 0.5
+  },
+  {
+   "text": "Then Barry gets home. And his own kitchen's underwater.",
+   "exaggeration": 0.82,
+   "pause": 0.4
+  },
+  {
+   "text": "No van. No tools. So he gets his phone out.",
+   "exaggeration": 0.66,
+   "pause": 0.35
+  },
+  {
+   "text": "And guess who turns up.",
+   "exaggeration": 0.78,
+   "pause": 0.6
+  },
+  {
+   "text": "Want to be the one they find?",
+   "exaggeration": 0.68,
+   "pause": 0.3
+  },
+  {
+   "text": "Comment ads, and I'll DM you how to get started.",
+   "exaggeration": 0.66,
+   "pause": 0.2
+  }
+ ]
+}
