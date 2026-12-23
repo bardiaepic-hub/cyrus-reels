@@ -6,3 +6,9 @@ fx.wav
 mix.wav
 end3.png
 clay_ext.mp4
+src/clay-*/end[123].png
+src/clay-*/music.wav
+src/clay-*/fx.wav
+src/clay-*/mix.wav
+src/clay-*/clay_ext.mp4
+__pycache__/

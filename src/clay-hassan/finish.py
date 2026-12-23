@@ -6,7 +6,7 @@ FT='font.ttf'; WH='#FFFFFF'; T='#45D9D1'; R='#FF7A6E'; G='#FFC93C'
 TL=json.load(open('timing.json'))['lines']; t0={o[0]:o[1] for o in TL}; t1={o[0]:o[2] for o in TL}
 def L(k): return t0[k]
 # (start, [lines of (text,colour)], size)
-C=[(0,[[("His own nephew",WH)]],122),(t0["stole every customer."],[[("His own nephew",WH)],[("stole every",WH)]],122),(1.80,[[("His own nephew",WH)],[("stole every",WH)],[("customer.",R)]],122),
+C=[(0,[[("His own nephew",WH)]],122),(t0["stole every customer."],[[("His own nephew",WH)],[("stole every",WH)]],122),(t0["stole every customer."]+.5,[[("His own nephew",WH)],[("stole every",WH)],[("customer.",R)]],122),
 (L("Completely legal."),[[("Completely legal.",T)]],118),
 (L("This is Hassan."),[[("This is ",WH),("Hassan.",T)]],110),(L("Best kebabs on the street,"),[[("Best kebabs",G)],[("on the street,",WH)]],104),(L("twelve years running."),[[("twelve years",G),(" running.",WH)]],92),
 (L("His nephew Karim worked for him."),[[("His nephew ",WH),("Karim",G)],[("worked for him.",WH)]],100),(L("Then he opened his own place."),[[("Then he opened",WH)],[("his own place.",G)]],104),(L("Right across the road."),[[("Right across",WH)],[("the road.",R)]],112),
