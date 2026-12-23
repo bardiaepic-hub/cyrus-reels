@@ -1,0 +1,33 @@
+name: Check voice words
+
+# Push asr/<name>.json = {"files":["tts/out/a.wav"]} to get every word with its timing in asr/out/<file>.json. Nothing is posted.
+on:
+  push:
+    branches: [main]
+    paths: ["asr/*.json"]
+permissions:
+  contents: write
+jobs:
+  asr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q faster-whisper
+      - run: |
+          cat > /tmp/a.py <<'P'
+          import json,glob,os
+          from faster_whisper import WhisperModel
+          m=WhisperModel('small.en',device='cpu',compute_type='int8'); os.makedirs('asr/out',exist_ok=True)
+          for j in glob.glob('asr/*.json'):
+              for f in json.load(open(j))['files']:
+                  s,_=m.transcribe(f,word_timestamps=True,condition_on_previous_text=False)
+                  w=[[x.word.strip(),round(x.start,3),round(x.end,3),round(x.probability,2)] for q in s for x in q.words]
+                  json.dump(w,open('asr/out/'+os.path.splitext(os.path.basename(f))[0]+'.json','w'))
+              os.remove(j)
+          P
+          python /tmp/a.py
+      - run: |
+          git config user.name "cyrus-reels-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A asr; git commit -qm "Voice words checked"; for i in 1 2 3 4; do git pull -q --rebase origin main && git push && exit 0; sleep 5; done; exit 1
