@@ -203,6 +203,18 @@ for e in cfg['events']:
         add(x * np.minimum(1, u * 30) * np.minimum(1, (1 - u) * 20), t, .18 * g)
     elif k == 'lock':  # a big padlock snapping shut: metal clack plus a ring
         add(noise(.04, .006) * 1.4, t, .7 * g); add(sine(2600, .4, .08) * .6 + sine(1730, .4, .12) * .5, t + .01, .45 * g); add(kick(.2), t, .35 * g)
+    elif k == 'scan':  # shop scanner beep: a clean square-ish blip, the 23 Dec signature cue (with "err" for the 404)
+        f = e.get('f', 2100); x = sine(f, .16, .5, .002) * .7 + np.sign(sine(f, .16, .5, .002)) * .12
+        x[int(.12 * SR):] *= np.linspace(1, 0, len(x) - int(.12 * SR)); add(x, t, .32 * g)
+    elif k == 'err':  # the 404: two low flat buzzes
+        for j in range(2):
+            n = int(.17 * SR); u = np.arange(n) / SR; x = np.sign(np.sin(2 * np.pi * 150 * u)) * .5 + np.sin(2 * np.pi * 300 * u) * .3
+            add(x * np.minimum(1, u / .01) * np.minimum(1, (u[-1] - u) / .02), t + j * .22, .22 * g)
+    elif k == 'tumble':  # cheese cubes tumbling: lots of little soft wooden knocks, "n" of them over "len" seconds
+        for j in range(e.get('n', 14)):
+            add(sine(500 + rng.uniform(0, 500), .06, .02) * .8 + noise(.06, .004) * .3, t + rng.uniform(0, e.get('len', .8)), .3 * g * rng.uniform(.5, 1), rng.uniform(-.5, .5))
+    elif k == 'slap':  # a sticker slapped onto glass
+        add(noise(.05, .012, 3) * 1.2, t, .6 * g); add(sine(240, .12, .03), t, .4 * g); add(sine(3200, .1, .02) * .3, t + .005, .3 * g)
 mx = max(np.abs(L).max(), np.abs(R).max()); L, R = L / mx * .8, R / mx * .8
 fd = int(.6 * SR); L[-fd:] *= np.linspace(1, 0, fd); R[-fd:] *= np.linspace(1, 0, fd)
 d = (np.stack([L, R], 1) * 32767).astype(np.int16)

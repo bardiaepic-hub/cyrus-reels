@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1F5A43}
+body{font-family:"Inter",sans-serif;color:#fff;position:relative;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+.disp{font-family:"Inter Display","Inter",sans-serif;font-weight:800;letter-spacing:-.05em}
+.ly{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 960px}
+.W{position:absolute;left:-400px;top:-200px;width:1880px;height:2320px;overflow:visible}
+svg.full{position:absolute;left:0;top:0}
+.lab{position:absolute;padding:10px 28px 14px;border-radius:24px;background:#fff;color:#1b1f22;font-weight:800;font-size:48px;opacity:0;z-index:12;white-space:nowrap;letter-spacing:-.02em;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.bub{position:absolute;background:#fff;color:#1b1f22;border-radius:40px;font-weight:800;letter-spacing:-.03em;padding:24px 36px 28px;font-size:62px;line-height:1.06;opacity:0;z-index:16;box-shadow:0 20px 50px rgba(0,0,0,.35);white-space:nowrap}
+.stamp{position:absolute;padding:14px 30px 22px;border:10px solid #E5484D;border-radius:22px;background:#fff;color:#E5484D;font-size:74px;line-height:1;opacity:0;z-index:17;white-space:nowrap}
+#veil{position:absolute;inset:0;z-index:14;opacity:0;backdrop-filter:blur(16px);background:radial-gradient(ellipse at 50% 50%,rgba(40,14,34,.25),rgba(24,8,24,.72))}
+#light{position:absolute;inset:0;z-index:5;mix-blend-mode:screen}
+#shade{position:absolute;inset:0;z-index:6}
+#vig{position:absolute;inset:0;z-index:13;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 50%,rgba(4,12,16,.5))}
+#cap{left:60px;top:220px;width:860px;font-weight:800;font-size:64px;line-height:1.06;letter-spacing:-.035em;color:#fff;z-index:20;text-wrap:balance}
+#cap span{color:#45D9D1}#cap span.r{color:#FF8A94}
+#cap em{font-style:normal;background:rgba(11,13,14,.88);padding:4px 20px 8px;border-radius:16px;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.28}
+#HT{inset:0;z-index:18;background:linear-gradient(180deg,rgba(8,20,16,.92),rgba(8,20,16,.55) 26%,rgba(8,20,16,0) 37%)}
+#hk1{left:56px;top:212px;font-size:124px;line-height:.94;color:#fff;white-space:nowrap;text-shadow:0 8px 40px rgba(0,0,0,.6)}
+#hk2{left:50px;top:372px;padding:8px 40px 26px 32px;background:#E5484D;color:#fff;border-radius:34px;font-size:124px;line-height:.94;white-space:nowrap;box-shadow:0 26px 60px rgba(0,0,0,.45);transform-origin:0 50%}
+#rh{left:60px;top:236px;width:900px;font-size:150px;line-height:.92;color:#fff;z-index:19;opacity:0;text-shadow:0 10px 50px rgba(0,0,0,.7)}
+#iris{z-index:22}
+#E{inset:0;background:#0B0D0E;clip-path:inset(100% 0 0 0);border-top:14px solid #45D9D1;z-index:30}
+#ep{left:60px;top:226px;width:940px;font-size:88px;line-height:.95;color:#45D9D1}
+#ep2{left:64px;top:416px;width:860px;font-size:92px;line-height:.98;color:#fff}
+#elogo{left:360px;top:1180px;width:360px}
+#e3{left:150px;width:780px;top:1355px;height:106px;border-radius:99px;background:#45D9D1;color:#07090A;font-weight:800;font-size:44px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center}
+#e4{left:60px;width:960px;text-align:center;top:1476px;font-weight:800;font-size:44px;color:#fff;letter-spacing:-.02em}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs id="GD"></defs></svg>
+<div class="ly" id="lB"><svg class="W" id="sB" viewBox="-400 -200 1880 2320"></svg></div>
+<div class="ly" id="lG"><svg class="W" id="sG" viewBox="-400 -200 1880 2320"></svg></div>
+<div class="ly" id="lM"><svg class="W" id="sM" viewBox="-400 -200 1880 2320"></svg></div>
+<div class="ly" id="lF" style="filter:blur(9px)"><svg class="W" id="sF" viewBox="-400 -200 1880 2320"></svg></div>
+<div id="light"></div><div id="shade"></div>
+<svg class="full" id="air" width="1080" height="1920" style="z-index:7"></svg>
+<div id="vig"></div><div id="veil"></div>
+<svg class="full" id="ov" width="1080" height="1920" style="z-index:15"></svg>
+<div class="lab" id="nt" style="left:80px;top:1440px;background:#1F5A43;color:#F4EBD6;font-size:56px">Hugh</div>
+<div class="lab" id="nv" style="left:80px;top:1440px;background:#16181B;color:#F2C14E;font-size:56px">The Big Cheese</div>
+<div class="lab" id="nc" style="left:80px;top:1440px;background:#fff;color:#D63A3F;font-size:60px">Orders today: 0</div>
+<div class="lab" id="nd" style="left:80px;top:1440px;background:#F4EBD6;color:#1F5A43;font-size:60px">23 December</div>
+<div class="stamp disp" id="st1" style="left:70px;top:440px">His window.<br>Their orders.</div>
+<div class="abs" id="HT"><div class="abs disp" id="hk1">Scan for cheese.</div><div class="abs disp" id="hk2">Page not found.</div></div>
+<div class="abs disp" id="rh">And then it got worse.</div>
+<div class="abs" id="cap"></div>
+<svg class="full" id="wipe" width="1080" height="1920" style="z-index:22"></svg>
+<div class="abs" id="E">
+  <div class="abs disp" id="ep">Know someone with a&nbsp;QR&nbsp;code?</div><div class="abs disp" id="ep2">Send them this.</div>
+  <svg class="abs" id="eS" width="1080" height="520" viewBox="0 0 1080 580" style="left:0;top:600px"></svg>
+  <img class="abs" id="elogo" src="../../brand/logo-light.svg">
+  <div class="abs" id="e3">Follow for more stories</div><div class="abs" id="e4">@cyrusdigital</div>
+</div>
+<script src="people.js"></script>
+<script src="art.js"></script>
+<script src="sets.js"></script>
+<script>
+/*SS*/let SS=[[0.3, 1.272], [2.635, 3.851], [5.817, 7.508, 8.167, 8.99], [10.192, 11.671], [13.17, 14.463], [16.539, 17.578, 18.28], [20.518], [22.176, 23.857], [26.185], [27.585, 29.516], [32.363], [34.849, 36.424, 37.3], [38.596, 40.002], [41.252]];
+let PT=[[0.3, 1.008], [1.272, 2.239], [2.635, 3.587], [3.851, 5.377], [5.817, 7.288], [7.508, 7.991], [8.167, 8.814], [8.99, 9.752], [10.192, 11.407], [11.671, 12.686], [13.17, 14.199], [14.463, 16.099], [16.539, 17.402], [17.578, 18.104], [18.28, 20.034], [20.518, 21.692], [22.176, 23.593], [23.857, 25.789], [26.185, 27.101], [27.585, 29.252], [29.516, 30.157], [30.333, 31.923], [32.363, 34.409], [34.849, 36.204], [36.424, 37.08], [37.3, 38.112], [38.596, 39.738], [40.002, 40.812], [41.252, 42.668]];
+let VEND=42.668;/*SE*/
+</script>
+<script src="scenes.js"></script>
+</body></html>
