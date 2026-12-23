@@ -1,0 +1,111 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "This is Hugh. He sells cheese.",
+   "exaggeration": 0.6,
+   "pause": 0.4
+  },
+  {
+   "text": "Two days to Christmas. And not one order.",
+   "exaggeration": 0.62,
+   "pause": 0.45
+  },
+  {
+   "text": "His QR code's on everything. The window, the flyers, even his apron.",
+   "exaggeration": 0.62,
+   "pause": 0.45
+  },
+  {
+   "text": "So he scans it himself. Page not found.",
+   "exaggeration": 0.78,
+   "pause": 0.55
+  },
+  {
+   "text": "He changed his website. The code still points at the old one.",
+   "exaggeration": 0.6,
+   "pause": 0.4
+  },
+  {
+   "text": "So people scan, get nothing, and order from The Big Cheese instead.",
+   "exaggeration": 0.65,
+   "pause": 0.5
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.8,
+   "pause": 0.45
+  },
+  {
+   "text": "The Big Cheese owner pops over. And sticks his own code on Hugh's window.",
+   "exaggeration": 0.68,
+   "pause": 0.4
+  },
+  {
+   "text": "Just helping, mate.",
+   "exaggeration": 0.78,
+   "pause": 0.55
+  },
+  {
+   "text": "That night, Hugh sorts it. New codes, straight to a proper order page.",
+   "exaggeration": 0.58,
+   "pause": 0.45
+  },
+  {
+   "text": "Next morning, the orders won't stop.",
+   "exaggeration": 0.65,
+   "pause": 0.45
+  },
+  {
+   "text": "So Hugh pops over the road. With a sticker. Just helping, mate.",
+   "exaggeration": 0.8,
+   "pause": 0.6
+  },
+  {
+   "text": "Printed a QR code? Scan it yourself.",
+   "exaggeration": 0.62,
+   "pause": 0.4
+  },
+  {
+   "text": "Follow Cyrus Digital.",
+   "exaggeration": 0.6,
+   "pause": 0.6
+  },
+  {
+   "text": "His QR code's on everything. The window, the flyers, even his apron.",
+   "exaggeration": 0.55,
+   "pause": 0.45
+  },
+  {
+   "text": "So he scans it himself. Page not found.",
+   "exaggeration": 0.65,
+   "pause": 0.5
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.7,
+   "pause": 0.45
+  },
+  {
+   "text": "Just helping, mate.",
+   "exaggeration": 0.65,
+   "pause": 0.5
+  },
+  {
+   "text": "So Hugh pops over the road. With a sticker. Just helping, mate.",
+   "exaggeration": 0.68,
+   "pause": 0.5
+  },
+  {
+   "text": "Printed a QR code? Scan it yourself.",
+   "exaggeration": 0.7,
+   "pause": 0.4
+  },
+  {
+   "text": "Follow Cyrus Digital.",
+   "exaggeration": 0.65,
+   "pause": 0.3
+  }
+ ]
+}
