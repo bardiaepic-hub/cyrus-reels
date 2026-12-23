@@ -21,12 +21,13 @@ def tina(loc,rotz=0,mood='happy',**k):
 def wrench(par,loc,rot=(0,0,0),s=1):
     w=empty(loc,par,rot=rot,s=s); m=gloss('#c3c9d2',.2); r=clay('#d8402f',.4,.3,.02); box((.16,.12,1.05),(0,0,0),r,w,.05); box((.2,.14,.5),(0,0,.66),m,w,.04); box((.46,.16,.16),(.1,0,.98),m,w,.05); box((.42,.16,.14),(.09,0,.66),m,w,.05); box((.12,.16,.12),(.27,0,.86),m,w,.03); return w
 def phone(par,loc,rot=(0,0,0),s=1):
-    p=empty(loc,par,rot=rot,s=s); box((2.2,.22,4.3),(0,0,0),gloss('#15171d',.2),p,.2,wob=0); box((1.98,.04,4.0),(0,-.11,0),emit('#eef6fb',.75),p,.12,wob=0); return p
+    p=empty(loc,par,rot=rot,s=s); box((2.2,.22,4.3),(0,0,0),gloss('#15171d',.2),p,.2,wob=0); box((1.98,.04,4.0),(0,-.11,0),emit('#cfe2ec',.42),p,.12,wob=0); return p
 def held(P,k,hd,off,f=1.0):
     p0=((-1 if k=='R' else 1)*.42*f,0,1.98); return P['arm'+k],tuple(h+o-q for h,o,q in zip(hd,off,p0))
-def T3(x,sz,loc,col,par,ext=.012,**k): return text(x,sz,loc,clay(col,.6,.15,0),par,font=FB,ext=ext,bev=.004,**k)
+def T3(x,sz,loc,col,par,ext=.006,**k):
+    o=text(x,sz,loc,emit(col,.25) if col!='#ffffff' else emit(col,1.0),par,font=FB,ext=ext,bev=0,**k); o.data.space_character=1.07; return o
 def adcard(par,z,k=1):
-    c=empty((0,-.16,z),par); box((1.8,.1,1.16),(0,0,0),clay('#ffffff',.5,.15,.02),c,.08,wob=.003); T3('Sponsored',.13,(-.47,-.06,.40),'#5a6068',c); T3("Tina's Plumbing",.205,(0,-.06,.15),'#1a4fb8',c); T3('Emergency plumber',.15,(0,-.06,-.1),'#20242a',c)
+    c=empty((0,-.16,z),par); box((1.8,.1,1.16),(0,0,0),emit('#ffffff',.8),c,.08,wob=.003); T3('Sponsored',.13,(-.47,-.06,.40),'#5a6068',c); T3("Tina's Plumbing",.205,(0,-.06,.15),'#1a4fb8',c); T3('Emergency plumber',.15,(0,-.06,-.1),'#20242a',c)
     box((1.2,.07,.27),(0,-.05,-.37),clay('#1aa6a0',.5,.2,0),c,.08,wob=0); T3('CALL NOW',.15,(0,-.10,-.37),'#ffffff',c); return c
 def board(loc,rotz=0,s=1,h0=2.5):
     B=empty(loc,rot=(0,0,rotz),s=s); dk=clay('#2b2f3d',.5,.5,0); gold=clay('#f0b43c',.4,.4,.05); bz=h0
@@ -39,7 +40,7 @@ def board(loc,rotz=0,s=1,h0=2.5):
     for x in (-3.9,3.9): box((.4,.55,5.7),(x,.1,bz+5.5),gold,B,.1)
     box((8.1,2.7,2.7),(0,-.75,bz+1.35),clay('#c4322c',.55,.5,.02),B,.14); box((8.3,2.9,.22),(0,-.75,bz+2.7),gold,B,.08); box((8.3,2.9,.22),(0,-.75,bz+.05),gold,B,.08)
     cr=clay('#fff4dc',.45,.3,.04); text('BIG BARRY',1.18,(0,-2.14,bz+1.75),cr,B,font=FB,ext=.09,bev=.03); text('PLUMBER',.72,(0,-2.14,bz+.75),clay('#ffd25a',.45,.3,.04),B,font=FB,ext=.07,bev=.025)
-    P=barry((0,-.62,bz-.35),0,'happy',s=1.95,arms={'R':[(-1.0,-.25,1.75),(-1.02,-.5,2.35)],'L':[(1.0,-.25,1.75),(1.02,-.5,2.35)]}); P['root'].parent=B
+    P=barry((0,-.30,bz-.35),0,'happy',s=1.95,arms={'R':[(-1.0,-.25,1.75),(-1.02,-.5,2.35)],'L':[(1.0,-.25,1.75),(1.02,-.5,2.35)]}); P['root'].parent=B
     for k in ('legL','legR'):
         for o in P[k].children: o.hide_render=True
     for i in range(5): x=-3+i*1.5; tube([(x,.1,bz+8.5),(x,-1.2,bz+8.95),(x,-1.7,bz+8.7)],.05,dk,B); ball(.16,(x,-1.75,bz+8.6),emit('#ffe6b0',3),B,wob=0)
@@ -89,7 +90,7 @@ def A(S):
         vs[0][0].location.x=-6+t*2.3; vs[1][0].location.x=6-t*1.9; look(P,.0,-.9*e(t,1.2,1.5)); blink(P,bl(t,1.15)); brows(P,.07*e(t,1.9,2.1)); cset(C,(1.3-1.3*x,-23.5+4*x,4.2+1.2*x),(0,0,6.9+.4*x),focus=(0,-1.5,8))
     return p
 def B_(S):
-    S(world='#86cdf2',ws=.85); street(); B,P=board((2.35,14,0),0,.74,5.3); [tree((x,12,0),1.5) for x in (-3.6,6.4)]
+    S(world='#86cdf2',ws=.85); street(); B,P=board((2.35,14,0),0,.74,5.3); [tree((x,12,0),1.5) for x in (-3.6,6.4)]; box((60,30,.3),(0,26.4,-.12),clay('#7fb35c',.9,1,.02,.5),None,.01,wob=0)
     b=barry((-.35,-.2,.1),.1,'smug',arms={'R':[(-1.0,-.3,1.5),(-.55,-.75,1.3)],'L':[(1.05,-.05,1.75),(1.12,-.3,2.45)]}); light('AREA',(-4,-6,6),700,'#fff0d8',3,(0,0,2.6)); light('AREA',(4,3,6),420,'#bfe0ff',3,(0,0,2.6))
     C=cam((.2,-8.8,2.6),(.3,0,3.4),40,(-.3,-.7,2.9),4)
     def p(t):
@@ -109,7 +110,7 @@ def C_(S):
 def D(S):
     S(world='#ffd9a0',ws=.8); street(); blocks(True,14); N,wh=van((1.0,4.2,-.15),.0,'#f2bd2c','TINA',.95); 
     n=tina((-.35,.2,.1),.08,'happy',arms={'R':[(-.85,-.1,1.55),(-.75,-.55,2.05)],'L':[(.82,-.3,1.5),(.6,-.85,1.7)]}); w=wrench(*held(n,'R',(-.75,-.55,2.05),(-.02,-.2,.25),.95),(0,-.15,0),1.05)
-    ph=phone(None,(.98,-1.9,-4),(-.12,.06,-.14),.57); T3('plumber near me',.17,(0,-.15,1.55),'#20242a',ph); box((1.75,.05,.36),(0,-.12,1.55),clay('#dfe6ea',.5,.1,0),ph,.12,wob=0); ac=adcard(ph,.62,1); [box((1.7,.05,.13),(0,-.13,-.35-.32*i),clay('#cfd8dd',.5,.1,0),ph,.04,wob=0) for i in range(5)]
+    ph=phone(None,(.98,-1.9,-4),(-.12,.06,-.14),.57); T3('plumber near me',.17,(0,-.15,1.55),'#20242a',ph); box((1.75,.05,.36),(0,-.12,1.55),emit('#ffffff',.8),ph,.12,wob=0); ac=adcard(ph,.62,1); [box((1.7,.05,.13),(0,-.13,-.35-.32*i),emit('#ffffff',.55),ph,.04,wob=0) for i in range(5)]
     light('AREA',(-4,-6,6),650,'#fff0d8',3,(0,0,2.6)); light('AREA',(4,3,6),420,'#ffc58a',3,(0,0,2.6)); C=cam((0,-8.6,2.9),(0,0,3.0),40,(-.3,-.6,2.9),3.5)
     def p(t):
         x=frac('D',t); a=L("Just a little Google ad."); q=pop(t,a-.05,.45); ph.location.z=-3+4.95*min(1.05,q); s=1+.10*math.sin(max(0,min(1,(t-a-.45)/.3))*pi); ac.scale=(s,s,s); nb=L("No billboard."); k=e(t,nb,nb+.2)*(1-e(t,a-.1,a+.1)); 
@@ -147,7 +148,7 @@ def G(S):
     return p
 def H(S):
     S(world='#0f4a4a',ws=.6); box((40,.3,30),(0,4,8),clay('#1aa6a0',.8,.6,0),None,.01,wob=0); ph=phone(None,(0,0,2.55),(-.05,0,0),1.12)
-    box((1.8,.08,.42),(0,-.13,1.5),clay('#ffffff',.5,.1,0),ph,.16,wob=0); full='emergency plumber near me'; tx=T3(full,.132,(0,-.18,1.5),'#20242a',ph); ac=adcard(ph,.62,1); gr=[box((1.75,.06,.42),(0,-.13,-.45-.58*i),clay('#cfd8dd',.5,.1,0),ph,.06,wob=0) for i in range(3)]
+    box((1.8,.08,.42),(0,-.13,1.5),emit('#ffffff',.8),ph,.16,wob=0); full='emergency plumber near me'; tx=T3(full,.128,(0,-.18,1.5),'#20242a',ph); ac=adcard(ph,.62,1); gr=[box((1.75,.06,.42),(0,-.13,-.45-.58*i),emit('#ffffff',.55),ph,.06,wob=0) for i in range(3)]
     n=tina((0,.35,.7),0,'happy',s=.86,arms={'R':[(-.9,-.1,1.9),(-1.0,-.35,2.6)],'L':[(.9,-.1,1.9),(1.0,-.35,2.6)]}); w=wrench(n['handR'],(0,-.16,-.25),(2.6,0,0),1); sts=[star(.16,(0,0,-9),clay('#f5b82e',.3,.2,.05)) for i in range(12)]
     light('AREA',(-3.5,-6,6),560,'#fff0d8',3,(0,0,3)); light('AREA',(4,1,6),420,'#45D9D1',2,(0,0,3)); C=cam((0,-8.6,3),(0,0,3.3),40,(0,-.3,3),3); a=L("Emergency plumber, near me."); b=L("And up pops Tina.")
     def p(t):
@@ -208,7 +209,7 @@ def M(S):
     return p
 def N(S):
     S(world='#0e2f36',ws=.5); box((40,40,.2),(0,0,-.1),clay('#0f4a4a',.6,.6,0),None,.01,wob=0); box((40,.3,30),(0,7,10),clay('#0c3a3d',.8,.6,0),None,.01,wob=0)
-    n=tina((-1.0,0,0),.12,'happy',arms={'L':[(.85,-.4,1.45),(.72,-1.0,1.5)]}); b=barry((1.12,.35,0),-.15,'happy',arms={'R':[(-1.0,-.05,1.5),(-.85,-.4,1.15)]},s=.97); mp=phone(*held(n,'L',(.72,-1.0,1.5),(.12,-.32,.35),.95),(-.05,.06,-.08),.32); adcard(mp,.3); [box((1.7,.05,.2),(0,-.13,-.65-.4*i),clay('#cfd8dd',.5,.1,0),mp,.04,wob=0) for i in range(3)]
+    n=tina((-1.0,0,0),.12,'happy',arms={'L':[(.85,-.4,1.45),(.72,-1.0,1.5)]}); b=barry((1.12,.35,0),-.15,'happy',arms={'R':[(-1.0,-.05,1.5),(-.85,-.4,1.15)]},s=.97); mp=phone(*held(n,'L',(.72,-1.0,1.5),(.12,-.32,.35),.95),(-.05,.06,-.08),.32); adcard(mp,.3); [box((1.7,.05,.2),(0,-.13,-.65-.4*i),emit('#ffffff',.55),mp,.04,wob=0) for i in range(3)]
     bk=empty((0,-.1,-.6),b['handR']); lathe([(0,0),(.26,0),(.34,.5),(.32,.5),(.24,.05),(0,.05)],clay('#8f98a5',.35,.3,0),bk,(0,0,-.1)); 
     light('AREA',(-3.5,-7,6),900,'#ffe6c8',3,(0,0,2)); light('AREA',(4,3,6),750,'#45D9D1',2,(0,0,2.6)); light('AREA',(-4.5,3,5),260,'#ffb870',2,(0,0,2.6)); C=cam((.1,-9.6,2.3),(.1,0,1.72),38,(0,-.5,2.6),4)
     def p(t):
