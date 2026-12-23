@@ -1,0 +1,41 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "This is Hugh. He sells cheese.",
+   "exaggeration": 0.55,
+   "pause": 0.4
+  },
+  {
+   "text": "His QR code's on everything.",
+   "exaggeration": 0.55,
+   "pause": 0.45
+  },
+  {
+   "text": "His QR code is on everything.",
+   "exaggeration": 0.6,
+   "pause": 0.45
+  },
+  {
+   "text": "That night, Hugh sorts it.",
+   "exaggeration": 0.6,
+   "pause": 0.45
+  },
+  {
+   "text": "New codes, straight to a proper order page.",
+   "exaggeration": 0.58,
+   "pause": 0.45
+  },
+  {
+   "text": "His QR code's on everything.",
+   "exaggeration": 0.65,
+   "pause": 0.45
+  },
+  {
+   "text": "That night, Hugh sorts it.",
+   "exaggeration": 0.5,
+   "pause": 0.4
+  }
+ ]
+}
