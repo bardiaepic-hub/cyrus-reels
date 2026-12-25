@@ -15,7 +15,7 @@ Watch the two approved reels first (pull stills): reels/clay-hassan.mp4 and reel
 
 ## Story bank (cross off when used)
 - [x] Hassan and Karim (CARD)  - [x] The billboard (ADS)
-- [ ] The wedding (SITE): a florist finds her own sister booked someone else. "I looked you up. I thought you'd closed down."
+- [x] The wedding (SITE): a florist finds her own sister booked someone else. "I looked you up. I thought you'd closed down."
 - [ ] The name thief (ADS): a barber's mum googles his shop, the top result is his rival paying to show for his name. She sends her son a selfie from the rival's chair. Suits a moody night look.
 - [ ] The critic (SITE): a food critic is starving outside a tiny restaurant. Its site is broken on his phone. He walks next door and gives them five stars.
 - [ ] The 2am customer (SITE): two dog groomers, one takes bookings at night, the other says call 9 to 5.

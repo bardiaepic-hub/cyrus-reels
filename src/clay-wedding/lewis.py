@@ -13,4 +13,10 @@ assert sum(s[1] for s in S)==len(w),(sum(s[1] for s in S),len(w)); f=[];i=0
 for c,n,g in S: f.append((c,w[i][1],w[i+n-1][2])); i+=n
 x,ch=lay.split('clay-wedding',f); T=1.06; t=.12; pl=[];out=[]
 for (c,a,b),(_,_,g) in zip(ch,S): pl.append((a,b,T,t)); e=t+(b-a)/T; out.append([c,round(t,3),round(e,3)]); print(f"{c:42s} raw {a:.2f}-{b:.2f} -> {t:.2f}-{e:.2f}"); t=e+g
+import os,numpy as np
+if os.environ.get('RETAKE'):   # one line from tts/out/clay-wedding-b.wav (RETAKE="start,end" in that file), same start, so the picture stays in sync
+    LINE="Into the shop that closed down."; ra,rb=[float(v) for v in os.environ['RETAKE'].split(',')]; xb=lay.load('tts/out/clay-wedding-b.wav')
+    off=len(x)/lay.SR+1.0; x=np.concatenate([x,np.zeros(lay.SR),xb*1.35])
+    j=[c for c,_,_ in ch].index(LINE); a0,b0,T0,at=pl[j]; T2=min(1.1,max(.97,(rb-ra)/((b0-a0)/T0))); print(f'retake {ra:.2f}-{rb:.2f} tempo {T2:.3f}, ends {at+(rb-ra)/T2:.2f} (was {at+(b0-a0)/T0:.2f})')
+    pl[j]=(ra+off,rb+off,T2,at)
 D=round(out[-1][2]+1.0+.2,2); lay.build(x,pl,'src/clay-wedding/vo.wav',D); json.dump({"lines":out,"end":out[-1][2]},open('src/clay-wedding/timing.json','w'),indent=0); print(D)
