@@ -1,0 +1,21 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.4,
+ "lines": [
+  {
+   "text": "Into the shop that closed down.",
+   "exaggeration": 0.7,
+   "pause": 0.8
+  },
+  {
+   "text": "Into the shop that closed down.",
+   "exaggeration": 0.62,
+   "pause": 0.8
+  },
+  {
+   "text": "Into the shop that closed down.",
+   "exaggeration": 0.76,
+   "pause": 0.5
+  }
+ ]
+}
