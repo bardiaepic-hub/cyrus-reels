@@ -1,0 +1,86 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.4,
+ "lines": [
+  {
+   "text": "Her own sister's getting married. With a different florist.",
+   "exaggeration": 0.78,
+   "pause": 0.4
+  },
+  {
+   "text": "This is Mel. She does wedding flowers.",
+   "exaggeration": 0.62,
+   "pause": 0.35
+  },
+  {
+   "text": "She's growing peonies for the wedding. In secret.",
+   "exaggeration": 0.66,
+   "pause": 0.4
+  },
+  {
+   "text": "Then the invite arrives. Flowers by Bloom and Co.",
+   "exaggeration": 0.72,
+   "pause": 0.45
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.82,
+   "pause": 0.4
+  },
+  {
+   "text": "She rings her sister. Why didn't you ask me?",
+   "exaggeration": 0.7,
+   "pause": 0.35
+  },
+  {
+   "text": "I looked you up. I thought you'd closed down.",
+   "exaggeration": 0.75,
+   "pause": 0.5
+  },
+  {
+   "text": "So she checks her website. Closed for Christmas. Back soon.",
+   "exaggeration": 0.7,
+   "pause": 0.35
+  },
+  {
+   "text": "That was six Christmases ago.",
+   "exaggeration": 0.8,
+   "pause": 0.5
+  },
+  {
+   "text": "That night, she fixes it. Fresh photos. Open today.",
+   "exaggeration": 0.66,
+   "pause": 0.45
+  },
+  {
+   "text": "Then, on the big day, Bloom and Co panics.",
+   "exaggeration": 0.72,
+   "pause": 0.3
+  },
+  {
+   "text": "The bride wants peonies. They've got none.",
+   "exaggeration": 0.7,
+   "pause": 0.4
+  },
+  {
+   "text": "So the owner walks over. Into the shop that closed down.",
+   "exaggeration": 0.74,
+   "pause": 0.35
+  },
+  {
+   "text": "And buys every last one.",
+   "exaggeration": 0.78,
+   "pause": 0.6
+  },
+  {
+   "text": "Does your website look closed?",
+   "exaggeration": 0.66,
+   "pause": 0.3
+  },
+  {
+   "text": "Comment site, and I'll DM you how to get started.",
+   "exaggeration": 0.66,
+   "pause": 0.2
+  }
+ ]
+}
