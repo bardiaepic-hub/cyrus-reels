@@ -1,7 +1,7 @@
 # clay-namethief: captions + end card + light grade over clay.mp4, muxed with mix.wav. usage: finish.py out.mp4 [--frames t,t dir]
 import json,sys,subprocess,numpy as np,os,asyncio
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
-W,H,FPS,DUR=1080,1920,24,44.25
+W,H,FPS,DUR=1080,1920,24,43.75
 FT='font.ttf'; WH='#FFFFFF'; T='#45D9D1'; R='#FF7A6E'; G='#FFC93C'
 TL=json.load(open('timing.json'))['lines']; t0={o[0]:o[1] for o in TL}; t1={o[0]:o[2] for o in TL}
 def L(k): return t0[k]

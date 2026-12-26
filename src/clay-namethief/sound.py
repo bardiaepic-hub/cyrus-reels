@@ -44,7 +44,7 @@ q=L("Top result?"); chord(q-.05,(62,66,69,73),.12,1.2); add(M,ep(86,1.2),q+.2,.0
 W=[36,39,41,42,43,42,41,39]
 for i in range(int((S['F']-L("An ad for Ray's, across the road."))/(B*.5))): t=L("An ad for Ray's, across the road.")+i*B*.5; add(M,pluck(m(W[i%8]),.4,.35,.99),t,.45); add(M,snap(),t+B*.25,.08,.3)
 # F: it got worse, low drone, falling eps
-x=T(S['G']-S['F']); d=len(x)/SR; add(M,(np.sin(2*np.pi*32.7*x)+.5*np.sin(2*np.pi*34.6*x)+.3*np.sin(2*np.pi*65.4*x))*np.minimum(1,x/.08)*np.minimum(1,(d-x)/.2),S['F'],.3)
+x=T(S['G']-S['F']); d=len(x)/SR; add(M,(np.sin(2*np.pi*32.7*x)+.5*np.sin(2*np.pi*34.6*x)+.3*np.sin(2*np.pi*65.4*x))*np.minimum(1,x/.08)*np.minimum(1,(d-x)/.2),S['F'],.13)
 for i in range(9): add(M,ep(72-i*2,.4),S['F']+.3+i*.16,.06+.01*i)
 # G H: in Ray's chair, cheesy lounge groove in Cm, then a stop on "Where are you?"
 groove(S['G'],L("Where are you?")-.05,['Cm7','Ab7','Fm7','G7'],.8)
@@ -79,7 +79,7 @@ g0=L("So she googles Leon's Barbers.")+.1
 for i in range(12): add(X,key(),g0+i*.11,.25,rng.uniform(-.3,.3))
 q=L("Top result?"); add(X,popp(520),q+.25,.3); add(X,popp(400),L("An ad for Ray's, across the road.")+.05,.3); add(X,boing(240,.4),L("An ad for Ray's, across the road.")+.08,.12,.4)
 tp=L("Mum taps the first thing she sees.")+.9; add(X,popp(700),tp,.35); add(X,popp(760),tp+.45,.3); add(X,ding(2093,.4),tp+.05,.06)
-f0=S['F']; add(X,whoo(.35,200,2500),f0+.1,.4); add(X,thud(),f0+.5,.8); add(X,neonbuzz(S['G']-f0-.6),f0+.6,.12,.3)
+f0=S['F']; add(X,whoo(.35,200,2500),f0+.1,.4); add(X,thud(),f0+.45,.4); add(X,neonbuzz(S['G']-f0-.6),f0+.6,.05,.3)
 s1=L("Leon gets a selfie.")+.35; add(X,shutter(),s1,.6); add(X,ding(2637,.5),s1+.05,.06)
 add(X,clip(1.4),L("Mum, in Ray's chair."),.05,.4)
 add(X,ding(1760,.4),S['H']+.1,.12,-.3); h=L("Where are you?"); add(X,slide(900,200,.5),h,.08); add(X,clatter(),h+.4,.4,-.2)
