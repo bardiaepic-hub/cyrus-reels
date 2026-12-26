@@ -1,0 +1,81 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.4,
+ "lines": [
+  {
+   "text": "His own mum got a haircut. At his rival's.",
+   "exaggeration": 0.78,
+   "pause": 0.4
+  },
+  {
+   "text": "This is Leon. He's a barber.",
+   "exaggeration": 0.62,
+   "pause": 0.35
+  },
+  {
+   "text": "His mum fancies a trim. So she googles Leon's Barbers.",
+   "exaggeration": 0.66,
+   "pause": 0.35
+  },
+  {
+   "text": "Top result? An ad for Ray's, across the road.",
+   "exaggeration": 0.72,
+   "pause": 0.35
+  },
+  {
+   "text": "Mum taps the first thing she sees.",
+   "exaggeration": 0.68,
+   "pause": 0.45
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.82,
+   "pause": 0.4
+  },
+  {
+   "text": "Leon gets a selfie. Mum, in Ray's chair.",
+   "exaggeration": 0.72,
+   "pause": 0.35
+  },
+  {
+   "text": "Lovely new shop, son. Where are you?",
+   "exaggeration": 0.78,
+   "pause": 0.5
+  },
+  {
+   "text": "Ray pays to pop up whenever anyone searches for Leon.",
+   "exaggeration": 0.68,
+   "pause": 0.45
+  },
+  {
+   "text": "That night, Leon sorts it. His own ad, on his own name.",
+   "exaggeration": 0.66,
+   "pause": 0.45
+  },
+  {
+   "text": "Next morning, Mum searches again. There's Leon, right at the top.",
+   "exaggeration": 0.68,
+   "pause": 0.4
+  },
+  {
+   "text": "She's straight in. Can you fix what Ray did?",
+   "exaggeration": 0.75,
+   "pause": 0.4
+  },
+  {
+   "text": "And this time, the selfie goes to Ray.",
+   "exaggeration": 0.78,
+   "pause": 0.6
+  },
+  {
+   "text": "Searched your own name lately?",
+   "exaggeration": 0.66,
+   "pause": 0.3
+  },
+  {
+   "text": "Comment ads, and I'll DM you how to get started.",
+   "exaggeration": 0.66,
+   "pause": 0.2
+  }
+ ]
+}
