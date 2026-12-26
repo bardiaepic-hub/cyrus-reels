@@ -16,9 +16,12 @@ Watch the two approved reels first (pull stills): reels/clay-hassan.mp4 and reel
 ## Story bank (cross off when used)
 - [x] Hassan and Karim (CARD)  - [x] The billboard (ADS)
 - [x] The wedding (SITE): a florist finds her own sister booked someone else. "I looked you up. I thought you'd closed down."
-- [ ] The name thief (ADS): a barber's mum googles his shop, the top result is his rival paying to show for his name. She sends her son a selfie from the rival's chair. Suits a moody night look.
+- [x] The name thief (ADS): a barber's mum googles his shop, the top result is his rival paying to show for his name. She sends her son a selfie from the rival's chair. Suits a moody night look.
 - [ ] The critic (SITE): a food critic is starving outside a tiny restaurant. Its site is broken on his phone. He walks next door and gives them five stars.
 - [ ] The 2am customer (SITE): two dog groomers, one takes bookings at night, the other says call 9 to 5.
+- [ ] The 3am lockout (ADS): a locksmith's own neighbour gets locked out at night, googles a locksmith and a van from miles away turns up while he sleeps next door. Payoff: once he runs his own ad, the first late call is the rival, locked out of his own van.
+- [ ] The cake nobody reviewed (CARD): a baker's regulars love her but she has four reviews, the shiny place opposite hands every customer a little tap card. Payoff: her own nan taps her new card and leaves her first review in a year.
+- [ ] The ghost dish (SITE): a cafe's old website still lists a dish they stopped making years ago, and a food blogger with a huge following turns up just for it. Payoff: they make it one last time, he loves it, and it goes back on a site that's finally up to date.
 Add three new ideas whenever fewer than three are left.
 
 ## Steps (NAME = clay-<short-name>, folder src/NAME)
