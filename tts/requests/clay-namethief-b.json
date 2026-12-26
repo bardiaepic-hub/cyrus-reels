@@ -1,0 +1,36 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.4,
+ "lines": [
+  {
+   "text": "His own mum got a haircut. At his rival's.",
+   "exaggeration": 0.72,
+   "pause": 0.9
+  },
+  {
+   "text": "His own mum got a haircut. At his rival's.",
+   "exaggeration": 0.62,
+   "pause": 0.9
+  },
+  {
+   "text": "His own mum got a haircut. At his rival's.",
+   "exaggeration": 0.8,
+   "pause": 0.9
+  },
+  {
+   "text": "Lovely new shop, son. Where are you?",
+   "exaggeration": 0.7,
+   "pause": 0.9
+  },
+  {
+   "text": "Lovely new shop, son. Where are you?",
+   "exaggeration": 0.6,
+   "pause": 0.9
+  },
+  {
+   "text": "Lovely new shop, son. Where are you?",
+   "exaggeration": 0.78,
+   "pause": 0.5
+  }
+ ]
+}
