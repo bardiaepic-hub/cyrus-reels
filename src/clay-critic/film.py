@@ -4,7 +4,8 @@ import film as HF, claylib as CL
 from film import *
 FB=HF.FB; HERE=os.path.dirname(os.path.abspath(__file__))
 TL={o[0]:o[1:] for o in json.load(open(HERE+'/timing.json'))['lines']}; HF.TL=TL
-def L(x): return TL[x][0]
+RC={"So Clive books. Clive eats.":23.528}   # the render was made before the retake start of this line moved .24s earlier
+def L(x): return RC.get(x,TL[x][0])
 def Z(x): return TL[x][1]
 BL=[("A",None),("B","This is Nina."),("C","This is Clive."),("D","Hungry, he checks her website on his phone."),("E","The menu's sideways."),("F","He pinches. He scrolls."),("G","And then it got worse."),
  ("H","Next door's Frank's Grill."),("I","So Clive books. Clive eats."),("J","His first five stars ever."),("K","That night, Nina sorts it."),("Lx","Next week, Clive's back."),("M","He gives Nina six stars."),("O","Does your website work on a phone?")]

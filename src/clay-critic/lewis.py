@@ -20,6 +20,8 @@ if os.environ.get('RETAKE'):
     xb=lay.load(f'tts/out/{N}-b.wav').copy(); off=len(x)/lay.SR+1.0; x=np.concatenate([x,np.zeros(lay.SR),xb*float(os.environ.get('RGAIN','1.0'))])
     for spec in os.environ['RETAKE'].split(';'):
         j,ab=spec.split(':'); a,b=[float(v) for v in ab.split(',')]; pl[int(j)]=[a+off,b+off,T]; print('retake chunk',S[int(j)][0])
+for k,v in json.loads(os.environ.get('TEMPOS','{}')).items(): pl[int(k)][2]=v
+GP=json.loads(os.environ.get('GAPS','{}')); S=[(c,n,GP.get(str(j),g)) for j,(c,n,g) in enumerate(S)]
 t=.12; P=[];out=[]
 for (c,_,_),(a,b,tp),(_,_,g) in zip(ch,pl,S): P.append((a,b,tp,t)); e=t+(b-a)/tp; out.append([c,round(t,3),round(e,3)]); print(f"{c:42s} raw {a:.2f}-{b:.2f} -> {t:.2f}-{e:.2f}"); t=e+g
 D=round(out[-1][2]+1.0+.2,2); lay.build(x,P,f'src/{N}/vo.wav',D); json.dump({"lines":out,"end":out[-1][2]},open(f'src/{N}/timing.json','w'),indent=0); print(D)

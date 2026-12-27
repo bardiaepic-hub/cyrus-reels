@@ -5,9 +5,11 @@ import math
 W,H,FPS=1080,1920,24; DUR=math.ceil((json.load(open('timing.json'))['end']+1.0)*12)/12
 FT='font.ttf'; WH='#FFFFFF'; T='#45D9D1'; R='#FF7A6E'; G='#FFC93C'
 TL=json.load(open('timing.json'))['lines']; t0={o[0]:o[1] for o in TL}; t1={o[0]:o[2] for o in TL}
+RC={"So Clive books. Clive eats.":23.528}   # shot cut as rendered (see film.py)
 def L(k): return t0[k]
+def LC(k): return RC.get(k,t0[k])
 import math
-CUT=[math.floor((L(k)-.12)*12)/12 for k in ("This is Nina.","This is Clive.","Hungry, he checks her website on his phone.","The menu's sideways.","He pinches. He scrolls.","And then it got worse.","Next door's Frank's Grill.","So Clive books. Clive eats.","His first five stars ever.","That night, Nina sorts it.","Next week, Clive's back.","He gives Nina six stars.","Does your website work on a phone?")]; NS=CUT[-1]
+CUT=[math.floor((LC(k)-.12)*12)/12 for k in ("This is Nina.","This is Clive.","Hungry, he checks her website on his phone.","The menu's sideways.","He pinches. He scrolls.","And then it got worse.","Next door's Frank's Grill.","So Clive books. Clive eats.","His first five stars ever.","That night, Nina sorts it.","Next week, Clive's back.","He gives Nina six stars.","Does your website work on a phone?")]; NS=CUT[-1]
 def q(k,l,s): return (L(k),l,s)
 C=[(0,[[("A top ",WH),("food critic",G)],[("was ",WH),("starving.",R)]],112),q("Right outside her restaurant.",[[("Right outside",WH)],[("her ",WH),("restaurant.",G)]],112),
 q("This is Nina.",[[("This is ",WH),("Nina.",G)]],118),q("Tiny place. Amazing pasta.",[[("Tiny place.",WH)],[("Amazing ",WH),("pasta.",G)]],112),
@@ -17,7 +19,7 @@ q("The menu's sideways.",[[("The menu's",WH)],[("sideways.",R)]],120),q("The tex
 q("He pinches. He scrolls.",[[("He pinches.",WH)],[("He scrolls.",WH)]],116),q("Back to the start.",[[("Back to the ",WH),("start.",R)]],112),
 q("And then it got worse.",[[("And then",WH)],[("it got ",WH),("worse.",R)]],116),
 q("Next door's Frank's Grill.",[[("Next door's",WH)],[("Frank's Grill.",R)]],116),q("Their site just works.",[[("Their site",WH)],[("just ",WH),("works.",R)]],116),
-q("So Clive books. Clive eats.",[[("So Clive books.",WH)],[("Clive eats.",WH)]],112),q("Clive gives Frank five stars.",[[("Clive gives ",WH),("Frank",R)],[("five stars.",G)]],108),
+(math.floor((LC("So Clive books. Clive eats.")-.12)*12)/12,[[("So Clive books.",WH)],[("Clive eats.",WH)]],112),q("Clive gives Frank five stars.",[[("Clive gives ",WH),("Frank",R)],[("five stars.",G)]],108),
 q("His first five stars ever.",[[("His first",WH)],[("five stars ",G),("ever.",WH)]],112),q("Front page.",[[("Front page.",R)]],124),
 q("That night, Nina sorts it.",[[("That night,",WH)],[("Nina ",WH),("sorts it.",T)]],112),q("Proper site, one tap to book.",[[("Proper site,",T)],[("one tap to book.",WH)]],108),
 q("Next week, Clive's back.",[[("Next week,",WH)],[("Clive's ",G),("back.",WH)]],116),q("One tap, and he's in.",[[("One tap,",T)],[("and he's in.",WH)]],116),

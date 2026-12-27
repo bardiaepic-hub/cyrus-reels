@@ -3,7 +3,7 @@ import re,json,math
 TLj=json.load(open('timing.json')); END=math.ceil((TLj['end']+1.0)*12)/12+.0
 src=open('../clay-hassan/sound.py').read(); head=src.split('B=60/112')[0].replace('DUR=47.9',f'DUR={END+.1:.2f}').replace('default_rng(5)','default_rng(73)'); exec(head)
 exec(src.split('# ---------------- effects\n')[1].split("add(X,whoo(.35),0,.35)")[0])
-TL={o[0]:o[1:] for o in TLj['lines']}; L=lambda k:TL[k][0]; E=lambda k:TL[k][1]
+TL={o[0]:o[1:] for o in TLj["lines"]}; L=lambda k:{"So Clive books. Clive eats.":23.528}.get(k,TL[k][0]); E=lambda k:TL[k][1]   # L: shot cut as rendered for the retake line
 S={n:(0 if k is None else math.floor((L(k)-.12)*12)/12) for n,k in [("A",None),("B","This is Nina."),("C","This is Clive."),("D","Hungry, he checks her website on his phone."),("E","The menu's sideways."),("F","He pinches. He scrolls."),("G","And then it got worse."),
  ("H","Next door's Frank's Grill."),("I","So Clive books. Clive eats."),("J","His first five stars ever."),("K","That night, Nina sorts it."),("Lx","Next week, Clive's back."),("M","He gives Nina six stars."),("O","Does your website work on a phone?")]}
 B=60/168   # one beat of the waltz (3 to a bar)
