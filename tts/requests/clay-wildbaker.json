@@ -1,0 +1,81 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.4,
+ "lines": [
+  {
+   "text": "The wild baker. Up since four. And still, not one customer.",
+   "exaggeration": 0.6,
+   "pause": 0.5
+  },
+  {
+   "text": "To attract a customer, he performs his display.",
+   "exaggeration": 0.52,
+   "pause": 0.4
+  },
+  {
+   "text": "First, the flour cloud. Then, the bun toss.",
+   "exaggeration": 0.58,
+   "pause": 0.5
+  },
+  {
+   "text": "But the customer does not look up. It only looks down.",
+   "exaggeration": 0.55,
+   "pause": 0.45
+  },
+  {
+   "text": "Heads lowered, the herd grazes on its phones.",
+   "exaggeration": 0.5,
+   "pause": 0.55
+  },
+  {
+   "text": "Now, a desperate move. The giant croissant costume.",
+   "exaggeration": 0.62,
+   "pause": 0.5
+  },
+  {
+   "text": "His only regular? A pigeon. And it doesn't pay.",
+   "exaggeration": 0.6,
+   "pause": 0.55
+  },
+  {
+   "text": "Then his daughter steps in.",
+   "exaggeration": 0.55,
+   "pause": 0.35
+  },
+  {
+   "text": "A small ad. Right where the herd is looking.",
+   "exaggeration": 0.55,
+   "pause": 0.45
+  },
+  {
+   "text": "The herd searches. Fresh bread near me.",
+   "exaggeration": 0.55,
+   "pause": 0.45
+  },
+  {
+   "text": "And the herd turns. As one.",
+   "exaggeration": 0.66,
+   "pause": 0.45
+  },
+  {
+   "text": "Nature has never seen a queue like it.",
+   "exaggeration": 0.62,
+   "pause": 0.5
+  },
+  {
+   "text": "And the pigeon? It can't get in.",
+   "exaggeration": 0.64,
+   "pause": 0.6
+  },
+  {
+   "text": "Are your customers looking down too?",
+   "exaggeration": 0.58,
+   "pause": 0.3
+  },
+  {
+   "text": "Comment ads, and I'll DM you how to get started.",
+   "exaggeration": 0.62,
+   "pause": 0.2
+  }
+ ]
+}
