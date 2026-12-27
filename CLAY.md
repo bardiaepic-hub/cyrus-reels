@@ -7,22 +7,29 @@ Mr. Abasi's yes (24 Dec 2026): one new clay reel posts by itself every day aroun
 ## The bar
 Watch the two approved reels first (pull stills): reels/clay-hassan.mp4 and reels/clay-billboard.mp4. Match them.
 - 40 to 50 seconds, 12 to 15 shots, every shot 1.5 to 4.5 seconds, on proper sets with foreground, middle and background.
-- One clear idea, a hook in the first line that sounds like gossip, a rival or a problem, a turn in the middle, a payoff that is funny because of something set up early. The product is the twist, not the pitch.
+- One clear idea, a hook in the first line that sounds like gossip, a rival or a problem (or the format's own hook), a turn in the middle, a payoff that is funny because of something set up early. The product is the twist, not the pitch. See Variety below.
 - New characters and a new place every time. Change hair, skin, clothes, build, props and colours. Don't reuse Hassan, Karim, Barry or Tina unless it's a deliberate sequel.
 - Mix: mostly Google Ads (comment ADS) and websites (comment SITE), about one in five review cards (comment CARD). Never the same product more than twice running.
 - Ending: a short question, then "Comment WORD, and I'll DM you how to get started." End card shows the logo, services line and @cyrusdigital.
 - Never: em dashes, a location, real people, brands or logos (no Google logo, invent a plain search screen), invented Cyrus clients, results or statistics presented as real. Characters are fiction. Never promise results.
 
+## Variety (Mr. Abasi, 27 Dec 2026: "more entertaining, it's the same shit over and over")
+- The old shape (owner finds an online problem, a rival steals the customers, a fix that night, the rival gets payback) is retired as the default. Use it at most 1 post in 5, and never two days running.
+- Every reel picks a FORMAT first, then a story inside it. Never the same format twice within 5 posts. Formats: nature documentary, epic fantasy quest, horror movie trailer, heist movie, sports commentary, cooking show gone wrong, courtroom drama, true crime, music video, game show, spy thriller, romcom, space mission, fly on the wall, the product's own point of view (the phone, the website, the review card talking).
+- The voice plays the format: a hushed wildlife narrator, a trailer voice, a match commentator. Tone and pacing follow it (exaggeration and pauses per line).
+- Stock lines are banned for now: "This is X. He's a Y.", "And then it got worse.", "That night, X sorts it.", "Next morning...". Find the format's own way to turn.
+- Still true: a hook in the first line, a big visual gag every few seconds, the product as the twist, a payoff that calls back to something early, the question plus "Comment WORD" ending and the end card.
+
 ## Story bank (cross off when used)
-- [x] Hassan and Karim (CARD)  - [x] The billboard (ADS)
-- [x] The wedding (SITE): a florist finds her own sister booked someone else. "I looked you up. I thought you'd closed down."
-- [x] The name thief (ADS): a barber's mum googles his shop, the top result is his rival paying to show for his name. She sends her son a selfie from the rival's chair. Suits a moody night look.
-- [x] The critic (SITE): a food critic is starving outside a tiny restaurant. Its site is broken on his phone. He walks next door and gives them five stars.
-- [ ] The 2am customer (SITE): two dog groomers, one takes bookings at night, the other says call 9 to 5.
-- [ ] The 3am lockout (ADS): a locksmith's own neighbour gets locked out at night, googles a locksmith and a van from miles away turns up while he sleeps next door. Payoff: once he runs his own ad, the first late call is the rival, locked out of his own van.
-- [ ] The cake nobody reviewed (CARD): a baker's regulars love her but she has four reviews, the shiny place opposite hands every customer a little tap card. Payoff: her own nan taps her new card and leaves her first review in a year.
-- [ ] The ghost dish (SITE): a cafe's old website still lists a dish they stopped making years ago, and a food blogger with a huge following turns up just for it. Payoff: they make it one last time, he loves it, and it goes back on a site that's finally up to date.
-Add three new ideas whenever fewer than three are left.
+- [x] Hassan and Karim (CARD)  - [x] The billboard (ADS)  - [x] The wedding (SITE)  - [x] The name thief (ADS)  - [x] The critic (SITE, made 27 Dec, held, replaced)
+- [x] The wild baker (ADS), nature documentary: a baker's mating-dance displays for customers, the herd grazes on its phones, his daughter puts an ad where they're looking, the herd turns as one, the pigeon can't get in.
+- [ ] The quest (SITE), epic fantasy: a customer's quest to book a haircut through a terrible website: a pop-up dragon, a maze of menus, a riddle at the booking gate, a closed door. A one-tap site ends the next quest in two seconds.
+- [ ] The haunted website (SITE), horror trailer: "In a world..." a family is lost inside a 2009 website, Comic Sans ghosts, a visitor counter that never stops, a PDF menu that never loads. The new site is the escape.
+- [ ] The heist (SITE), heist movie: a crew of pigeons plans an elaborate heist for a table at a fully booked restaurant, blueprints, gadgets, a getaway scooter, then finds the restaurant now books online and walks in.
+- [ ] Match of the day (CARD), sports commentary: two commentators call a cafe's day like a cup final. The review card tap is the winning goal, replayed from three angles.
+- [ ] The 3am call (ADS), true crime: a hushed true crime voice investigates "the disappearance" of a locksmith's late night customers. The suspect is a search ad from miles away. The twist: he runs his own.
+- [ ] Order in court (CARD), courtroom drama: a bakery is on trial for being "too good to have only four reviews". The witnesses are her regulars, none of whom ever left one. The verdict: a tap card on the counter.
+Add three new ideas, each in a format not used in the last 5, whenever fewer than three are left.
 
 ## Steps (NAME = clay-<short-name>, folder src/NAME)
 1. **Script**: 14 to 18 lines of 1 to 3 short sentences, about 110 to 125 words, natural spoken British English. Save vo.txt. Write tts/requests/NAME.json like tts/requests/clay-billboard.json (lewis, cfg 0.4 or 0.35, exaggeration .60 to .82 per line, pause per line). Push only that. The "Voiceover (Chatterbox)" action takes 10 to 40 minutes and writes tts/out/NAME.wav.
