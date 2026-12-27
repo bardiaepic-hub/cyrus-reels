@@ -9,15 +9,15 @@ def L(k): return t0[k]
 CUT=[math.floor((L(k)-.12)*12)/12 for k in ("To attract a customer, he performs his display.","First, the flour cloud.","But the customer does not look up.","Heads lowered, the herd grazes on its phones.","Now, a desperate move.","His only regular? A pigeon.","Then his daughter steps in.","A small ad.","The herd searches.","And the herd turns. As one.","Nature has never seen a queue like it.","And the pigeon? It can't get in.","Are your customers looking down too?")]; NS=CUT[-1]
 def q(k,l,s): return (L(k),l,s)
 C=[(0,[[("The ",WH),("wild baker.",G)],[("Up since ",WH),("four.",WH)]],116),q("And still, not one customer.",[[("And still, not",WH)],[("one ",WH),("customer.",R)]],112),
-q("To attract a customer, he performs his display.",[[("To attract a customer,",WH)],[("he performs his ",WH),("display.",G)]],92),
+q("To attract a customer, he performs his display.",[[("To attract a customer,",WH)],[("he performs his",WH)],[("display.",G)]],92),
 q("First, the flour cloud.",[[("First, the",WH)],[("flour cloud.",G)]],116),q("Then, the bun toss.",[[("Then, the",WH)],[("bun toss.",G)]],116),
 q("But the customer does not look up.",[[("But the customer",WH)],[("does not ",WH),("look up.",R)]],104),q("It only looks down.",[[("It only ",WH),("looks down.",R)]],104),
-q("Heads lowered, the herd grazes on its phones.",[[("Heads lowered, the herd",WH)],[("grazes on its ",WH),("phones.",T)]],90),
-q("Now, a desperate move.",[[("Now, a",WH)],[("desperate move.",R)]],112),q("The giant croissant costume.",[[("The giant",WH)],[("croissant costume.",G)]],108),
+q("Heads lowered, the herd grazes on its phones.",[[("Heads lowered,",WH)],[("the herd grazes",WH)],[("on its ",WH),("phones.",T)]],92),
+q("Now, a desperate move.",[[("Now, a",WH)],[("desperate move.",R)]],112),q("The giant croissant costume.",[[("The giant",WH)],[("croissant costume.",G)]],100),
 q("His only regular? A pigeon.",[[("His only regular?",WH)],[("A ",WH),("pigeon.",G)]],108),q("And it doesn't pay.",[[("And it ",WH),("doesn't pay.",R)]],108),
 q("Then his daughter steps in.",[[("Then his ",WH),("daughter",T)],[("steps in.",WH)]],112),
 q("A small ad.",[[("A ",WH),("small ad.",T)]],124),q("Right where the herd is looking.",[[("Right where the",WH)],[("herd is ",WH),("looking.",T)]],108),
-q("The herd searches.",[[("The herd ",WH),("searches.",WH)]],108),q("Fresh bread near me.",[[("\u201cFresh bread",G)],[("near me.\u201d",G)]],112),
+q("The herd searches.",[[("The herd",WH)],[("searches.",WH)]],116),q("Fresh bread near me.",[[("\u201cFresh bread",G)],[("near me.\u201d",G)]],112),
 q("And the herd turns. As one.",[[("And the herd turns.",WH)],[("As one.",T)]],104),
 q("Nature has never seen a queue like it.",[[("Nature has never",WH)],[("seen a ",WH),("queue",G),(" like it.",WH)]],100),
 q("And the pigeon? It can't get in.",[[("And the ",WH),("pigeon?",G)],[("It ",WH),("can't get in.",R)]],108),(NS-.02,None,0)]
