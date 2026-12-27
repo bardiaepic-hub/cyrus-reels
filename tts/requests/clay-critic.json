@@ -1,0 +1,81 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.4,
+ "lines": [
+  {
+   "text": "A top food critic was starving. Right outside her restaurant.",
+   "exaggeration": 0.78,
+   "pause": 0.4
+  },
+  {
+   "text": "This is Nina. Tiny place. Amazing pasta.",
+   "exaggeration": 0.62,
+   "pause": 0.35
+  },
+  {
+   "text": "This is Clive. He's never given anyone five stars.",
+   "exaggeration": 0.68,
+   "pause": 0.4
+  },
+  {
+   "text": "Hungry, he checks her website on his phone.",
+   "exaggeration": 0.64,
+   "pause": 0.35
+  },
+  {
+   "text": "The menu's sideways. The text is tiny.",
+   "exaggeration": 0.7,
+   "pause": 0.3
+  },
+  {
+   "text": "He pinches. He scrolls. Back to the start.",
+   "exaggeration": 0.72,
+   "pause": 0.45
+  },
+  {
+   "text": "And then it got worse.",
+   "exaggeration": 0.82,
+   "pause": 0.4
+  },
+  {
+   "text": "Next door's Frank's Grill. Their site just works.",
+   "exaggeration": 0.68,
+   "pause": 0.35
+  },
+  {
+   "text": "So Clive books. Clive eats. Clive gives Frank five stars.",
+   "exaggeration": 0.74,
+   "pause": 0.35
+  },
+  {
+   "text": "His first five stars ever. Front page.",
+   "exaggeration": 0.78,
+   "pause": 0.5
+  },
+  {
+   "text": "That night, Nina sorts it. Proper site, one tap to book.",
+   "exaggeration": 0.66,
+   "pause": 0.4
+  },
+  {
+   "text": "Next week, Clive's back. One tap, and he's in.",
+   "exaggeration": 0.7,
+   "pause": 0.35
+  },
+  {
+   "text": "He gives Nina six stars. Frank wants a recount.",
+   "exaggeration": 0.8,
+   "pause": 0.6
+  },
+  {
+   "text": "Does your website work on a phone?",
+   "exaggeration": 0.66,
+   "pause": 0.3
+  },
+  {
+   "text": "Comment site, and I'll DM you how to get started.",
+   "exaggeration": 0.66,
+   "pause": 0.2
+  }
+ ]
+}
