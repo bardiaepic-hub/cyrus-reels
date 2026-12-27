@@ -38,17 +38,17 @@ for i in range(int((S['F']-S['E'])/.5)): add(M,harp([57,60,64,69][i%4],1.0),S['E
 # F: the croissant costume, a cheeky tuba oompah
 b=60/132
 for i in range(int((S['G']-S['F'])/(b*.5))):
-    t=S['F']+i*b*.5; add(M,tuba([38,45,38,45,43,47,45,42][i%8] if i%2==0 else 57,b*.45),t,.35 if i%2==0 else .15,.0)
-cr=L("The giant croissant costume."); add(M,timp(73,.8),cr,.4); add(M,flute([(86,.12),(88,.12),(91,.4)]),cr+.1,.14)
+    t=S['F']+i*b*.5; add(M,tuba([38,45,38,45,43,47,45,42][i%8] if i%2==0 else 57,b*.45),t,.24 if i%2==0 else .1,.0)
+cr=L("The giant croissant costume."); add(M,timp(73,.8),cr,.25); add(M,flute([(86,.12),(88,.12),(91,.4)]),cr+.1,.14)
 # G: the pigeon, sad tuba and a little flute shrug
-add(M,strings((43,50,55,58),S['H']-S['G'],.4,.4),S['G'],1); add(M,tuba(31,1.2),S['G']+.2,.35); add(M,tuba(30,1.4),S['G']+1.5,.35)
+add(M,strings((43,50,55,58),S['H']-S['G'],.4,.4),S['G'],1); add(M,tuba(31,1.2),S['G']+.2,.2); add(M,tuba(30,1.4),S['G']+1.5,.2)
 pa=L("And it doesn't pay."); add(M,flute([(79,.15),(78,.15),(77,.15),(76,.6)]),pa+.1,.14)
 # H I J: the daughter's plan, a building string ostinato in D
 for i in range(int((S['K']-S['H'])/.2)): t=S['H']+i*.2; add(M,pz([50,62,57,62][i%4],.25),t,.35+.15*(t-S['H'])/(S['K']-S['H']),.1)
 add(M,strings((50,57,62,66),S['K']-S['H'],.4,1.2),S['H'],1)
 for i in range(8): add(M,harp([74,78,81,86][i%4]+12*(i//4),.8),L("A small ad.")+.25+i*.06,.1,-.4+.1*i)
 # K: the herd turns as one, a big swell and timpani
-add(M,strings((38,50,57,62,66,69),S['Lx']-S['K']+.5,.75,.15,.3),S['K'],1); tn=L("And the herd turns. As one.")+.55; add(M,timp(55,1.5),tn,.6); add(M,timp(41,1.5),tn+.02,.4)
+add(M,strings((38,50,57,62,66,69),S['Lx']-S['K']+.5,.5,.15,.3),S['K'],1); tn=L("And the herd turns. As one.")+.55; add(M,timp(55,1.5),tn,.35); add(M,timp(41,1.5),tn+.02,.25)
 # Lx M O: the queue, a proud nature march in D, then a little flute for the pigeon, end chord
 b=60/112
 for i in range(int((END-1.0-S['Lx'])/(b*.5))):
@@ -68,14 +68,14 @@ def flap(): t=T(.5); return filt(rng.standard_normal(len(t)),300,2500)*np.abs(np
 def rumble(d): t=T(d); return filt(rng.standard_normal(len(t)),40,300)*np.minimum(1,t/.3)*np.minimum(1,(d-t)/.3)
 def doorbell(): return ding(1318,1.0)*.7+np.concatenate([np.zeros(int(.12*SR)),ding(1046,.88)])[:int(SR*1.0)]*.6
 for k in range(7): add(X,chirp(2800+400*(k%3),.1),.3+k*.55+.2*math.sin(k),.05,-.6+.2*k)
-f0=L("First, the flour cloud.")+.45; add(X,thud(),f0-.05,.25); add(X,puff(.8),f0,.4)
+f0=L("First, the flour cloud.")+.45; add(X,thud(),f0-.05,.14); add(X,puff(.8),f0,.2)
 b0=L("Then, the bun toss.")
 for k in range(6): add(X,boing(260+40*(k%3),.25),b0+.05+k*.31,.12,-.4+.15*k)
 for k in range(14): add(X,step(),S['D']+.1+k*.28,.16,-.6+.09*k)
 for k in range(10): add(X,key(),S['E']+.3+k*.23,.12,rng.uniform(-.5,.5))
 cr=L("The giant croissant costume."); add(X,popp(300),cr,.4); add(X,boing(150,.7),cr+.05,.25)
 for k in range(5): add(X,boing(200,.3),cr+.4+k*.4,.08)
-add(X,coo(),S['G']+.2,.3,.3); add(X,coo(),S['G']+1.3,.25,.3); pa=L("And it doesn't pay.")+.2; add(X,flap(),pa,.4,.4); add(X,whoo(.6,500,4000),pa+.1,.2,.5)
+add(X,coo(),S['G']+.2,.14,.3); add(X,coo(),S['G']+1.3,.12,.3); pa=L("And it doesn't pay.")+.2; add(X,flap(),pa,.4,.4); add(X,whoo(.6,500,4000),pa+.1,.2,.5)
 h0=S['H']; [add(X,step(),h0+.05+k*.16,.3,.5-.1*k) for k in range(5)]
 a=L("A small ad.")+.25; add(X,popp(520),a,.3)
 for i in range(4): add(X,ding(1568*2**([0,4,7,12][i]/12),.5),a+.05+i*.06,.07,-.4+.25*i)
@@ -86,7 +86,7 @@ for i in range(3):
     add(X,ding(2093,.4),t0+.05,.08,-.5+.5*i); add(X,boing(220+30*i,.35),t0+.15,.12,-.5+.5*i)
 tn=L("And the herd turns. As one.")+.55; add(X,whoo(.3,300,5000),tn-.05,.4); add(X,thud(),tn+.1,.35)
 lx=S['Lx']; add(X,rumble(S['M']-lx),lx,.35); [add(X,step(),lx+k*.12,.14,rng.uniform(-.6,.6)) for k in range(int((S['M']-lx)/.12))]; add(X,doorbell(),lx+.3,.2,-.4)
-add(X,coo(),S['M']+.5,.3,.2); [add(X,flap(),S['M']+.1+k*.5,.1,.2) for k in range(3)]
+add(X,coo(),S['M']+.5,.14,.2); [add(X,flap(),S['M']+.1+k*.5,.06,.2) for k in range(3)]
 add(X,coo(),S['O']+1.2,.15,.0)
 for n in ['B','C','D','E','F','G','H','I','J','K','Lx','M','O']: add(X,whoo(.24),S[n]-.08,.18)
 add(X,popp(520),L("Comment ads,")-.12,.18); add(X,ding(1568,.7),L("Comment ads,")-.1,.08)
