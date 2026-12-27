@@ -1,0 +1,3 @@
+# voice first: music ducks under it. DUR = reel length from timing.json
+D=$(python3 -c "import json,math;print(math.ceil((json.load(open('timing.json'))['end']+1.0)*12)/12)")
+ffmpeg -y -v error -i vo.wav -i music.wav -i fx.wav -filter_complex "[0]aformat=channel_layouts=stereo,highpass=f=75,acompressor=threshold=-18dB:ratio=2.5:attack=8:release=120:makeup=1.6,apad=whole_dur=$D,asplit=3[v][k1][k2];[1]volume=0.32[m0];[m0][k1]sidechaincompress=threshold=0.03:ratio=5:attack=15:release=260[m];[2]volume=0.38[f0];[f0][k2]sidechaincompress=threshold=0.05:ratio=2.5:attack=10:release=180[f];[v][m][f]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[a]" -map "[a]" -t $D mix.wav
