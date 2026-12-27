@@ -12,7 +12,7 @@ def q(k,l,s): return (L(k),l,s)
 C=[(0,[[("A top ",WH),("food critic",G)],[("was ",WH),("starving.",R)]],112),q("Right outside her restaurant.",[[("Right outside",WH)],[("her ",WH),("restaurant.",G)]],112),
 q("This is Nina.",[[("This is ",WH),("Nina.",G)]],118),q("Tiny place. Amazing pasta.",[[("Tiny place.",WH)],[("Amazing ",WH),("pasta.",G)]],112),
 q("This is Clive.",[[("This is ",WH),("Clive.",G)]],118),q("He's never given anyone five stars.",[[("He's never given",WH)],[("anyone ",WH),("five stars.",G)]],104),
-q("Hungry, he checks her website on his phone.",[[("Hungry, he checks",WH)],[("her ",WH),("website",T),(" on his phone.",WH)]],92),
+q("Hungry, he checks her website on his phone.",[[("Hungry, he checks her",WH)],[("website",T),(" on his phone.",WH)]],90),
 q("The menu's sideways.",[[("The menu's",WH)],[("sideways.",R)]],120),q("The text is tiny.",[[("The text is ",WH),("tiny.",R)]],112),
 q("He pinches. He scrolls.",[[("He pinches.",WH)],[("He scrolls.",WH)]],116),q("Back to the start.",[[("Back to the ",WH),("start.",R)]],112),
 q("And then it got worse.",[[("And then",WH)],[("it got ",WH),("worse.",R)]],116),
