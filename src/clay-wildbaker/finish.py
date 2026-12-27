@@ -56,7 +56,9 @@ def comp(fr,t):
     k=[i for i,c in enumerate(C) if t>=c[0]-.02][-1]
     # a caption never hangs over into the next scene
     if t<NS and any(c<=t+.001 and c>C[k][0]+.2 and not any(o[1]<=c-.05 and o[2]>c for o in TL) for c in CUT): return fr
-    if t>=NS-.001: over(fr,EN[(t>=t0["Comment ads,"]-.02)+(t>=t0["and I'll DM you how to get started."]-.02)],0,0); return fr
+    if t>=NS-.001:
+        SD=170; fr[SD:]=fr[:-SD].copy(); fr[:SD]=fr[2*SD:SD:-1]   # end shot sits lower so the tall chef's hat clears the end card text
+        over(fr,EN[(t>=t0["Comment ads,"]-.02)+(t>=t0["and I'll DM you how to get started."]-.02)],0,0); return fr
     if ims[k] is None: return fr
     im=ims[k]; u=(t-C[k][0])/.13
     if u<1 and k not in (0,):
