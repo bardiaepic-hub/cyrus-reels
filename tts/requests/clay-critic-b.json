@@ -1,0 +1,36 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.4,
+ "lines": [
+  {
+   "text": "His first five stars ever. Front page.",
+   "exaggeration": 0.74,
+   "pause": 0.9
+  },
+  {
+   "text": "His first five stars ever. Front page.",
+   "exaggeration": 0.66,
+   "pause": 0.9
+  },
+  {
+   "text": "So Clive books. Clive eats. Clive gives Frank five stars.",
+   "exaggeration": 0.7,
+   "pause": 0.9
+  },
+  {
+   "text": "So Clive books. Clive eats. Clive gives Frank five stars.",
+   "exaggeration": 0.62,
+   "pause": 0.9
+  },
+  {
+   "text": "Comment site, and I'll DM you how to get started.",
+   "exaggeration": 0.62,
+   "pause": 0.9
+  },
+  {
+   "text": "Comment site, and I'll DM you how to get started.",
+   "exaggeration": 0.7,
+   "pause": 0.9
+  }
+ ]
+}
