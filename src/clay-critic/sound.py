@@ -79,7 +79,7 @@ def doorbell(): return ding(1318,1.0)*.7+np.concatenate([np.zeros(int(.12*SR)),d
 def boing(f=180,d=.6): t=T(d); return np.sin(2*np.pi*np.cumsum(f*(1+.6*np.sin(2*np.pi*14*t)*np.exp(-t*5)))/SR)*np.exp(-t*5)*np.minimum(1,t/.004)
 add(X,whoo(.4),0,.3); add(X,rumble(.9),.05,.5); add(X,rumble(.8),2.4,.45)
 for n in ['B','C','D','E','F','G','H','I','J','K','Lx','M','O']: add(X,whoo(.24),S[n]-.08,.22)
-add(X,sizzle(S['C']-S['B']),S['B'],.12,.3)
+add(X,sizzle(S['C']-S['B']),S['B'],.08,.3)
 u=S['C']; add(X,scribble(1.3),u+.05,.1,.2); add(X,scribble(1.0),u+2.8,.1,.2)
 a=L("He's never given anyone five stars.")
 for i in range(5): add(X,popp(500+60*i),a+.25+i*.13,.2,-.5+.25*i)
@@ -94,7 +94,7 @@ g0=S['G']; add(X,whoo(.35,200,2500),g0+.1,.4); add(X,thud(),g0+.5,.45); add(X,ne
 tp=L("Their site just works.")+.15; add(X,key(),tp,.4); add(X,popp(600),tp+.15,.3); [add(X,ding(1568*2**([0,4,7][i]/12),.5),tp+.2+i*.06,.08) for i in range(3)]
 i0=S['I']; [add(X,key(),i0+.1+k*.1,.2) for k in range(4)]
 ea=L("So Clive books. Clive eats.")+.75
-for k in range(6): add(X,chomp(),ea+.05+k*.4,.35,-.1)
+for k in range(6): add(X,chomp(),ea+.05+k*.4,.24,-.1)
 add(X,ding(2793,.3),ea,.06)
 for i in range(5): add(X,popp(520+70*i),g5+.35+i*.14,.22,-.5+.25*i)
 j0=S['J']; add(X,whoo(.8,300,4000),j0+.05,.35); add(X,thwap(),j0+.8,.5,.3)
