@@ -1,0 +1,81 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.4,
+ "lines": [
+  {
+   "text": "One man. One muddy dog. The worst website in the land.",
+   "exaggeration": 0.66,
+   "pause": 0.55
+  },
+  {
+   "text": "Gavin the Brave sought one thing. A bath for his dog.",
+   "exaggeration": 0.6,
+   "pause": 0.5
+  },
+  {
+   "text": "First, the pop-up dragon. It wanted his email.",
+   "exaggeration": 0.64,
+   "pause": 0.4
+  },
+  {
+   "text": "He slew it. Three more appeared.",
+   "exaggeration": 0.7,
+   "pause": 0.55
+  },
+  {
+   "text": "Then, the Maze of Menus. About. About us. More about us.",
+   "exaggeration": 0.64,
+   "pause": 0.55
+  },
+  {
+   "text": "At last, the gate. And a riddle.",
+   "exaggeration": 0.62,
+   "pause": 0.4
+  },
+  {
+   "text": "To book, please call. Tuesdays, ten till ten past.",
+   "exaggeration": 0.62,
+   "pause": 0.5
+  },
+  {
+   "text": "It was Wednesday. The dog sat in a puddle.",
+   "exaggeration": 0.72,
+   "pause": 0.65
+  },
+  {
+   "text": "Meanwhile, the groomer wondered why Saturday was empty.",
+   "exaggeration": 0.58,
+   "pause": 0.45
+  },
+  {
+   "text": "So she got a new website. One page. One big button.",
+   "exaggeration": 0.62,
+   "pause": 0.55
+  },
+  {
+   "text": "The next quest took two seconds.",
+   "exaggeration": 0.64,
+   "pause": 0.35
+  },
+  {
+   "text": "Tap. Booked. The bards were gutted.",
+   "exaggeration": 0.74,
+   "pause": 0.55
+  },
+  {
+   "text": "Now even the dog books himself.",
+   "exaggeration": 0.72,
+   "pause": 0.6
+  },
+  {
+   "text": "Is your website a quest?",
+   "exaggeration": 0.62,
+   "pause": 0.3
+  },
+  {
+   "text": "Comment site, and I'll DM you how to get started.",
+   "exaggeration": 0.6,
+   "pause": 0.2
+  }
+ ]
+}
