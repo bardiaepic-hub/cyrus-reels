@@ -59,7 +59,10 @@ def comp(fr,t):
     # a caption never hangs over into the next scene
     if t<NS and any(c<=t+.001 and c>C[k][0]+.2 and not any(o[1]<=c-.05 and o[2]>c for o in TL) for c in CUT): return fr
     if t>=NS-.001:
-        SD=170; fr[SD:]=fr[:-SD].copy(); fr[:SD]=fr[2*SD:SD:-1]   # end shot sits lower so the helmet clears the end card text
+        # the end shot is shrunk into the gap between the question and the logo, over a soft blur of itself, so nothing sits under the text
+        im=Image.fromarray(fr); bg=im.resize((W//8,H//8)).filter(ImageFilter.GaussianBlur(6)).resize((W,H),Image.BILINEAR); bg=Image.blend(bg,Image.new('RGB',(W,H),(6,24,28)),.35)
+        sc=.7; w2,h2=int(W*sc),int(H*sc); sm=im.resize((w2,h2),Image.LANCZOS); mk=Image.new('L',(w2,h2),0); ImageDraw.Draw(mk).rectangle((70,70,w2-70,h2-70),fill=255); mk=mk.filter(ImageFilter.GaussianBlur(40))
+        bg.paste(sm,((W-w2)//2,195),mk); fr[:]=np.asarray(bg)
         over(fr,EN[(t>=t0["Comment site,"]-.02)+(t>=t0["and I'll DM you how to get started."]-.02)],0,0); return fr
     if ims[k] is None: return fr
     im=ims[k]; u=(t-C[k][0])/.13
