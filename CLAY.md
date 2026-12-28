@@ -23,7 +23,7 @@ Watch the two approved reels first (pull stills): reels/clay-hassan.mp4 and reel
 ## Story bank (cross off when used)
 - [x] Hassan and Karim (CARD)  - [x] The billboard (ADS)  - [x] The wedding (SITE)  - [x] The name thief (ADS)  - [x] The critic (SITE, made 27 Dec, held, replaced)
 - [x] The wild baker (ADS), nature documentary: a baker's mating-dance displays for customers, the herd grazes on its phones, his daughter puts an ad where they're looking, the herd turns as one, the pigeon can't get in.
-- [ ] The quest (SITE), epic fantasy: a customer's quest to book a haircut through a terrible website: a pop-up dragon, a maze of menus, a riddle at the booking gate, a closed door. A one-tap site ends the next quest in two seconds.
+- [x] The quest (SITE), epic fantasy (made 28 Dec as a dog groomer, Gavin and his muddy dog): a customer's quest to book a haircut through a terrible website: a pop-up dragon, a maze of menus, a riddle at the booking gate, a closed door. A one-tap site ends the next quest in two seconds.
 - [ ] The haunted website (SITE), horror trailer: "In a world..." a family is lost inside a 2009 website, Comic Sans ghosts, a visitor counter that never stops, a PDF menu that never loads. The new site is the escape.
 - [ ] The heist (SITE), heist movie: a crew of pigeons plans an elaborate heist for a table at a fully booked restaurant, blueprints, gadgets, a getaway scooter, then finds the restaurant now books online and walks in.
 - [ ] Match of the day (CARD), sports commentary: two commentators call a cafe's day like a cup final. The review card tap is the winning goal, replayed from three angles.
