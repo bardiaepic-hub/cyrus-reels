@@ -18,7 +18,7 @@ q("Then, the Maze of Menus.",[[("Then, the",WH)],[("Maze of Menus.",G)]],108),q(
 q("At last, the gate. And a riddle.",[[("At last, the gate.",WH)],[("And a ",WH),("riddle.",G)]],100),
 q("To book, please call.",[[("To book,",WH)],[("please call.",R)]],116),q("Tuesdays, ten till ten past.",[[("Tuesdays,",WH)],[("ten till ten past.",R)]],104),
 q("It was Wednesday.",[[("It was",WH)],[("Wednesday.",R)]],116),q("The dog sat in a puddle.",[[("The dog sat",WH)],[("in a ",WH),("puddle.",G)]],112),
-q("Meanwhile, the groomer wondered why Saturday was empty.",[[("Meanwhile, the",WH)],[("groomer wondered",WH)],[("why Saturday was ",WH),("empty.",R)]],86),
+q("Meanwhile, the groomer wondered why Saturday was empty.",[[("Meanwhile, the groomer",WH)],[("wondered why Saturday",WH)],[("was ",WH),("empty.",R)]],84),
 q("So she got a new website.",[[("So she got a",WH)],[("new website.",T)]],112),q("One page. One big button.",[[("One page.",WH)],[("One ",WH),("big button.",T)]],112),
 q("The next quest took two seconds.",[[("The next quest",WH)],[("took ",WH),("two seconds.",T)]],104),
 q("Tap. Booked.",[[("Tap. ",WH),("Booked.",T)]],124),q("The bards were gutted.",[[("The bards",WH)],[("were ",WH),("gutted.",R)]],116),
