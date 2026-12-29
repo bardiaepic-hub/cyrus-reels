@@ -1,0 +1,16 @@
+# caption chunks: (text, words the word timer hears, gap after)
+S=[("One hungry family.",3,.18),("One chip shop.",3,.18),("One website from 2009.",4,.4),
+("It started with one click.",5,.18),("Order chips.",2,.5),
+("Then the music started.",4,.2),("By itself.",2,.55),
+("The menu was a PDF.",5,.18),("It never finished loading.",4,.5),
+("Somewhere, a counter was watching.",5,.2),("Visitor number seven.",3,.55),
+("They tried to go back.",5,.18),("Under construction.",2,.5),
+("Dad found the number.",4,.18),("Inside a blurry photo.",4,.5),
+("Mum, whispered the kid.",4,.25),("Is it toast again?",4,.6),
+("Down the road, Maureen fried chips for nobody.",8,.45),
+("So she did something brave.",5,.4),
+("A new website.",3,.18),("One page. One big order button.",6,.5),
+("The family escaped in ten seconds.",6,.4),
+("Chips. Hot. On the table.",5,.6),
+("But the music is still playing.",7,.7),
+("Is your website haunted?",4,.3),("Comment site,",2,.12),("and I'll DM you how to get started.",8,0)]
