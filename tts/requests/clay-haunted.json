@@ -1,0 +1,86 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.4,
+ "lines": [
+  {
+   "text": "One hungry family. One chip shop. One website from two thousand and nine.",
+   "exaggeration": 0.62,
+   "pause": 0.6
+  },
+  {
+   "text": "It started with one click. Order chips.",
+   "exaggeration": 0.58,
+   "pause": 0.5
+  },
+  {
+   "text": "Then the music started. By itself.",
+   "exaggeration": 0.72,
+   "pause": 0.6
+  },
+  {
+   "text": "The menu was a PDF. It never finished loading.",
+   "exaggeration": 0.62,
+   "pause": 0.5
+  },
+  {
+   "text": "Somewhere, a counter was watching. Visitor number seven.",
+   "exaggeration": 0.66,
+   "pause": 0.6
+  },
+  {
+   "text": "They tried to go back. Under construction.",
+   "exaggeration": 0.7,
+   "pause": 0.55
+  },
+  {
+   "text": "Dad found the number. Inside a blurry photo.",
+   "exaggeration": 0.64,
+   "pause": 0.5
+  },
+  {
+   "text": "Mum, whispered the kid. Is it toast again?",
+   "exaggeration": 0.74,
+   "pause": 0.65
+  },
+  {
+   "text": "Down the road, Maureen fried chips for nobody.",
+   "exaggeration": 0.58,
+   "pause": 0.45
+  },
+  {
+   "text": "So she did something brave.",
+   "exaggeration": 0.66,
+   "pause": 0.4
+  },
+  {
+   "text": "A new website. One page. One big order button.",
+   "exaggeration": 0.62,
+   "pause": 0.5
+  },
+  {
+   "text": "The family escaped in ten seconds.",
+   "exaggeration": 0.68,
+   "pause": 0.4
+  },
+  {
+   "text": "Chips. Hot. On the table.",
+   "exaggeration": 0.74,
+   "pause": 0.6
+  },
+  {
+   "text": "But the music is still playing.",
+   "exaggeration": 0.78,
+   "pause": 0.7
+  },
+  {
+   "text": "Is your website haunted?",
+   "exaggeration": 0.66,
+   "pause": 0.3
+  },
+  {
+   "text": "Comment site, and I'll DM you how to get started.",
+   "exaggeration": 0.6,
+   "pause": 0.2
+  }
+ ]
+}
