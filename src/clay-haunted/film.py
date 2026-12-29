@@ -151,7 +151,7 @@ def chippy(dim=1.0):
     box((14,16,.2),(0,-5,-.1),clay('#d9d2c2',.45,.6,0),None,.01,wob=0)
     for i in range(-6,7):
         for j in range(-4,2): box((.98,.98,.04),(i*1.0+.5*(j%2),j*1.0-.5,.02),clay('#2a2d33' if (i+j)%2 else '#e8e2d6',.4,.4,0),None,.02,wob=0)
-    mb=empty((0,2.55,5.6)); box((5.6,.12,1.8),(0,0,0),clay('#1c2230',.6,.4,0),mb,.06)
+    mb=empty((-2.1,2.55,4.75),s=.62); box((5.6,.12,1.8),(0,0,0),clay('#1c2230',.6,.4,0),mb,.06)
     T3("MAUREEN'S",.36,(0,-.08,.55),'#ffd34a',mb,em=.9)
     for i,(a,b) in enumerate((('Cod','Haddock'),('Chips','Mushy peas'),('Sausage','Curry sauce'))): T3(a,.22,(-1.3,-.08,.1-.32*i),'#ffffff',mb,em=.8); T3(b,.22,(1.3,-.08,.1-.32*i),'#ffffff',mb,em=.8)
     # counter, fryer, warmer
