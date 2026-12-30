@@ -1,0 +1,81 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.4,
+ "lines": [
+  {
+   "text": "Welcome to the big one. Bev's cafe. Full house. Nil reviews.",
+   "exaggeration": 0.66,
+   "pause": 0.5
+  },
+  {
+   "text": "Here's Gary. He's going for the review!",
+   "exaggeration": 0.72,
+   "pause": 0.35
+  },
+  {
+   "text": "Phone out. Oh no, he's checking the football.",
+   "exaggeration": 0.74,
+   "pause": 0.45
+  },
+  {
+   "text": "Sandra's through on goal. And her battery dies!",
+   "exaggeration": 0.8,
+   "pause": 0.5
+  },
+  {
+   "text": "Dev. I'll do it at home, he says.",
+   "exaggeration": 0.64,
+   "pause": 0.35
+  },
+  {
+   "text": "He will not do it at home.",
+   "exaggeration": 0.74,
+   "pause": 0.6
+  },
+  {
+   "text": "Bev's seen enough. On comes the new signing.",
+   "exaggeration": 0.7,
+   "pause": 0.45
+  },
+  {
+   "text": "A review card on the counter. Just tap your phone.",
+   "exaggeration": 0.62,
+   "pause": 0.45
+  },
+  {
+   "text": "Gary taps. Five stars. Back of the net!",
+   "exaggeration": 0.82,
+   "pause": 0.55
+  },
+  {
+   "text": "Again, from the teapot. In slow motion.",
+   "exaggeration": 0.68,
+   "pause": 0.4
+  },
+  {
+   "text": "Sandra scores on her mate's phone.",
+   "exaggeration": 0.7,
+   "pause": 0.4
+  },
+  {
+   "text": "And Dev. A man who's never done anything at home. Scores in two seconds.",
+   "exaggeration": 0.72,
+   "pause": 0.5
+  },
+  {
+   "text": "Bev lifts the cup. It's a mug. She doesn't care.",
+   "exaggeration": 0.74,
+   "pause": 0.6
+  },
+  {
+   "text": "How many said they'd do it at home?",
+   "exaggeration": 0.64,
+   "pause": 0.35
+  },
+  {
+   "text": "Comment card, and I'll DM you how to get started.",
+   "exaggeration": 0.6,
+   "pause": 0.2
+  }
+ ]
+}
