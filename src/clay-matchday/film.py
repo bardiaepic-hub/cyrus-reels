@@ -348,7 +348,7 @@ def J_(S):
     SS=starburst(16); bigs=star(.3,(0,0,-9),emit(GOLD,2.2))
     Q=folkfill([(-1.2,1.6,.3,0),(-2.4,1.0,-.2,0),(-.2,2.6,.1,0)])
     Bv=bev((3.5,2.6,0),-.4,'happy')
-    C=cam((5.6,-4.9,3.5),(2.3,1.2,3.0),36,(2.2,.6,3),3); a=ST['J']; tp=L("Five stars.")-.1; bn=L("Back of the net!")
+    C=cam((5.6,-4.9,3.5),(2.3,1.2,3.75),36,(2.2,.6,3),3); a=ST['J']; tp=L("Five stars.")-.1; bn=L("Back of the net!")
     def p(t):
         u=t-a; tapper(G,t,a,tp)
         done=t>=tp; pick(pr,'done' if done else 'rev'); burst(SS,t,tp,(2.75,1.2,2.3),1.0,1.2)
@@ -360,7 +360,7 @@ def J_(S):
             else: HF.crowd([q],t+i,.3)
         if g: G['armR'].rotation_euler=(-2.6*e(t,bn,bn+.2),0,-.3); talk(G,.8); brows(G,.1); G['root'].location.z=.12*abs(math.sin(t*7))
         G['head'].rotation_euler=(.15*(not g),0,-.2*(not g)); look(G,.3*(not g),-.4*(not g)); blink(G,bl(t,a+.3)); cheer(Bv,t,0,1 if g else 0); brows(Bv,.1*g); talk(Bv,.6*g)
-        x=frac('J',t); cset(C,(5.6-.4*x,-4.9+.6*x,3.5),(2.3,1.2,3.0),focus=(2.2,.6,3))
+        x=frac('J',t); cset(C,(5.6-.4*x,-4.9+.6*x,3.5),(2.3,1.2,3.75),focus=(2.2,.6,3))
     return p
 def K_(S):
     S(world='#ffe9cf',ws=.5); R=cafe(1,sign=False,card=True); cafelights()
