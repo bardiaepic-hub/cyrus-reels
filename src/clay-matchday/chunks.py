@@ -1,0 +1,15 @@
+# caption chunks: (text, words the word timer hears, gap after)
+S=[("Welcome to the big one.",5,.2),("Bev's cafe.",2,.15),("Full house.",2,.15),("Nil reviews.",2,.5),
+("Here's Gary.",2,.2),("He's going for the review!",5,.45),
+("Phone out.",2,.2),("Oh no, he's checking the football.",6,.5),
+("Sandra's through on goal.",4,.2),("And her battery dies!",4,.5),
+("Dev.",1,.2),("I'll do it at home, he says.",7,.35),
+("He will not do it at home.",7,.6),
+("Bev's seen enough.",3,.2),("On comes the new signing.",5,.45),
+("A review card on the counter.",6,.2),("Just tap your phone.",4,.45),
+("Gary taps.",2,.15),("Five stars.",2,.15),("Back of the net!",4,.55),
+("Again, from the teapot.",4,.2),("In slow motion.",3,.45),
+("Sandra scores on her mate's phone.",6,.4),
+("And Dev.",2,.2),("A man who's never done anything at home.",8,.2),("Scores in two seconds.",4,.5),
+("Bev lifts the cup.",4,.15),("It's a mug.",3,.15),("She doesn't care.",3,.6),
+("How many said they'd do it at home?",8,.3),("Comment card,",2,.12),("and I'll DM you how to get started.",8,0)]
