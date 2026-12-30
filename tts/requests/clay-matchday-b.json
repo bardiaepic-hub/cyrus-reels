@@ -1,0 +1,32 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.4,
+ "try": 2,
+ "lines": [
+  {
+   "text": "Sandra's through on goal. And her battery dies!",
+   "exaggeration": 0.76,
+   "pause": 0.6
+  },
+  {
+   "text": "A review card on the counter. Just tap your phone.",
+   "exaggeration": 0.62,
+   "pause": 0.6
+  },
+  {
+   "text": "Gary taps. Five stars. Back of the net!",
+   "exaggeration": 0.78,
+   "pause": 0.6
+  },
+  {
+   "text": "Sandra's through on goal. And her battery dies!",
+   "exaggeration": 0.7,
+   "pause": 0.6
+  },
+  {
+   "text": "Gary taps. Five stars. Back of the net!",
+   "exaggeration": 0.72,
+   "pause": 0.3
+  }
+ ]
+}
