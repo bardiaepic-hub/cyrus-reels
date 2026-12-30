@@ -387,7 +387,7 @@ def Lx_(S):
     S(world='#ffe9cf',ws=.5); R=cafe(1,sign=False,card=True); cafelights()
     Sd=sandra((0,0,0),0,'happy',arms={'L':[(.88,-.5,1.9),(.42,-1.0,2.2)]})
     pr=phones(Sd['handL'],(0,-.15,-.4),(1.2,0,0),.14,('rev','done')); pick(pr,'rev')
-    Mt=fan(3,(.1,1.0,0),rotz=-.3,mood='happy')
+    Mt=fan(3,(-.7,.2,0),rotz=-.2,mood='happy')
     SS=starburst(14); Q=folkfill([(-2.4,1.2,-.3,0),(-1.1,2.2,.2,0)])
     C=cam((-.2,-8.6,3.4),(1.0,.6,3.0),36,(1.4,-.2,2.8),3); a=ST['Lx']; tp=a+.7; sl=tp+.45
     def p(t):
@@ -415,7 +415,7 @@ def M_(S):
     C=cam((5.2,-5.2,3.6),(2.1,1.0,3.3),36,(2.1,.5,3),3); a=ST['M']; sc=L("Scores in two seconds."); tp=sc+.45
     def p(t):
         done=t>=tp; pick(pr,'done' if done else 'rev'); burst(SS,t,tp,(2.75,1.2,2.3)); setscore(R['D'],3 if done else 2)
-        if t<sc: Dv['root'].location=(FROM[0]-.6,FROM[1]-.4,0); Dv['root'].rotation_euler=(0,0,TAPR); walk(Dv,t,0,0); Dv['armL'].rotation_euler=(.3,0,0)
+        if t<sc: Dv['root'].location=(1.3,-.3,0); Dv['root'].rotation_euler=(0,0,.85); walk(Dv,t,0,0); Dv['armL'].rotation_euler=(.3,0,0)
         else: tapper(Dv,t,sc-.05,tp)
         s=pop(t,sc,.35) if t>sc else .001; sw.scale=(.7*max(.001,s),)*3; hd.rotation_euler=(0,min(1,max(0,(t-sc)/.45))*pi*.7,0)
         if done: Dv['armR'].rotation_euler=(-1.3*e(t,tp+.2,tp+.4),0,-.2); brows(Dv,.06)
