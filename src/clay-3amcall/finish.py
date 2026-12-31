@@ -71,9 +71,11 @@ def comp(fr,t):
         over(fr,EN[(t>=t0["Comment ads,"]-.02)+(t>=t0["and I'll DM you how to get started."]-.02)],0,0); return fr
     if ims[k] is None: return fr
     im=ims[k]; u=(t-C[k][0])/.13
+    # on the two phone close-ups the caption sits over the empty result rows, so the search bar and Clive popping out stay clear
+    tp=1240 if (CUT[4]<=t<CUT[5] or CUT[10]<=t<CUT[11]) else TOP
     if u<1 and k not in (0,):
-        s=.86+.14*(1-(1-max(0,u))**2)*1.0; q=im.resize((int(W*s),int(im.height*s)),Image.BILINEAR); over(fr,q,(W-q.width)//2,TOP-60+(im.height-q.height)//2)
-    else: over(fr,im,0,TOP-60)
+        s=.86+.14*(1-(1-max(0,u))**2)*1.0; q=im.resize((int(W*s),int(im.height*s)),Image.BILINEAR); over(fr,q,(W-q.width)//2,tp-60+(im.height-q.height)//2)
+    else: over(fr,im,0,tp-60)
     return fr
 GR="eq=contrast=1.05:saturation=1.16:brightness=0.018,unsharp=5:5:0.35"
 if __name__=='__main__':
