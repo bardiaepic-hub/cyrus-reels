@@ -1,0 +1,32 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "try": 2,
+ "lines": [
+  {
+   "text": "Clive's number? On Derek's fridge. Inside.",
+   "exaggeration": 0.72,
+   "pause": 0.6
+  },
+  {
+   "text": "Clive was round the corner. Asleep.",
+   "exaggeration": 0.7,
+   "pause": 0.6
+  },
+  {
+   "text": "Clive's number? On Derek's fridge. Inside.",
+   "exaggeration": 0.64,
+   "pause": 0.6
+  },
+  {
+   "text": "Clive was round the corner. Asleep.",
+   "exaggeration": 0.62,
+   "pause": 0.6
+  },
+  {
+   "text": "Comment ads, and I'll DM you how to get started.",
+   "exaggeration": 0.64,
+   "pause": 0.3
+  }
+ ]
+}
