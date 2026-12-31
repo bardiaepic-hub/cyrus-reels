@@ -1,0 +1,91 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "Three in the morning. Clive's customers vanish. Without a trace.",
+   "exaggeration": 0.62,
+   "pause": 0.55
+  },
+  {
+   "text": "Clive. Locksmith. Never met a lock he couldn't open.",
+   "exaggeration": 0.6,
+   "pause": 0.45
+  },
+  {
+   "text": "At night, his phone never rings. So where did they go?",
+   "exaggeration": 0.64,
+   "pause": 0.55
+  },
+  {
+   "text": "Exhibit A. Derek. Locked out. In his dressing gown.",
+   "exaggeration": 0.64,
+   "pause": 0.4
+  },
+  {
+   "text": "Clive's number? On Derek's fridge. Inside.",
+   "exaggeration": 0.74,
+   "pause": 0.55
+  },
+  {
+   "text": "So Derek searched. Locksmith near me.",
+   "exaggeration": 0.62,
+   "pause": 0.35
+  },
+  {
+   "text": "Top result. Forty minutes away.",
+   "exaggeration": 0.7,
+   "pause": 0.45
+  },
+  {
+   "text": "Derek waited. In the rain. Two hours.",
+   "exaggeration": 0.68,
+   "pause": 0.45
+  },
+  {
+   "text": "Clive was round the corner. Asleep.",
+   "exaggeration": 0.72,
+   "pause": 0.6
+  },
+  {
+   "text": "The suspect was never a person. It was an ad.",
+   "exaggeration": 0.8,
+   "pause": 0.65
+  },
+  {
+   "text": "So Clive did the unthinkable. He got his own.",
+   "exaggeration": 0.76,
+   "pause": 0.5
+  },
+  {
+   "text": "Next night. Derek. Locked out. Again.",
+   "exaggeration": 0.7,
+   "pause": 0.4
+  },
+  {
+   "text": "Locksmith near me. Top result. Clive.",
+   "exaggeration": 0.74,
+   "pause": 0.4
+  },
+  {
+   "text": "Four minutes. Door open. Case closed.",
+   "exaggeration": 0.78,
+   "pause": 0.55
+  },
+  {
+   "text": "Clive's number? Still on the fridge. Inside.",
+   "exaggeration": 0.72,
+   "pause": 0.6
+  },
+  {
+   "text": "Can they find you at night?",
+   "exaggeration": 0.64,
+   "pause": 0.35
+  },
+  {
+   "text": "Comment ads, and I'll DM you how to get started.",
+   "exaggeration": 0.66,
+   "pause": 0.2
+  }
+ ]
+}
