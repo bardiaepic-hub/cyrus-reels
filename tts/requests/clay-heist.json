@@ -1,0 +1,81 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "Four experts. One impossible job. A table at Rosa's.",
+   "exaggeration": 0.62,
+   "pause": 0.5
+  },
+  {
+   "text": "Best lasagne in town. Booked solid. Forever.",
+   "exaggeration": 0.64,
+   "pause": 0.45
+  },
+  {
+   "text": "The only way in? Ring Rosa. During service.",
+   "exaggeration": 0.64,
+   "pause": 0.5
+  },
+  {
+   "text": "Frankie, the brains. Shaz, the gadgets.",
+   "exaggeration": 0.62,
+   "pause": 0.35
+  },
+  {
+   "text": "Big Tony, the getaway scooter. And Kevin. Nobody knows why.",
+   "exaggeration": 0.7,
+   "pause": 0.6
+  },
+  {
+   "text": "Six o'clock. Three phones. Ring at once.",
+   "exaggeration": 0.66,
+   "pause": 0.4
+  },
+  {
+   "text": "Rosa's phone rang. And rang. Her hands? Full of lasagne.",
+   "exaggeration": 0.72,
+   "pause": 0.55
+  },
+  {
+   "text": "Plan B. Tony, through the kitchen. Top speed, four miles an hour.",
+   "exaggeration": 0.72,
+   "pause": 0.45
+  },
+  {
+   "text": "Caught. By Rosa's mum. With a wooden spoon.",
+   "exaggeration": 0.78,
+   "pause": 0.6
+  },
+  {
+   "text": "So Rosa binned the phone. New website. Book button.",
+   "exaggeration": 0.74,
+   "pause": 0.5
+  },
+  {
+   "text": "Shaz checked. Table for four. One tap. Booked.",
+   "exaggeration": 0.74,
+   "pause": 0.55
+  },
+  {
+   "text": "The greatest heist in history. Through the front door.",
+   "exaggeration": 0.78,
+   "pause": 0.5
+  },
+  {
+   "text": "Kevin still doesn't know why he's here.",
+   "exaggeration": 0.7,
+   "pause": 0.6
+  },
+  {
+   "text": "Can customers book you without ringing?",
+   "exaggeration": 0.62,
+   "pause": 0.35
+  },
+  {
+   "text": "Comment site, and I'll DM you how to get started.",
+   "exaggeration": 0.64,
+   "pause": 0.2
+  }
+ ]
+}
