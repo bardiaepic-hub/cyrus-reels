@@ -1,0 +1,46 @@
+{
+ "voice": "tts/voices/lewis.wav",
+ "cfg": 0.35,
+ "lines": [
+  {
+   "text": "Four experts. One impossible job. A table at Rosa's.",
+   "exaggeration": 0.6,
+   "pause": 0.6
+  },
+  {
+   "text": "Four experts. One impossible job. A table at Rosa's.",
+   "exaggeration": 0.68,
+   "pause": 0.6
+  },
+  {
+   "text": "Best lasagna in town. Booked solid. Forever.",
+   "exaggeration": 0.64,
+   "pause": 0.6
+  },
+  {
+   "text": "Best lasagna in town. Booked solid. Forever.",
+   "exaggeration": 0.58,
+   "pause": 0.6
+  },
+  {
+   "text": "Rosa's phone rang. And rang. Her hands? Full of lasagna.",
+   "exaggeration": 0.72,
+   "pause": 0.6
+  },
+  {
+   "text": "Rosa's phone rang. And rang. Her hands? Full of lasagna.",
+   "exaggeration": 0.64,
+   "pause": 0.6
+  },
+  {
+   "text": "Shaz checked. Table for four. One tap. Booked.",
+   "exaggeration": 0.72,
+   "pause": 0.6
+  },
+  {
+   "text": "Shaz checked. Table for four. One tap. Booked.",
+   "exaggeration": 0.62,
+   "pause": 0.4
+  }
+ ]
+}
