@@ -4,7 +4,7 @@ S=[("Four experts.",2,.2),("One impossible job.",3,.2),("A table at Rosa's.",4,.
 ("The only way in?",4,.2),("Ring Rosa.",2,.15),("During service.",2,.5),
 ("Frankie, the brains.",3,.2),("Shaz, the gadgets.",3,.35),
 ("Big Tony, the getaway scooter.",5,.25),("And Kevin.",2,.2),("Nobody knows why.",3,.6),
-("Six o'clock.",3,.15),("Three phones.",2,.15),("Ring at once.",3,.4),
+("Six o'clock.",2,.15),("Three phones.",2,.15),("Ring at once.",3,.4),
 ("Rosa's phone rang.",3,.15),("And rang.",2,.2),("Her hands?",2,.15),("Full of lasagne.",3,.55),
 ("Plan B.",2,.2),("Tony, through the kitchen.",4,.2),("Top speed, four miles an hour.",6,.45),
 ("Caught.",1,.2),("By Rosa's mum.",3,.15),("With a wooden spoon.",4,.6),
